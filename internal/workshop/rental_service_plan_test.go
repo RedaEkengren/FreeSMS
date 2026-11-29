@@ -433,3 +433,41 @@ func TestTheHorizonIsTheShopsAndTheQueueFollowsIt(t *testing.T) {
 		t.Error("with sixty ahead it is asked about again")
 	}
 }
+
+// A unit with no registration has no car behind it, so no odometer: a plan by
+// months and kilometres still works, falls due by its date alone, and the time
+// set aside is confirmed like any other. A job needs a car,
+// so opening one is refused rather than failing deep down.
+func TestAUnitWithNoOdometerFallsDueByItsDateAlone(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	unit := addUnit(t, pool, workshop.NewRentalUnit{Name: "Box trailer", FleetNumber: "T1", Category: "Trailer"})
+	plan := workshop.ServicePlan{Kind: "service", IntervalMonths: 12, IntervalKm: 15000, DurationMinutes: 120, InUse: true}
+	if err := workshop.SetServicePlan(ctx, pool, rentalDesk(), unit, plan); err != nil {
+		t.Fatal(err)
+	}
+	// Kilometres stay on the row that says it was done; there is no car to
+	// take a reading of, so none is written.
+	km := int64(1000)
+	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), unit, "service", time.Now().AddDate(-1, 0, 7), &km, ""); err != nil {
+		t.Fatal(err)
+	}
+	var readings int
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM odometer_readings WHERE source = 'service' AND km = 1000`).Scan(&readings); err != nil || readings != 0 {
+		t.Errorf("%d readings written for a unit with no car, %v", readings, err)
+	}
+	soon, err := workshop.ServicesDueSoon(ctx, pool, rentalDesk(), 30)
+	if err != nil || len(soon) != 1 || soon[0].DueOn == nil {
+		t.Fatalf("what falls due: %+v, %v", soon, err)
+	}
+	if n, _, err := workshop.PlanDueServices(ctx, pool, rentalDesk(), 30); err != nil || n != 1 {
+		t.Fatalf("planned %d, %v", n, err)
+	}
+	soon, _ = workshop.ServicesDueSoon(ctx, pool, rentalDesk(), 30)
+	if err := workshop.ConfirmServiceBlock(ctx, pool, rentalDesk(), soon[0].BlockID); err != nil {
+		t.Errorf("confirming: %v", err)
+	}
+	if _, err := workshop.StartServiceJob(ctx, pool, rentalDesk(), unit, "service", "Service"); err == nil {
+		t.Error("a job was opened for a unit with no car")
+	}
+}
