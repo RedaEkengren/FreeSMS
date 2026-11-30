@@ -2,6 +2,7 @@ package server
 
 import (
 	"errors"
+	"github.com/RedaEkengren/FreeSMS/internal/access"
 	"net/http"
 	"strconv"
 	"strings"
@@ -35,8 +36,15 @@ func (s *Server) handleSummaryPage(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		s.log.Error("read recommendations", "error", err)
 	}
+	// A courtesy car still out with the customer is said before their own is handed back (#209).
+	var courtesy rentalData
+	if session.Scope.Uses(access.Rental) {
+		if courtesy.Courtesy, err = workshop.CourtesyOf(r.Context(), s.pool, session.Scope, id); err != nil {
+			s.log.Error("read courtesy cars", "error", err)
+		}
+	}
 	s.render(w, r, http.StatusOK, "summary", pageData{
-		Title: "Repair summary", Session: session, Job: job, Draft: draft, Summaries: issued, Recommendations: recs,
+		Title: "Repair summary", Session: session, Job: job, Draft: draft, Summaries: issued, Recommendations: recs, Rental: courtesy,
 	})
 }
 
