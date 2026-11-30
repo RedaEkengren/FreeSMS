@@ -16,6 +16,7 @@ import (
 func (dealerData) PlateUsePurposes() []string { return workshop.PlateUsePurposes }
 
 func (s *Server) plateRoutes(m routeMux) {
+	m.HandleFunc("GET /cars/stock/{id}/sign", s.requireSession(s.handleCarSign))
 	m.HandleFunc("GET /dealer/plates", s.requireSession(s.handlePlates))
 	m.HandleFunc("POST /dealer/plates/licence", s.requireSession(s.handlePlateLicence))
 	m.HandleFunc("POST /dealer/plates/plate", s.requireSession(s.handlePlateAdd))
@@ -132,4 +133,15 @@ func (dealerData) PlatePurposeLabel(p string) string {
 		return "Inspection"
 	}
 	return "Other"
+}
+
+// handleCarSign is the windscreen sign of a car: printed from the browser, with
+// nothing on it the buyer is not meant to read (#188).
+func (s *Server) handleCarSign(w http.ResponseWriter, r *http.Request) {
+	session := sessionFrom(r.Context())
+	sign, err := workshop.PriceSignOf(r.Context(), s.pool, session.Scope, r.PathValue("id"))
+	if s.handoverError(w, r, err) {
+		return
+	}
+	s.render(w, r, http.StatusOK, "carsign", pageData{Title: "Price sign", Session: session, Dealer: &dealerData{Sign: &sign}})
 }

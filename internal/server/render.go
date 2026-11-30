@@ -581,7 +581,7 @@ func (d pageData) Plural(key string, count int) string {
 func parseTemplates() (map[string]*template.Template, error) {
 	pages := []string{"login", "jobs", "job", "board", "newjob", "parts", "inspect", "shared", "status", "planclash", "lineedit", "enquiries", "enquiry", "proposal", "offer", "calendar", "booking", "search", "vehicle", "time", "labour", "dashboard", "privacy", "stock", "scan", "labels", "accounting", "invoice", "einvoice", "shop", "customer", "day", "followup", "comeback", "outsourced", "outsourcedlist", "import", "importbatch", "start", "invoiceexample", "help", "credit", "rebill", "docview", "summary", "summarydoc", "supply", "order", "timeline", "duplicates", "merge", "customers", "customercard", "tyres", "tyreset", "customertyres", "storage", "jobtyres", "tyreextras", "campaigns", "campaign", "tyrechanges", "storagefees", "rentalservice", "rentaltyres", "vehicletyres", "agreement", "abandoned", "storagelabels", "storagescan", "sell", "checklists", "part", "staff", "account", "mine", "rota", "schedule", "receivables", "setup", "contract", "outbox", "paymentflows", "reconcile", "identity", "technicians", "home", "error"}
 	// Dealer
-	pages = append(pages, "carcalc", "leads", "lead", "testdrive", "deal", "carstock", "carbuy", "carunit", "carconsign", "carresults", "carpipeline", "dealerplates", "carsupplier", "feedtoken")
+	pages = append(pages, "carcalc", "leads", "lead", "testdrive", "deal", "carstock", "carbuy", "carunit", "carconsign", "carresults", "carpipeline", "dealerplates", "carsign", "carsupplier", "feedtoken")
 	pages = append(pages, rentalPages...)
 	out := make(map[string]*template.Template, len(pages))
 	for _, name := range pages {

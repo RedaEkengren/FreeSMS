@@ -9832,6 +9832,12 @@
     "say lost, found or retired, and why, in 300 characters or fewer": {"other": "ange borttappad, återfunnen eller utgången, och varför, på högst 300 tecken"},
     "the shop has that plate already": {"other": "verkstaden har redan den skylten"},
     "no car carries that registration": {"other": "ingen bil har det registreringsnumret"},
-    "the plate is %s already": {"other": "skylten är redan %s"}
+    "the plate is %s already": {"other": "skylten är redan %s"},
+    "Price sign": {"other": "Prisskylt"},
+    "Ask for the price": {"other": "Fråga efter priset"},
+    "Price including VAT": {"other": "Pris inklusive moms"},
+    "VAT can be deducted": {"other": "Momsen kan dras av"},
+    "Printed %s": {"other": "Utskriven %s"},
+    "Back to the car": {"other": "Tillbaka till bilen"}
   }
 }
