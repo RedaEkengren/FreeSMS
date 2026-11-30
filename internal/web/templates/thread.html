@@ -1,0 +1,21 @@
+{{define "content"}}{{end}}
+{{define "threadbox"}}
+{{$t := .Thread}}
+<section class="thread" aria-label="{{.T "Conversation"}}">
+  <h2>{{.T "Conversation"}}</h2>
+  {{if .Error}}<p class="error">{{.T .Error}}</p>{{end}}
+  {{with $t.Messages}}<ul class="lines">{{range .}}
+    <li><div class="row"><strong>{{.Author}}</strong><span class="waiting">{{$.Date ($.Local .At) "2 Jan 15:04"}}{{if .Edited}} &middot; {{$.T "changed"}}{{end}}</span></div>
+      <p>{{.Body}}</p>
+      {{with .Mentioned}}<p class="waiting">{{$.T "Mentions"}}: {{range $i, $n := .}}{{if $i}}, {{end}}{{$n}}{{end}}</p>{{end}}
+      {{if .Mine}}<details><summary>{{$.T "Change it"}}</summary><form method="post" action="/threads/edit"><input type="hidden" name="message" value="{{.ID}}"><textarea name="body" maxlength="2000" required>{{.Body}}</textarea><button type="submit" class="secondary">{{$.T "Save"}}</button></form></details>{{end}}</li>{{end}}</ul>
+  {{else}}<p class="empty">{{.T "Nothing has been said here yet."}}</p>{{end}}
+  <form method="post" action="{{if eq $t.Kind "job"}}/jobs/{{$t.ID}}/thread{{else if eq $t.Kind "vehicle"}}/vehicles/{{$t.ID}}/thread{{else if eq $t.Kind "stock_unit"}}/cars/stock/{{$t.ID}}/thread{{else}}/rental/bookings/{{$t.ID}}/thread{{end}}"
+        hx-post="{{if eq $t.Kind "job"}}/jobs/{{$t.ID}}/thread{{else if eq $t.Kind "vehicle"}}/vehicles/{{$t.ID}}/thread{{else if eq $t.Kind "stock_unit"}}/cars/stock/{{$t.ID}}/thread{{else}}/rental/bookings/{{$t.ID}}/thread{{end}}" hx-target="closest section" hx-swap="outerHTML">
+    <label><span>{{.T "Write to your colleagues"}}</span><textarea name="body" maxlength="2000" required></textarea></label>
+    {{with $t.People}}<label><span>{{$.T "Mention"}}</span><select name="mention" multiple size="3">{{range .}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select></label>{{end}}
+    <p class="waiting">{{.T "Do not put a customer's personal details here: a name typed into a message is still personal data."}}</p>
+    <button type="submit">{{.T "Send"}}</button>
+  </form>
+</section>
+{{end}}

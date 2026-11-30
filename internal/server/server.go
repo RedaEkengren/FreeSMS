@@ -547,6 +547,11 @@ func (s *Server) routes() (http.Handler, error) {
 
 	mux.HandleFunc("GET /search", s.requireSession(s.handleSearch))
 	mux.HandleFunc("GET /vehicles/{id}", s.requireSession(s.handleVehicle))
+	s.threadRoutes(mux, "/vehicles", workshop.ThreadVehicle)
+	mux.HandleFunc("POST /threads/edit", s.requireSession(s.handleThreadEdit))
+	s.threadRoutes(workshopMux, "/jobs", workshop.ThreadJob)
+	s.threadRoutes(dealerMux, "/cars/stock", workshop.ThreadStockUnit)
+	s.threadRoutes(rentalMux, "/rental/bookings", workshop.ThreadRentalBooking)
 	mux.HandleFunc("GET /customers", s.requireSession(s.handleCustomers))
 	mux.HandleFunc("GET /customers/{id}", s.requireSession(s.handleCustomerCard))
 	mux.HandleFunc("POST /customers/{id}/edit", s.requireSession(s.handleEditCustomer))

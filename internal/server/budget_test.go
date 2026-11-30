@@ -32,7 +32,9 @@ var queryBudgets = map[string]int{
 	// 11 to 19 (#157): the home page's cards and the top of the one queue,
 	// each read under the reader's scope, above the job list. 19 to 18: the
 	// workshop's job counts in one statement.
-	"tech GET /": 18,
+	// +1 on every list of what waits (#238): the mentions of the reader, one
+	// statement, the same for any role.
+	"tech GET /": 19,
 	// 23 to 24: the work list is one more read (two once a job has steps,
 	// which the budget's jobs do not). 24 to 25: whether the job is a return
 	// visit or has been come back to (#119), one read. 25 to 26: the cars lent
@@ -40,8 +42,8 @@ var queryBudgets = map[string]int{
 	"tech GET /jobs/{id}":                26,
 	"tech GET /time":                     11,
 	"tech GET /inspections/{inspection}": 12,
-	"tech GET /mine":                     12,
-	"tech GET /mine/count":               13,
+	"tech GET /mine":                     13,
+	"tech GET /mine/count":               14,
 	// The job page reads in one transaction (database.Reading). It was 57
 	// and 100 when every read began and ended its own.
 	//
@@ -73,7 +75,7 @@ var queryBudgets = map[string]int{
 	// 17 to 18, 35 to 36 and 16 to 17 (#230, #232): the tyre hotel's two counts on the
 	// queue -- customers written to who have not booked, sets nobody came for -- are
 	// one statement, the same however much history there is.
-	"desk GET /": 18,
+	"desk GET /": 19,
 	// The one search (#159): every provider of a module the shop runs
 	// asks once, as the role it is asked as; 16 with all three modules on,
 	// the same with years of history. 16 to 21: parties found by name for
@@ -92,7 +94,7 @@ var queryBudgets = map[string]int{
 	// units.
 	// 37 to 38 (#171): the dealer plates not back and the licence that ends, one
 	// statement for whoever sells cars.
-	"owner GET /":     38,
+	"owner GET /":     39,
 	"desk GET /board": 21,
 	// 35: the quote the customer was shown and what they answered to it
 	// (two statements), which the counter reads on every live refresh.
@@ -111,8 +113,8 @@ var queryBudgets = map[string]int{
 	// own scope, for the counter and the owner. 16: work due back from a
 	// supplier and supplier invoices nobody handed on (#128), one read in its
 	// own scope; its events are read together, not one job at a time.
-	"desk GET /mine":       17,
-	"desk GET /mine/count": 18,
+	"desk GET /mine":       18,
+	"desk GET /mine/count": 19,
 	// #113: who is on the job and its plan (two statements, plus the clashes
 	// of the plan once there is one) on every job page, and the technicians
 	// to choose from on the desk's. "For me" and the header count read the
