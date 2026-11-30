@@ -1,6 +1,7 @@
 package server
 
 import (
+	"errors"
 	"net/http"
 	"strings"
 	"time"
@@ -158,4 +159,36 @@ func (s *Server) handleFleetTyreJobs(w http.ResponseWriter, r *http.Request) {
 	}
 	s.submitted(w, r)
 	s.renderFleetTyres(w, r, rentalData{FleetOpened: opened, FleetRefused: refused, FleetRan: true})
+}
+
+// handleCourtesyLend lends a car from the fleet to the customer of a job.
+func (s *Server) handleCourtesyLend(w http.ResponseWriter, r *http.Request) {
+	session := sessionFrom(r.Context())
+	job := r.FormValue("job")
+	_, err := workshop.LendCourtesyCar(r.Context(), s.pool, session.Scope, job, r.FormValue("unit"), r.FormValue("plan"), r.FormValue("key"))
+	if errors.Is(err, workshop.ErrInvalid) || errors.Is(err, workshop.ErrResourceTaken) {
+		s.renderError(w, r, http.StatusBadRequest, "Could not lend the car", trimInvalid(err))
+		return
+	}
+	if s.handoverError(w, r, err) {
+		return
+	}
+	s.submitted(w, r)
+	http.Redirect(w, r, "/jobs/"+job, http.StatusSeeOther)
+}
+
+// handleCourtesyExtend makes a loan last until the job's promised time.
+func (s *Server) handleCourtesyExtend(w http.ResponseWriter, r *http.Request) {
+	session := sessionFrom(r.Context())
+	job := r.FormValue("job")
+	err := workshop.ExtendCourtesyLoan(r.Context(), s.pool, session.Scope, job, r.FormValue("booking"))
+	if errors.Is(err, workshop.ErrInvalid) || errors.Is(err, workshop.ErrResourceTaken) {
+		s.renderError(w, r, http.StatusBadRequest, "Could not extend the loan", trimInvalid(err))
+		return
+	}
+	if s.handoverError(w, r, err) {
+		return
+	}
+	s.submitted(w, r)
+	http.Redirect(w, r, "/jobs/"+job, http.StatusSeeOther)
 }

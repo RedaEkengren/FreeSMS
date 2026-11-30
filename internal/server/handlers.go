@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"slices"
 
 	"github.com/RedaEkengren/FreeSMS/internal/access"
 	"github.com/RedaEkengren/FreeSMS/internal/auth"
@@ -407,6 +408,23 @@ func (s *Server) readJob(r *http.Request, linkURL string) (pageData, error) {
 		}
 	}
 
+	// The cars lent for the job (#209): which and until when, to anybody who
+	// reads the job; what it may be lent from only to the rental desk.
+	var courtesy rentalData
+	if session.Scope.Uses(access.Rental) {
+		if courtesy.Courtesy, err = workshop.CourtesyOf(r.Context(), s.pool, session.Scope, id); err != nil {
+			s.log.Error("read courtesy cars", "error", err)
+		}
+		if session.Scope.Role.HandsOverRentals() && !slices.Contains([]string{"invoiced", "closed", "declined", "cancelled"}, job.State) {
+			if courtesy.CourtesyUnits, err = workshop.RentalUnits(r.Context(), s.pool, session.Scope); err != nil {
+				s.log.Error("read rental units", "error", err)
+			}
+			if courtesy.CourtesyPlans, err = workshop.RatePlans(r.Context(), s.pool, session.Scope); err != nil {
+				s.log.Error("read rate plans", "error", err)
+			}
+		}
+	}
+
 	step := workshop.NextStep(workshop.StepFacts{
 		NothingDone:   !job.HasWork,
 		State:         workshop.State(job.State),
@@ -423,6 +441,7 @@ func (s *Server) readJob(r *http.Request, linkURL string) (pageData, error) {
 
 	return pageData{
 		Title:        "Job",
+		Rental:       courtesy,
 		CounterFlows: counterFlows,
 		Session:      session,
 		Step:         step,
