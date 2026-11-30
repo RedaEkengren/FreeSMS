@@ -39,11 +39,15 @@ type rentalData struct {
 	FleetRefused   []string
 	FleetRan       bool
 	DamageJobs     []workshop.DamageJob
-	Permits        []workshop.RentalPermit
-	Profiles       []workshop.RentalProfile
-	Checklists     []workshop.ChecklistTemplate
-	Units          []workshop.RentalUnit
-	Unit           workshop.RentalUnit
+	// A job's courtesy cars, and what the desk may lend one from.
+	Courtesy      []workshop.CourtesyLoan
+	CourtesyUnits []workshop.RentalUnit
+	CourtesyPlans []workshop.RatePlan
+	Permits       []workshop.RentalPermit
+	Profiles      []workshop.RentalProfile
+	Checklists    []workshop.ChecklistTemplate
+	Units         []workshop.RentalUnit
+	Unit          workshop.RentalUnit
 	// Rentals booked after the end asked for, refused.
 	InTheWay   []workshop.Block
 	Plans      []workshop.RatePlan
@@ -223,6 +227,8 @@ func (s *Server) rentalRoutes(m routeMux) {
 	m.HandleFunc("POST /rental/damage/{id}/steps", s.requireSession(s.handleRentalDamageStep))
 	m.HandleFunc("POST /rental/damage/{id}/job", s.requireSession(s.handleRentalDamageJob))
 	m.HandleFunc("POST /rental/bookings/{id}/deposit/{what}", s.requireSession(s.handleRentalDeposit))
+	m.HandleFunc("POST /rental/courtesy", s.requireSession(s.handleCourtesyLend))
+	m.HandleFunc("POST /rental/courtesy/extend", s.requireSession(s.handleCourtesyExtend))
 	m.HandleFunc("GET /rental", s.requireSession(s.handleRentalUnits))
 	m.HandleFunc("GET /rental/units/lookup", s.requireSession(s.handleRentalUnitLookup))
 	m.HandleFunc("GET /rental/prices", s.requireSession(s.handleRentalPrices))

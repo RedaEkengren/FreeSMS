@@ -35,8 +35,9 @@ var queryBudgets = map[string]int{
 	"tech GET /": 18,
 	// 23 to 24: the work list is one more read (two once a job has steps,
 	// which the budget's jobs do not). 24 to 25: whether the job is a return
-	// visit or has been come back to (#119), one read.
-	"tech GET /jobs/{id}":                25,
+	// visit or has been come back to (#119), one read. 25 to 26: the cars lent
+	// for the job (#209), one read, which is all a technician is given of them.
+	"tech GET /jobs/{id}":                26,
 	"tech GET /time":                     11,
 	"tech GET /inspections/{inspection}": 12,
 	"tech GET /mine":                     12,
@@ -96,7 +97,8 @@ var queryBudgets = map[string]int{
 	// 39: the work list, as for the technician. 40: whether the job is a
 	// return visit or has been come back to (#119), as for the technician.
 	// 41: the shop's payment flows, for a job paid as it is invoiced (#156).
-	"desk GET /jobs/{id}": 41,
+	// 42: the cars lent for the job (#209).
+	"desk GET /jobs/{id}": 42,
 	// 17: the documents the customer is not known to have, one read in its own
 	// scope, and the worklist reads the shop's zone to date what is late.
 	"desk GET /receivables": 17,

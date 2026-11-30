@@ -9777,6 +9777,19 @@
     "inspection": {"other": "besiktning"},
     "On winter or all-season tyres for a rental from 1 December to 31 March": {"other": "På vinter- eller helårsdäck för en uthyrning från 1 december till 31 mars"},
     "The car does not stand on winter or all-season tyres, and the rental falls between 1 December and 31 March.": {"other": "Bilen står inte på vinter- eller helårsdäck, och uthyrningen ligger mellan 1 december och 31 mars."},
-    "only a missing report, insurance or winter tyres can be let go, and only while it is missing": {"other": "bara en saknad anmälan, försäkring eller vinterdäck kan släppas igenom, och bara medan den saknas"}
+    "only a missing report, insurance or winter tyres can be let go, and only while it is missing": {"other": "bara en saknad anmälan, försäkring eller vinterdäck kan släppas igenom, och bara medan den saknas"},
+    "Courtesy car": {"other": "Lånebil"},
+    "The car is still out with the customer.": {"other": "Bilen är fortfarande ute hos kunden."},
+    "The job is promised later than the loan runs.": {"other": "Jobbet är lovat senare än lånet gäller."},
+    "Extend the loan": {"other": "Förläng lånet"},
+    "Lend a car": {"other": "Låna ut en bil"},
+    "It is lent until the job is promised, and the agreement and licence check are asked at handover as for any rental.": {"other": "Bilen lånas ut till dess jobbet är lovat, och avtal och körkortskontroll krävs vid utlämning som vid all annan uthyrning."},
+    "Lend the car": {"other": "Låna ut bilen"},
+    "Could not lend the car": {"other": "Det gick inte att låna ut bilen"},
+    "Could not extend the loan": {"other": "Det gick inte att förlänga lånet"},
+    "the job has no promised time to lend the car until; set one first": {"other": "jobbet har ingen utlovad tid att låna ut bilen till; sätt en först"},
+    "the job is the shop's own, there is nobody to lend a car to": {"other": "jobbet är verkstadens eget, det finns ingen att låna ut en bil till"},
+    "the job is over": {"other": "jobbet är avslutat"},
+    "that booking was not lent for this job": {"other": "den bokningen lånades inte ut för det här jobbet"}
   }
 }

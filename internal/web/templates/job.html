@@ -19,6 +19,18 @@
   {{if .Job.ReturnOf}}<p class="waiting"><span class="tag warranty">{{.T "Return visit"}}</span> {{.T "for the repair on job %s:" (printf "%d" .Job.ReturnOf)}} {{.Job.ReturnSymptoms}}</p>{{end}}
   {{if and .Job.EnquiryID .Session.Scope.Role.SeesCustomerPersonalData}}<p class="waiting"><a href="/enquiries/{{.Job.EnquiryID}}">{{.T "The enquiry and the price they accepted"}}</a></p>{{end}}
 </div>
+{{/* A car lent for this job: which and until when, never a price. */}}
+{{with .Rental.Courtesy}}<div class="courtesy">{{range .}}
+  <p class="waiting"><span class="tag">{{$.T "Courtesy car"}}</span> {{.Unit}} &middot; {{$.T .State}} &middot; {{$.T "until %s" ($.Date ($.Local .Ends) "2 Jan 15:04")}}
+  {{if .Out}}<strong>{{$.T "The car is still out with the customer."}}</strong>{{end}}
+  {{if .NeedsExtension}}{{$.T "The job is promised later than the loan runs."}}
+    {{if $.Session.Scope.Role.HandsOverRentals}}<form method="post" action="/rental/courtesy/extend" class="inline"><input type="hidden" name="job" value="{{$.Job.ID}}"><input type="hidden" name="booking" value="{{.BookingID}}"><button type="submit" class="secondary">{{$.T "Extend the loan"}}</button></form>{{end}}{{end}}</p>{{end}}</div>{{end}}
+{{if and .Rental.CourtesyUnits .Rental.CourtesyPlans}}<details><summary>{{.T "Lend a car"}}</summary>
+<form method="post" action="/rental/courtesy"><input type="hidden" name="job" value="{{.Job.ID}}"><input type="hidden" name="key" value="courtesy-{{.Job.ID}}-{{.Job.UpdatedKey}}">
+  <label>{{.T "Car"}} <select name="unit">{{range .Rental.CourtesyUnits}}<option value="{{.ID}}">{{.FleetNumber}}{{with .Registration}} &middot; {{.}}{{end}}</option>{{end}}</select></label>
+  <label>{{.T "Price plan"}} <select name="plan">{{range .Rental.CourtesyPlans}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select></label>
+  <p class="waiting">{{.T "It is lent until the job is promised, and the agreement and licence check are asked at handover as for any rental."}}</p>
+  <button type="submit">{{.T "Lend the car"}}</button></form></details>{{end}}
 </div>
 
 {{/* Each live-* part brings itself up to date while the page is open, when
