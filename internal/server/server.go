@@ -649,6 +649,7 @@ func (s *Server) routes() (http.Handler, error) {
 	s.leadRoutes(dealerMux)
 	s.testDriveRoutes(dealerMux)
 	s.dealRoutes(dealerMux)
+	s.plateRoutes(dealerMux)
 	dealerMux.HandleFunc("GET /cars/stock", s.requireSession(s.handleCarStock))
 	dealerMux.HandleFunc("GET /cars/stock.csv", s.requireSession(s.handleCarStockCSV))
 	dealerMux.HandleFunc("GET /cars/pipeline", s.requireSession(s.handleCarPipeline))

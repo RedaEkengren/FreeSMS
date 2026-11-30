@@ -90,7 +90,9 @@ var queryBudgets = map[string]int{
 	// 36 to 37 (#205): the fleet services that fall due, one statement in a shop with
 	// no plan and four -- plans, readings, blocks set aside -- with any, however many
 	// units.
-	"owner GET /":     37,
+	// 37 to 38 (#171): the dealer plates not back and the licence that ends, one
+	// statement for whoever sells cars.
+	"owner GET /":     38,
 	"desk GET /board": 21,
 	// 35: the quote the customer was shown and what they answered to it
 	// (two statements), which the counter reads on every live refresh.
