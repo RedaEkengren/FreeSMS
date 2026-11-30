@@ -1,0 +1,19 @@
+{{define "content"}}
+{{with .Dealer.Sign}}
+<div class="price-sign">
+  <h1>{{.Make}} {{.Model}}{{with .Variant}} {{.}}{{end}}</h1>
+  <p class="price">{{if .PriceGrossMinor}}{{$.MoneyOrBlank .PriceGrossMinor}}{{else}}{{$.T "Ask for the price"}}{{end}}</p>
+  <p class="waiting">{{$.T "Price including VAT"}}{{if .VATDeductible}} &middot; {{$.T "VAT can be deducted"}}{{end}}</p>
+  <ul class="lines">
+    {{with .ModelYear}}<li><div class="row"><span>{{$.T "Model year"}}</span><span>{{.}}</span></div></li>{{end}}
+    {{with .OdometerKm}}<li><div class="row"><span>{{$.T "Odometer"}}</span><span>{{$.T "%s km" ($.Num .)}}</span></div></li>{{end}}
+    {{with .Fuel}}<li><div class="row"><span>{{$.T "Fuel"}}</span><span>{{.}}</span></div></li>{{end}}
+    {{with .Gearbox}}<li><div class="row"><span>{{$.T "Gearbox"}}</span><span>{{.}}</span></div></li>{{end}}
+    {{with .Colour}}<li><div class="row"><span>{{$.T "Colour"}}</span><span>{{.}}</span></div></li>{{end}}
+  </ul>
+  {{with .Equipment}}<h2>{{$.T "Equipment"}}</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+  <p class="waiting">{{$.T "Printed %s" ($.Date ($.Local .PrintedAt) "2 Jan 2006")}}</p>
+</div>
+<p class="no-print"><a href="/cars/stock/{{.UnitID}}">{{$.T "Back to the car"}}</a></p>
+{{end}}
+{{end}}

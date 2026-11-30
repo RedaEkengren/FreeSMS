@@ -917,6 +917,8 @@
 </div>
 </div>
 
+<div hx-get="/jobs/{{.Job.ID}}/thread" hx-trigger="load" hx-swap="outerHTML"></div>
+
 <p class="mt-xl"><a href="/">{{.T "Back"}}</a></p>
 {{end}}
 

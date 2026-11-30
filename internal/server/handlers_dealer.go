@@ -35,6 +35,10 @@ type dealerData struct {
 	Calculation workshop.Calculation
 	Result      workshop.CalculationResult
 	Vehicle     workshop.Vehicle
+	// The dealer plates and their uses (#171).
+	Sign      *workshop.PriceSign
+	Plates    []workshop.DealerPlate
+	PlateUses []workshop.PlateUse
 	// What was typed, given back when it was refused.
 	Form map[string]string
 	// The request's own key, so a form sent twice buys the car once.

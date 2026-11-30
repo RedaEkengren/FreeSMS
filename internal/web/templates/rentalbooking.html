@@ -362,4 +362,5 @@
   {{end}}
 </ul>
 {{end}}
+{{with .Rental.Booking}}<div hx-get="/rental/bookings/{{.ID}}/thread" hx-trigger="load" hx-swap="outerHTML"></div>{{end}}
 {{end}}

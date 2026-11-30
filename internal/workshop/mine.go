@@ -79,6 +79,8 @@ type ActionProvider struct {
 // issues that build what they wait on.
 var actionProviders = []ActionProvider{
 	{Name: "schedule", Items: scheduleChanged},
+	// A colleague mentioned the reader in a conversation (#238).
+	{Name: "conversations", Items: mentionsWaiting},
 	// Money taken in person (#156) and money through the bank with no line
 	// on the statement (#152), for whoever runs the shop: one provider, one
 	// transaction.
@@ -105,6 +107,8 @@ var actionProviders = []ActionProvider{
 	{Module: access.Rental, Name: "rental paperwork", Items: rentalPaperworkWaiting},
 	// A fleet service that falls due with no time set aside for it (#205).
 	{Module: access.Rental, Name: "fleet service", Items: serviceWaiting},
+	// A dealer plate not back, and a licence that ends (#171).
+	{Module: access.Dealer, Name: "dealer plates", Items: platesWaiting},
 }
 
 // IncompleteError is WaitingFor's when a provider failed: the items of the
@@ -158,6 +162,10 @@ var waitingSays = map[string]string{
 	"lead_unassigned":       "A new lead nobody has: %s",
 	"lead_unassigned_any":   "A new lead nobody has",
 	"test_drive_overdue":    "A test drive is not back: %s",
+	"thread_mention":        "%s mentioned you in a conversation",
+	"plate_overdue":         "A dealer plate is not back: %s",
+	"plate_licence_ends":    "The dealer licence ends within thirty days",
+	"plate_licence_ended":   "The dealer licence has ended, so no plate can go out",
 	"reservation_expiring":  "A reservation runs out within a day: %s",
 	"reservation_lapsed":    "A reservation has run out: end it and decide on the deposit: %s",
 	"complaint_stalled":     "A complaint has had nothing done for a week: %s",
@@ -235,6 +243,16 @@ func (w ActionItem) Link() string {
 		return "/rental/fines"
 	case w.SubjectKind == "rental_service":
 		return "/rental/service"
+	case w.SubjectKind == "thread_job":
+		return "/jobs/" + w.SubjectID
+	case w.SubjectKind == "thread_vehicle":
+		return "/vehicles/" + w.SubjectID
+	case w.SubjectKind == "thread_stock_unit":
+		return "/cars/stock/" + w.SubjectID
+	case w.SubjectKind == "thread_rental_booking":
+		return "/rental/bookings/" + w.SubjectID
+	case w.SubjectKind == "dealer_plates":
+		return "/dealer/plates"
 	case w.SubjectKind == "tyre_changes":
 		return "/tyres/changes"
 	case w.SubjectKind == "tyre_abandoned":

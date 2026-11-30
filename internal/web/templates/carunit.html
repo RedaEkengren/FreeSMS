@@ -24,6 +24,7 @@
 {{if $d.ShowListing}}
 <section>
   <h2>{{.T "Offered as"}}</h2>
+  <p><a href="/cars/stock/{{$u.ID}}/sign">{{.T "Price sign"}}</a></p>
   {{with $d.Photos}}<div class="photos">{{range .}}<figure><img src="/cars/stock/{{$u.ID}}/photos/{{.ID}}" alt="" loading="lazy" width="160">
     <figcaption>{{if eq .Position 1}}<span class="tag">{{$.T "Cover"}}</span>{{else}}<form method="post" action="/cars/stock/{{$u.ID}}/photos/{{.ID}}/cover"><button type="submit" class="secondary">{{$.T "Make it the cover"}}</button></form>{{end}}
     <form method="post" action="/cars/stock/{{$u.ID}}/photos/{{.ID}}/remove"><button type="submit" class="secondary">{{$.T "Remove"}}</button></form></figcaption></figure>{{end}}</div>{{end}}
@@ -316,4 +317,5 @@
   {{end}}
 </section>
 {{end}}
+<div hx-get="/cars/stock/{{$u.ID}}/thread" hx-trigger="load" hx-swap="outerHTML"></div>
 {{end}}

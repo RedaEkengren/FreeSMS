@@ -264,13 +264,13 @@ var swept = map[string]string{
 
 	// Dealer
 	"GET /cars/stock": "", "GET /cars/stock.csv": "", "GET /cars/pipeline": "", "POST /cars/stock/ageing": "", "POST /cars/pipeline/stall": "", "GET /cars/stock/new": "", "GET /cars/consign": "", "GET /cars/results": "", "POST /cars/feed": "", "POST /cars/feed/webhook": "", "GET /feed/v1/stock.json": "", "POST /cars/consign": "", "POST /cars/stock": "",
-	"GET /cars/stock/{id}": "sweep", "POST /cars/stock/{id}/move": "sweep", "POST /cars/stock/{id}/checks": "sweep",
+	"GET /cars/stock/{id}": "sweep", "GET /cars/stock/{id}/sign": "sweep", "POST /cars/stock/{id}/move": "sweep", "POST /cars/stock/{id}/checks": "sweep",
 	"POST /cars/stock/{id}/checks/override": "sweep", "POST /cars/stock/{id}/costs": "sweep",
 	"POST /cars/stock/{id}/costs/{cost}/reverse": "sweep",
 	"POST /cars/stock/{id}/reserve":              "sweep", "POST /cars/stock/{id}/reservations/{res}/extend": "sweep",
 	"POST /cars/stock/{id}/reservations/{res}/deposit": "sweep", "POST /cars/stock/{id}/reservations/{res}/end": "sweep",
 	"POST /cars/stock/{id}/reservations/{res}/terms": "sweep",
-	"GET /rental/damage/{id}":                        "sweep", "POST /rental/damage/{id}/steps": "sweep", "POST /rental/damage/{id}/job": "sweep", "POST /rental/units/{id}/service-plan": "sweep", "POST /rental/units/{id}/service-done": "sweep", "GET /rental/service": "", "POST /rental/units/{id}/service-job": "sweep", "POST /rental/service/blocks/{id}/confirm": "sweep", "POST /rental/service/plan": "", "GET /rental/tyres": "", "POST /rental/tyres/jobs": "", "POST /rental/service/horizon": "", "POST /rental/courtesy": "", "POST /rental/courtesy/extend": "",
+	"GET /rental/damage/{id}":                        "sweep", "POST /rental/damage/{id}/steps": "sweep", "POST /rental/damage/{id}/job": "sweep", "POST /rental/units/{id}/service-plan": "sweep", "POST /rental/units/{id}/service-done": "sweep", "GET /rental/service": "", "POST /rental/units/{id}/service-job": "sweep", "POST /rental/service/blocks/{id}/confirm": "sweep", "POST /rental/service/plan": "", "GET /rental/tyres": "", "POST /rental/tyres/jobs": "", "POST /rental/service/horizon": "", "POST /rental/courtesy": "", "POST /threads/edit": "", "GET /vehicles/{id}/thread": "sweep", "POST /vehicles/{id}/thread": "sweep", "GET /jobs/{id}/thread": "sweep", "POST /jobs/{id}/thread": "sweep", "GET /cars/stock/{id}/thread": "sweep", "POST /cars/stock/{id}/thread": "sweep", "GET /rental/bookings/{id}/thread": "sweep", "POST /rental/bookings/{id}/thread": "sweep", "GET /dealer/plates": "", "POST /dealer/plates/licence": "", "POST /dealer/plates/plate": "", "POST /dealer/plates/out": "", "POST /dealer/plates/back": "", "POST /dealer/plates/mark": "", "POST /rental/courtesy/extend": "",
 	"POST /rental/bookings/{id}/deposit/{what}": "sweep",
 	"POST /rental/charge-classes":               "sweep", "POST /rental/bookings/{id}/charges": "sweep",
 	"POST /rental/bookings/{id}/charges/{charge}/{what}": "sweep",

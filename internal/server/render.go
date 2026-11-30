@@ -311,6 +311,8 @@ type pageData struct {
 	Deals dealData
 	// Rental: every rental page's data, in one place.
 	Rental rentalData
+	// A record's conversation (#238).
+	Thread *threadData
 }
 
 // intakeBooking is the booking behind an intake, with the people the desk
@@ -581,7 +583,7 @@ func (d pageData) Plural(key string, count int) string {
 func parseTemplates() (map[string]*template.Template, error) {
 	pages := []string{"login", "jobs", "job", "board", "newjob", "parts", "inspect", "shared", "status", "planclash", "lineedit", "enquiries", "enquiry", "proposal", "offer", "calendar", "booking", "search", "vehicle", "time", "labour", "dashboard", "privacy", "stock", "scan", "labels", "accounting", "invoice", "einvoice", "shop", "customer", "day", "followup", "comeback", "outsourced", "outsourcedlist", "import", "importbatch", "start", "invoiceexample", "help", "credit", "rebill", "docview", "summary", "summarydoc", "supply", "order", "timeline", "duplicates", "merge", "customers", "customercard", "tyres", "tyreset", "customertyres", "storage", "jobtyres", "tyreextras", "campaigns", "campaign", "tyrechanges", "storagefees", "rentalservice", "rentaltyres", "vehicletyres", "agreement", "abandoned", "storagelabels", "storagescan", "sell", "checklists", "part", "staff", "account", "mine", "rota", "schedule", "receivables", "setup", "contract", "outbox", "paymentflows", "reconcile", "identity", "technicians", "home", "error"}
 	// Dealer
-	pages = append(pages, "carcalc", "leads", "lead", "testdrive", "deal", "carstock", "carbuy", "carunit", "carconsign", "carresults", "carpipeline", "carsupplier", "feedtoken")
+	pages = append(pages, "carcalc", "leads", "lead", "testdrive", "deal", "carstock", "carbuy", "carunit", "carconsign", "carresults", "carpipeline", "dealerplates", "carsign", "thread", "carsupplier", "feedtoken")
 	pages = append(pages, rentalPages...)
 	out := make(map[string]*template.Template, len(pages))
 	for _, name := range pages {

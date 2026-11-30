@@ -1,0 +1,46 @@
+{{define "content"}}
+<h1>{{.T "Dealer plates"}}</h1>
+<p class="waiting">{{.T "Which plate is on which car, who is driving it and why. A plate is out on one car at a time, and a car carries one plate."}}</p>
+
+<h2>{{.T "Plates"}}</h2>
+{{with .Dealer.Plates}}<ul class="lines">{{range .}}
+  <li><div class="row"><span class="plate">{{.Plate}}</span>
+    <span class="tag{{if .Out}} late{{end}}">{{if .Out}}{{$.T "Out"}}{{else if eq .State "usable"}}{{$.T "In the shop"}}{{else if eq .State "lost"}}{{$.T "Lost"}}{{else}}{{$.T "Retired"}}{{end}}</span></div>
+    <div class="waiting">{{$.T "Licence %s" .LicenceRef}} &middot; {{$.T "ends %s" ($.Date .LicenceEnds "2 Jan 2006")}}</div>
+    {{if ne .State "retired"}}<form method="post" action="/dealer/plates/mark" class="inline"><input type="hidden" name="plate" value="{{.ID}}">
+      <select name="kind">{{if eq .State "lost"}}<option value="found">{{$.T "Found"}}</option>{{else}}<option value="lost">{{$.T "Lost"}}</option>{{end}}<option value="retired">{{$.T "Retired"}}</option></select>
+      <input name="reason" maxlength="300" required placeholder="{{$.T "Why"}}"><button type="submit" class="secondary">{{$.T "Record"}}</button></form>{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">{{.T "No dealer plates yet. Record the licence first, then its plates."}}</p>{{end}}
+
+{{if .Session.Scope.Role.RunsTheShop}}
+<details><summary>{{.T "Record a licence"}}</summary>
+<form method="post" action="/dealer/plates/licence">
+  <label>{{.T "Reference"}} <input name="reference" maxlength="100" required></label>
+  <label>{{.T "Valid from"}} <input type="date" name="from" required></label>
+  <label>{{.T "Valid to"}} <input type="date" name="to" required></label>
+  <label>{{.T "Insurer"}} <input name="insurer" maxlength="200" required></label>
+  <label>{{.T "Policy"}} <input name="policy" maxlength="100" required></label>
+  <button type="submit">{{.T "Record the licence"}}</button></form></details>
+{{end}}
+
+<h2>{{.T "Hand out a plate"}}</h2>
+{{with .Dealer.Plates}}<form method="post" action="/dealer/plates/out">
+  <label>{{$.T "Plate"}} <select name="plate">{{range .}}{{if and (eq .State "usable") (not .Out)}}<option value="{{.ID}}">{{.Plate}}</option>{{end}}{{end}}</select></label>
+  <label>{{$.T "Car"}} <input name="registration" required placeholder="{{$.T "Registration"}}"></label>
+  <label>{{$.T "For"}} <select name="purpose">{{range $.Dealer.PlateUsePurposes}}<option value="{{.}}">{{$.T ($.Dealer.PlatePurposeLabel .)}}</option>{{end}}</select></label>
+  <label>{{$.T "Driver"}} <input name="driver" maxlength="200" placeholder="{{$.T "Name"}}"></label>
+  <label>{{$.T "Driving licence category"}} <input name="category" maxlength="20" required></label>
+  <label>{{$.T "Driving licence ends"}} <input type="date" name="licence_ends" required></label>
+  <label>{{$.T "Back by"}} <input type="datetime-local" name="back" required></label>
+  <label>{{$.T "Odometer out"}} <input name="km" inputmode="numeric"></label>
+  <p class="waiting">{{$.T "The category and when the licence ends are kept, never its number. A car with a registration of its own is let go with a warning: whether a dealer licence covers it is not settled."}}</p>
+  <button type="submit">{{$.T "Hand it out"}}</button></form>{{end}}
+
+<h2>{{.T "Uses"}}</h2>
+{{with .Dealer.PlateUses}}<ul class="lines">{{range .}}
+  <li><div class="row"><span><span class="plate">{{.Plate}}</span> {{$.T ($.Dealer.PlatePurposeLabel .Purpose)}}{{with .Driver}} &middot; {{.}}{{end}}</span>
+    <span class="tag{{if .Late}} late{{end}}">{{if .Returned}}{{$.T "Back %s" ($.Date ($.Local .BackAt) "2 Jan 15:04")}}{{else}}{{$.T "Back by %s" ($.Date ($.Local .Expected) "2 Jan 15:04")}}{{end}}</span></div>
+    <div class="waiting">{{$.T "Out %s" ($.Date ($.Local .Out) "2 Jan 15:04")}}{{if .Warned}} &middot; <span class="tag">{{$.T "The car has a registration of its own"}}</span>{{end}}</div>
+    {{if not .Returned}}<form method="post" action="/dealer/plates/back" class="inline"><input type="hidden" name="use" value="{{.ID}}"><input name="km" inputmode="numeric" placeholder="{{$.T "Odometer in"}}"><button type="submit" class="secondary">{{$.T "Back"}}</button></form>{{end}}</li>{{end}}</ul>
+{{else}}<p class="empty">{{.T "No plate has been out."}}</p>{{end}}
+{{end}}

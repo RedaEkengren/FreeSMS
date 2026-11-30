@@ -12,6 +12,10 @@ package workshop_test
 // Tenant isolation is separate and stays underneath: row level security
 // keeps every one of these inside the caller's shop whatever its role.
 var everyRole = map[string]string{
+	// Conversations (#238): each kind of record decides for itself who may talk
+	// about it, in mayThread, the same as that record's own page.
+	"PostThreadMessage": "each kind of record decides who may write on it (mayThread)", "EditThreadMessage": "its author, on a record they may still write on",
+	"ThreadOf": "each kind of record decides who may read it (mayThread)", "MarkMentionsRead": "the reader's own mentions", "Colleagues": "the names of the people who work here",
 	// One's own.
 	"SaveDraft": "the caller's own draft", "LoadDraft": "the caller's own draft",
 	"DiscardDraft":        "the caller's own draft",
