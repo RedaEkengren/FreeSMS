@@ -161,27 +161,52 @@ func PlanDueServices(ctx context.Context, pool *pgxpool.Pool, scope access.Scope
 	}); err != nil {
 		return 0, nil, err
 	}
-	for _, r := range due {
-		if r.Planned() {
-			continue
-		}
-		id, err := planOne(ctx, pool, scope, r, now, loc)
+	for _, group := range sameWeek(due) {
+		id, err := planOne(ctx, pool, scope, group, now, loc)
 		if err != nil {
 			return planned, unplaced, err
 		}
 		if id == "" {
-			unplaced = append(unplaced, r)
+			unplaced = append(unplaced, group...)
 			continue
 		}
-		planned++
+		planned += len(group)
 	}
 	return planned, unplaced, nil
+}
+
+// sameWeek gathers the services with nothing set aside, a unit at a time, so
+// that those falling due within a week of the first of them share one block:
+// the car goes to the workshop once. due is in date order already.
+func sameWeek(due []ServiceRow) [][]ServiceRow {
+	var groups [][]ServiceRow
+	open := map[string]int{} // unit -> index of the group still taking more
+	for _, r := range due {
+		if r.Planned() || r.DueOn == nil {
+			continue
+		}
+		if i, ok := open[r.UnitID]; ok {
+			if first := groups[i][0].DueOn; r.DueOn.Sub(*first) <= 7*24*time.Hour {
+				groups[i] = append(groups[i], r)
+				continue
+			}
+		}
+		open[r.UnitID] = len(groups)
+		groups = append(groups, []ServiceRow{r})
+	}
+	return groups
 }
 
 // planOne sets time aside for one row, or returns "" when there is none to be
 // had. The block is booked first, with a key of its own so a repeat finds it,
 // and the row saying what it is for written after.
-func planOne(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, r ServiceRow, now time.Time, loc *time.Location) (string, error) {
+func planOne(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, group []ServiceRow, now time.Time, loc *time.Location) (string, error) {
+	// The earliest due date sets the deadline; the work of all of them is
+	// done in one stay, so the durations add.
+	r := group[0]
+	for _, g := range group[1:] {
+		r.Duration += g.Duration
+	}
 	n := now.In(loc)
 	// From eight the next morning, to the end of the due day; a service already
 	// due or past is looked for a fortnight ahead.
@@ -222,10 +247,14 @@ func planOne(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, r Serv
 		return "", err
 	}
 	err = database.InScope(ctx, pool, scope, func(ctx context.Context, tx pgx.Tx) error {
-		_, err := tx.Exec(ctx, `
-			INSERT INTO fleet_service_blocks (shop_id, plan_id, block_id, due_on, created_by) VALUES ($1, $2, $3, $4, NULLIF($5, '')::uuid)
-			ON CONFLICT (block_id) DO NOTHING`, scope.ShopID, r.PlanID, id, r.DueOn.Format("2006-01-02"), scope.UserID)
-		return err
+		for _, g := range group {
+			if _, err := tx.Exec(ctx, `
+				INSERT INTO fleet_service_blocks (shop_id, plan_id, block_id, due_on, created_by) VALUES ($1, $2, $3, $4, NULLIF($5, '')::uuid)
+				ON CONFLICT (block_id, plan_id) DO NOTHING`, scope.ShopID, g.PlanID, id, g.DueOn.Format("2006-01-02"), scope.UserID); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
 	return id, err
 }
@@ -332,7 +361,8 @@ func StartServiceJob(ctx context.Context, pool *pgxpool.Pool, scope access.Scope
 		if _, err := tx.Exec(ctx, `
 			UPDATE resource_blocks b SET status = 'released', ended_at = clock_timestamp(), ended_by = NULLIF($3, '')::uuid
 			FROM fleet_service_blocks f JOIN fleet_service_plans p ON p.id = f.plan_id
-			WHERE b.id = f.block_id AND p.unit_id = $1 AND p.kind = $2 AND b.status IN ('held', 'confirmed')`,
+			WHERE b.id = f.block_id AND p.unit_id = $1 AND p.kind = $2 AND b.status IN ('held', 'confirmed')
+			  AND `+blockSharedWithUndone,
 			unitID, kind, scope.UserID); err != nil {
 			return err
 		}
@@ -350,3 +380,11 @@ var (
 	errServiceComplaint = fmt.Errorf("%w: say what the job is, in 500 characters or fewer", ErrInvalid)
 	errServiceNoCar     = fmt.Errorf("%w: a unit that is not a car with a registration has no workshop job", ErrInvalid)
 )
+
+// blockSharedWithUndone is the condition that lets a block go only when no
+// other kind of service it was set aside for is still waiting to be done: a
+// block shared by two kinds outlasts the first of them.
+const blockSharedWithUndone = `NOT EXISTS (
+	SELECT 1 FROM fleet_service_blocks f2 JOIN fleet_service_plans p2 ON p2.id = f2.plan_id
+	WHERE f2.block_id = f.block_id AND p2.unit_id = p.unit_id AND p2.kind <> p.kind
+	  AND NOT EXISTS (SELECT 1 FROM fleet_service_done d WHERE d.unit_id = p2.unit_id AND d.kind = p2.kind AND d.created_at >= f2.created_at))`

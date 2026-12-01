@@ -471,3 +471,54 @@ func TestAUnitWithNoOdometerFallsDueByItsDateAlone(t *testing.T) {
 		t.Error("a job was opened for a unit with no car")
 	}
 }
+
+// Two kinds of service falling due in the same week share one block, as long as
+// both are still to be done; the block goes when the last of them is done.
+func TestTwoServicesDueInTheSameWeekShareOneBlockThatOutlastsTheFirst(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	unit := addUnit(t, pool, workshop.NewRentalUnit{Registration: "SVC 130", FleetNumber: "S9", Category: "Bil"})
+	for _, k := range []string{"service", "inspection"} {
+		if err := workshop.SetServicePlan(ctx, pool, rentalDesk(), unit, workshop.ServicePlan{Kind: k, IntervalMonths: 12, DurationMinutes: 120, InUse: true}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Due three days apart.
+	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), unit, "service", time.Now().AddDate(-1, 0, 10), nil, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), unit, "inspection", time.Now().AddDate(-1, 0, 13), nil, ""); err != nil {
+		t.Fatal(err)
+	}
+	n, unplaced, err := workshop.PlanDueServices(ctx, pool, rentalDesk(), 30)
+	if err != nil || n != 2 || len(unplaced) != 0 {
+		t.Fatalf("planned %d, left %d, %v", n, len(unplaced), err)
+	}
+	var blocks, links int
+	if err := pool.QueryRow(ctx, `SELECT count(DISTINCT block_id), count(*) FROM fleet_service_blocks`).Scan(&blocks, &links); err != nil || blocks != 1 || links != 2 {
+		t.Fatalf("%d blocks, %d links, %v", blocks, links, err)
+	}
+	var minutes int
+	if err := pool.QueryRow(ctx, `SELECT (extract(epoch FROM upper(b.period) - lower(b.period)) / 60)::int FROM resource_blocks b JOIN fleet_service_blocks f ON f.block_id = b.id LIMIT 1`).Scan(&minutes); err != nil || minutes != 240 {
+		t.Errorf("the block is %d minutes: both jobs' time, %v", minutes, err)
+	}
+	status := func() string {
+		var s string
+		if err := pool.QueryRow(ctx, `SELECT b.status FROM resource_blocks b JOIN fleet_service_blocks f ON f.block_id = b.id LIMIT 1`).Scan(&s); err != nil {
+			t.Fatal(err)
+		}
+		return s
+	}
+	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), unit, "service", time.Now(), nil, ""); err != nil {
+		t.Fatal(err)
+	}
+	if got := status(); got != workshop.BlockHeld {
+		t.Fatalf("after the first was done the block is %q: the inspection still needs it", got)
+	}
+	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), unit, "inspection", time.Now(), nil, ""); err != nil {
+		t.Fatal(err)
+	}
+	if got := status(); got != "released" {
+		t.Errorf("after the last was done the block is %q", got)
+	}
+}
