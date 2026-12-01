@@ -194,7 +194,8 @@ func RecordServiceDone(ctx context.Context, pool *pgxpool.Pool, scope access.Sco
 		_, err = tx.Exec(ctx, `
 			UPDATE resource_blocks b SET status = 'released', ended_at = clock_timestamp(), ended_by = NULLIF($3, '')::uuid
 			FROM fleet_service_blocks f JOIN fleet_service_plans p ON p.id = f.plan_id
-			WHERE b.id = f.block_id AND p.unit_id = $1 AND p.kind = $2 AND b.status IN ('held', 'confirmed')`,
+			WHERE b.id = f.block_id AND p.unit_id = $1 AND p.kind = $2 AND b.status IN ('held', 'confirmed')
+			  AND `+blockSharedWithUndone,
 			unitID, kind, scope.UserID)
 		return err
 	})
