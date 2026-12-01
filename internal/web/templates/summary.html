@@ -4,6 +4,7 @@
   <span class="tag">#{{.Job.Number}}</span>
 </div>
 <h1>{{.T "Repair summary"}}</h1>
+{{range .Rental.Courtesy}}{{if .Out}}<p class="error" role="alert">{{$.T "A courtesy car is still out with the customer: %s" .Unit}}</p>{{end}}{{end}}
 <p class="waiting"><a href="/jobs/{{.Job.ID}}">{{.T "Back to the job"}}</a></p>
 
 {{if .Summaries}}

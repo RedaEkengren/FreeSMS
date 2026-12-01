@@ -97,6 +97,23 @@ func TestACourtesyCarIsARentalForTheJobsCustomerThatFollowsThePromise(t *testing
 		t.Error("a loan was extended over a booking that follows")
 	}
 
+	// Out with the customer: the job knows, so handing back the customer's own car can say so.
+	if out, _ := workshop.CourtesyStillOut(ctx, pool, rentalDesk(), job); out {
+		t.Error("a car not yet handed over is out")
+	}
+	if _, err := pool.Exec(ctx, `INSERT INTO rental_booking_events (shop_id, booking_id, kind) VALUES ($1, $2, 'checked_out')`, shopID, booking); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := workshop.CourtesyStillOut(ctx, pool, rentalDesk(), job); err != nil || !out {
+		t.Errorf("a car handed over is out: %v, %v", out, err)
+	}
+	if _, err := workshop.CourtesyStillOut(ctx, pool, rentalDesk(), other); err != nil {
+		t.Errorf("another job: %v", err)
+	}
+	if out, _ := workshop.CourtesyStillOut(ctx, pool, rentalDesk(), other); out {
+		t.Error("another job's car is out because of this one")
+	}
+
 	// Switched off, the history still reads.
 	rentalOff := technician()
 	rentalOff.Modules = workshopOnly

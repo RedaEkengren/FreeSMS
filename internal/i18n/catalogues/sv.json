@@ -9851,6 +9851,7 @@
     "write something, in 2000 characters or fewer": {"other": "skriv något, på högst 2000 tecken"},
     "a conversation hangs on a job, a vehicle, a car in stock or a rental booking": {"other": "ett samtal hör till ett jobb, ett fordon, en bil i lager eller en hyresbokning"},
     "only somebody who works here can be mentioned": {"other": "bara den som arbetar här kan nämnas"},
-    "only the one who wrote a message can change it, and only its newest version": {"other": "bara den som skrev ett meddelande kan ändra det, och bara dess senaste version"}
+    "only the one who wrote a message can change it, and only its newest version": {"other": "bara den som skrev ett meddelande kan ändra det, och bara dess senaste version"},
+    "A courtesy car is still out with the customer: %s": {"other": "En lånebil är fortfarande ute hos kunden: %s"}
   }
 }
