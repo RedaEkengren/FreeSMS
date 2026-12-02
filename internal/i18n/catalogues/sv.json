@@ -8924,6 +8924,7 @@
     "Service book": {"other": "Servicebok"},
     "To whom, when it goes out": {"other": "Till vem, när den lämnas ut"},
     "With %s": {"other": "Hos %s"},
+    "Any salesperson": {"other": "Alla säljare"},
     "lost": {"other": "borttappad"},
     "front": {"other": "fram"},
     "rear": {"other": "bak"},

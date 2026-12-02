@@ -37,13 +37,16 @@
   <label><span>{{.T "Status"}}</span>
     <select name="status"><option value="">{{.T "Any status"}}</option>
       {{range .Dealer.Statuses}}<option value="{{.}}"{{if eq (printf "%s" .) $.Dealer.Form.status}} selected{{end}}>{{$.T .Label}}</option>{{end}}</select></label>
+  {{if $d.Salespeople}}<label><span>{{.T "Salesperson"}}</span>
+    <select name="salesperson"><option value="">{{.T "Any salesperson"}}</option>
+      {{range $d.Salespeople}}<option value="{{.ID}}"{{if eq .ID $.Dealer.Form.salesperson}} selected{{end}}>{{.Name}}</option>{{end}}</select></label>{{end}}
   <label><span>{{.T "Order by"}}</span>
     <select name="sort">
       <option value="">{{.T "Longest in stock"}}</option>
       <option value="days_for_sale"{{if eq $.Dealer.Form.sort "days_for_sale"}} selected{{end}}>{{.T "Longest for sale"}}</option>
       <option value="registration"{{if eq $.Dealer.Form.sort "registration"}} selected{{end}}>{{.T "Registration"}}</option></select></label>
   <button type="submit" class="secondary">{{.T "Show"}}</button>
-  <a href="/cars/stock.csv?bucket={{.Dealer.Form.bucket}}&amp;status={{.Dealer.Form.status}}&amp;sort={{.Dealer.Form.sort}}">{{.T "Download as a spreadsheet"}}</a>
+  <a href="/cars/stock.csv?bucket={{.Dealer.Form.bucket}}&amp;status={{.Dealer.Form.status}}&amp;sort={{.Dealer.Form.sort}}&amp;salesperson={{.Dealer.Form.salesperson}}">{{.T "Download as a spreadsheet"}}</a>
 </form>
 
 {{if $d.Rows}}
@@ -57,6 +60,7 @@
       {{if .Make}}{{.Make}} {{.Model}}{{if .ModelYear}} {{.ModelYear}}{{end}} &middot; {{end}}{{if .OdometerKm}}{{$.T "%s km" ($.Num .Km)}} &middot; {{end}}
       {{$.N "%d day in stock" .DaysInStock}}{{with .DaysForSale}} &middot; {{$.N "%d day for sale" .}}{{end}}
       {{if .Consigned}}&middot; <span class="tag">{{$.T "On consignment"}}</span>{{end}}
+      {{if .Salesperson}}&middot; {{$.T "With %s" .Salesperson}}{{end}}
       {{if .AwayLabel}}&middot; <span class="tag late">{{$.T .AwayLabel}}</span>{{end}}
     </div>
     {{with .Figures}}

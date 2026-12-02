@@ -118,12 +118,14 @@ type StockFilter struct {
 	// "days" (longest in stock first, the default), "days_for_sale" (longest
 	// on offer first, cars not yet for sale last) or "registration".
 	SortBy string
+	// The salesperson holding a car's reservation; empty is every car.
+	SalespersonID string
 }
 
 func (f StockFilter) apply(rows []StockRow) []StockRow {
 	out := rows[:0:0]
 	for _, r := range rows {
-		if (f.Bucket == "" || r.Bucket == f.Bucket) && (f.Status == "" || r.Status == f.Status) {
+		if (f.Bucket == "" || r.Bucket == f.Bucket) && (f.Status == "" || r.Status == f.Status) && (f.SalespersonID == "" || r.SalespersonID == f.SalespersonID) {
 			out = append(out, r)
 		}
 	}

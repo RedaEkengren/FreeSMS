@@ -292,6 +292,9 @@ func (s *Server) handleAcceptCalculation(w http.ResponseWriter, r *http.Request)
 // page would be.
 func stockFilter(r *http.Request, buckets []string) workshop.StockFilter {
 	f := workshop.StockFilter{}
+	if sp := r.URL.Query().Get("salesperson"); len(sp) == 36 {
+		f.SalespersonID = sp
+	}
 	if b := r.URL.Query().Get("bucket"); slices.Contains(buckets, b) {
 		f.Bucket = b
 	}
@@ -326,7 +329,7 @@ func (s *Server) handleCarStock(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	d := &dealerData{Stock: list, Statuses: workshop.StockStatuses,
-		Form: map[string]string{"bucket": f.Bucket, "status": string(f.Status), "sort": f.SortBy}}
+		Form: map[string]string{"bucket": f.Bucket, "status": string(f.Status), "sort": f.SortBy, "salesperson": f.SalespersonID}}
 	days := make([]string, len(lines))
 	for i, l := range lines {
 		days[i] = strconv.Itoa(l)
