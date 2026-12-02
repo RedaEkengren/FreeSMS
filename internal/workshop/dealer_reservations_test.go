@@ -380,3 +380,30 @@ func TestAReservationsTermsAreAFrozenDocument(t *testing.T) {
 		t.Errorf("the buyer made a reservation's terms: %v", err)
 	}
 }
+
+// The stock list says whose reservation a car is under and can be narrowed to
+// one salesperson; the total of what is held does not shrink with the filter.
+func TestTheStockListCanBeNarrowedToTheSalespersonHoldingAReservation(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	reserved := eligibleCar(t, pool)
+	if _, err := workshop.Reserve(ctx, pool, sales(), workshop.NewReservation{StockUnitID: reserved, PartyID: driver(t, pool),
+		ExpiresAt: time.Now().Add(24 * time.Hour), Refundable: true}); err != nil {
+		t.Fatal(err)
+	}
+	all, err := workshop.Stock(ctx, pool, buyerScope())
+	if err != nil || len(all.Rows) != 1 || len(all.Salespeople) != 1 || all.Salespeople[0].ID != sales().UserID {
+		t.Fatalf("the list: %+v, %v", all, err)
+	}
+	mine, err := workshop.StockFiltered(ctx, pool, buyerScope(), workshop.StockFilter{SalespersonID: sales().UserID})
+	if err != nil || len(mine.Rows) != 1 || mine.Rows[0].UnitID != reserved || mine.Rows[0].Salesperson == "" {
+		t.Fatalf("one salesperson's cars: %+v, %v", mine.Rows, err)
+	}
+	if *mine.TotalValueMinor != *all.TotalValueMinor {
+		t.Errorf("the total shrank with the filter: %d against %d", *mine.TotalValueMinor, *all.TotalValueMinor)
+	}
+	none, _ := workshop.StockFiltered(ctx, pool, buyerScope(), workshop.StockFilter{SalespersonID: "00000000-0000-0000-0000-000000000000"})
+	if len(none.Rows) != 0 {
+		t.Errorf("a salesperson with no cars: %+v", none.Rows)
+	}
+}

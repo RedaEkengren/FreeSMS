@@ -41,6 +41,9 @@ type StockRow struct {
 	// not on the lot: the kind of block on its resource at this moment.
 	CoverPhotoID string
 	Away         string
+	// Who holds the car's standing reservation, when it has one: the
+	// salesperson it is with.
+	SalespersonID, Salesperson string
 }
 
 // AwayLabel is what holds the car now, as a catalogue key; empty when it is
@@ -126,7 +129,13 @@ type StockList struct {
 	// not see it. Cars with a missing purchase price are counted apart.
 	TotalValueMinor *int64
 	MissingValue    int
+	// The salespeople holding a reservation on any car in stock, for the
+	// filter: of every car, not of the rows a filter left.
+	Salespeople []StockSalesperson
 }
+
+// StockSalesperson is one person the list can be narrowed to.
+type StockSalesperson struct{ ID, Name string }
 
 // Stock reads the stock list.
 func Stock(ctx context.Context, pool *pgxpool.Pool, scope access.Scope) (StockList, error) {
@@ -169,8 +178,12 @@ func StockFiltered(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, 
 			                                   WHERE c.stock_unit_id = u.id AND NOT stock_cost_post_sale(u.id, c.happened_at)), 0) END,
 			       coalesce((SELECT a.id::text FROM attachments a WHERE a.stock_unit_id = u.id ORDER BY a.position, a.created_at LIMIT 1), ''),
 			       coalesce((SELECT b.kind FROM resource_blocks b WHERE b.resource_id = u.resource_id AND b.status IN ('held', 'confirmed')
-			                   AND b.period @> clock_timestamp() ORDER BY lower(b.period) LIMIT 1), '')
+			                   AND b.period @> clock_timestamp() ORDER BY lower(b.period) LIMIT 1), ''),
+			       coalesce(sp.id::text, ''), coalesce(spp.display_name, '')
 			FROM stock_units u
+			LEFT JOIN vehicle_reservations vr ON vr.stock_unit_id = u.id AND vr.ended_at IS NULL
+			LEFT JOIN users sp ON sp.id = vr.salesperson_id
+			LEFT JOIN people spp ON spp.id = sp.person_id
 			CROSS JOIN today t
 			JOIN vehicles v ON v.id = u.vehicle_id
 			LEFT JOIN vehicle_registrations r ON r.vehicle_id = u.vehicle_id AND r.valid_to IS NULL
@@ -187,7 +200,7 @@ func StockFiltered(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, 
 			var purchase, costs *int64
 			var forSale *int32
 			if err := rows.Scan(&row.UnitID, &row.VehicleID, &row.Registration, &row.VIN, &row.Make, &row.Model, &year,
-				&row.OdometerKm, &row.Status, &row.Reason, &row.OpenedAt, &row.DaysInStock, &forSale, &purchase, &costs, &row.CoverPhotoID, &row.Away); err != nil {
+				&row.OdometerKm, &row.Status, &row.Reason, &row.OpenedAt, &row.DaysInStock, &forSale, &purchase, &costs, &row.CoverPhotoID, &row.Away, &row.SalespersonID, &row.Salesperson); err != nil {
 				return fmt.Errorf("scan stock: %w", err)
 			}
 			if year != nil {
@@ -214,6 +227,13 @@ func StockFiltered(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, 
 	}
 	out.Buckets = ageingLabels(lines)
 	all := out.Rows
+	seen := map[string]bool{}
+	for _, r := range all {
+		if r.SalespersonID != "" && !seen[r.SalespersonID] {
+			seen[r.SalespersonID] = true
+			out.Salespeople = append(out.Salespeople, StockSalesperson{ID: r.SalespersonID, Name: r.Salesperson})
+		}
+	}
 	out.Rows = filter.apply(all)
 	if !figures {
 		return out, nil
