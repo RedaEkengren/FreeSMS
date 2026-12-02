@@ -39,7 +39,13 @@ func (s *Server) platesPage(w http.ResponseWriter, r *http.Request, status int, 
 	if s.handoverError(w, r, err) {
 		return
 	}
-	s.render(w, r, status, "dealerplates", pageData{Title: "Dealer plates", Session: session, Dealer: &dealerData{Plates: plates, PlateUses: uses}, Error: msg})
+	d := &dealerData{Plates: plates, PlateUses: uses}
+	if session.Scope.Role.RunsTheShop() {
+		if d.Licences, err = workshop.DealerLicences(r.Context(), s.pool, session.Scope); err != nil {
+			s.log.Error("read dealer licences", "error", err)
+		}
+	}
+	s.render(w, r, status, "dealerplates", pageData{Title: "Dealer plates", Session: session, Dealer: d, Error: msg})
 }
 
 // plateDone sends the person back to the page, or shows what was refused.

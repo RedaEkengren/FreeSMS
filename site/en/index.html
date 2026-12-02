@@ -283,6 +283,7 @@
     <button type="button" role="tab" data-tab="32">Courtesy car</button>
     <button type="button" role="tab" data-tab="33">Service due</button>
     <button type="button" role="tab" data-tab="34">Stock</button>
+    <button type="button" role="tab" data-tab="35">Dealer plates</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1883,6 +1884,46 @@
     </div>
   </div>
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: Dealer is switched on, a purchase is recorded and the car is on the stock list with its value &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/45-scene-stock-list.spec.ts">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Who drove which car on the dealer plate</h2>
+  <p class="lede">The licence is recorded once, with its insurer and when it ends, never the licence number. The plates go under it, and each time a plate goes out the car, the purpose, the driver, the licence class and when it is due back are written down. A plate is out on one car at a time and a car carries one plate. A plate not back in time goes on the list.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a licence is recorded and a plate put under it. The plate is handed out on a car for a test drive and handed back.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Record the licence</div>
+              <div class="wf-field"><span class="lbl">Reference</span><span data-type="0.6,1.4">HL-2026-1</span></div>
+              <div class="wf-field"><span class="lbl">Insurer</span><span data-type="2.2,1.4">Trygg AB</span></div>
+              <div class="wf-field"><span class="lbl">Plate</span><span data-type="4,1">HL 001</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">Add the plate</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Hand it out</div>
+              <div class="wf-field"><span class="lbl">Plate</span><span data-type="8.4,1">HL 001</span></div>
+              <div class="wf-field"><span class="lbl">Driver</span><span data-type="9.8,1.6">Tess Provkörare</span></div>
+              <div class="wf-field"><span class="lbl">Car</span><span data-type="11.6,1">PRV 123</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="14">Hand it out</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Plates</div>
+              <div class="cl-qrow"><span>HL 001</span><span class="rd-tag rd-risk">Out</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="19.5"><span>HL 001</span><span class="rd-tag pass">In the shop</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The licence is recorded with its insurer and end date, and the plate put under it. The licence number is never kept.</div>
+      <div class="an-cap" data-t="8,15.8">The plate is handed out on a car: who drives, for what, the licence class and when it is due back.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The plate is out until it is handed back. Then it stands in the shop again, and the log shows who had it.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a licence is recorded, a plate put under it, handed out on a car and handed back &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/46-scene-dealer-plates.spec.ts">read the test</a>. Names and registration numbers are <span class="wf-example">examples</span>.</p>
 </section>
   </div>
 </section>

@@ -39,6 +39,7 @@ type dealerData struct {
 	Sign      *workshop.PriceSign
 	Plates    []workshop.DealerPlate
 	PlateUses []workshop.PlateUse
+	Licences  []workshop.DealerLicence
 	// What was typed, given back when it was refused.
 	Form map[string]string
 	// The request's own key, so a form sent twice buys the car once.

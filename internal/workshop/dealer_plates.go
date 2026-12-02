@@ -377,6 +377,39 @@ func WhoHadPlate(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, pl
 	return out, err
 }
 
+// DealerLicences lists the licences, the newest first, so a plate can be put
+// under one: a renewal is another row, and the page offers them all. For
+// whoever runs the shop, in a shop that runs the car sales.
+func DealerLicences(ctx context.Context, pool *pgxpool.Pool, scope access.Scope) ([]DealerLicence, error) {
+	if !scope.Role.RunsTheShop() {
+		return nil, access.ErrForbidden
+	}
+	if err := scope.Require(access.Dealer); err != nil {
+		return nil, err
+	}
+	var out []DealerLicence
+	err := database.InScope(ctx, pool, scope, func(ctx context.Context, tx pgx.Tx) error {
+		rows, err := tx.Query(ctx, `
+			SELECT l.id::text, l.reference, l.valid_from, l.valid_to, l.insurer, l.policy,
+			       l.valid_to < (clock_timestamp() AT TIME ZONE s.timezone)::date,
+			       l.valid_to BETWEEN (clock_timestamp() AT TIME ZONE s.timezone)::date AND (clock_timestamp() AT TIME ZONE s.timezone)::date + 30
+			FROM dealer_licences l, shops s ORDER BY l.valid_to DESC, l.created_at DESC`)
+		if err != nil {
+			return err
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var l DealerLicence
+			if err := rows.Scan(&l.ID, &l.Reference, &l.ValidFrom, &l.ValidTo, &l.Insurer, &l.Policy, &l.Expired, &l.EndsSoon); err != nil {
+				return err
+			}
+			out = append(out, l)
+		}
+		return rows.Err()
+	})
+	return out, err
+}
+
 // DealerPlate is a plate with its licence and where it is.
 type DealerPlate struct {
 	ID, Plate, State string
