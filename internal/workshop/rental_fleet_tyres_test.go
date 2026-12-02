@@ -189,3 +189,31 @@ func TestAWinterRentalOnTheWrongTyresLacksThemAndMayBeLetGoWithAReason(t *testin
 		t.Error("a winter set on the car still lacks winter tyres")
 	}
 }
+
+// A car that needs a change for winter says how many rentals still to come fall
+// in the winter period, so the desk sees the handovers that will lack tyres.
+func TestACarOnTheWrongTyresSaysHowManyWinterRentalsAreComing(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	v := rentableVan(t, pool)
+	if _, err := v.book(pool, time.Date(2031, 1, 10, 9, 0, 0, 0, time.UTC), time.Date(2031, 1, 12, 9, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	// One that starts in November and runs into December counts; one in May does not.
+	if _, err := v.book(pool, time.Date(2030, 11, 29, 9, 0, 0, 0, time.UTC), time.Date(2030, 12, 2, 9, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := v.book(pool, in2031(10, 9), in2031(12, 9)); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := workshop.FleetTyreChange(ctx, pool, rentalDesk(), "winter")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, r := range rows {
+		if r.WinterRentals == 2 {
+			return
+		}
+	}
+	t.Errorf("no car counts two winter rentals: %+v", rows)
+}

@@ -17,7 +17,7 @@
   <ul class="lines">
     {{range .Rental.FleetTyres}}
     <li><label class="check">{{if .NeedsChange}}<input type="checkbox" name="unit" value="{{.UnitID}}" checked>{{end}} <a href="/rental/units/{{.UnitID}}">{{.Label}}</a></label>
-      <div class="waiting">{{if .OnSeason}}{{$.T .OnSeason}}{{else}}{{$.T "No set on record"}}{{end}}{{if .NeedsChange}} &middot; <span class="tag late">{{$.T "Needs a change"}}</span>{{if .StoredRight}} &middot; {{$.T "%d sets of the right season in storage" .StoredRight}}{{end}}{{end}}</div></li>
+      <div class="waiting">{{if .OnSeason}}{{$.T .OnSeason}}{{else}}{{$.T "No set on record"}}{{end}}{{if .NeedsChange}} &middot; <span class="tag late">{{$.T "Needs a change"}}</span>{{if .StoredRight}} &middot; {{$.T "%d sets of the right season in storage" .StoredRight}}{{end}}{{if .WinterRentals}} &middot; <span class="tag late">{{$.T "%d rentals in the winter period are booked on it" .WinterRentals}}</span>{{end}}{{end}}</div></li>
     {{end}}
   </ul>
   <button type="submit">{{.T "Open a job for each picked"}}</button>
