@@ -141,7 +141,7 @@ func TestTheRentalPricesPage(t *testing.T) {
 			t.Errorf("the prices page lacks %q", want)
 		}
 	}
-	resp = postModuleForm(t, owner, ts.URL, "/rental/plans", url.Values{"name": {"x"}, "category": {"x"}, "vat_percent": {"25"}, "season_rule": {"split"}})
+	resp = postModuleForm(t, desk, ts.URL, "/rental/plans", url.Values{"name": {"x"}, "category": {"x"}, "vat_percent": {"25"}, "season_rule": {"split"}})
 	if resp.StatusCode != http.StatusForbidden {
 		t.Errorf("the rental desk adding a plan: %d", resp.StatusCode)
 	}
