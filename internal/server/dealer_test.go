@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"encoding/xml"
 	"io"
 	"net/http"
 	"net/url"
@@ -532,6 +533,20 @@ func TestTheStockFeedIsServedOnceItIsPublished(t *testing.T) {
 	req.Header.Set("If-None-Match", resp.Header.Get("ETag"))
 	if again, err := anyone.Do(req); err != nil || again.StatusCode != http.StatusNotModified {
 		t.Errorf("the same feed asked for with its ETag: %v, %v", again, err)
+	}
+	// The same cars as XML: the same fields, nothing the JSON leaves out.
+	xmlResp, err := anyone.Get(ts.URL + "/feed/v1/stock.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	xmlBody := readBody(t, xmlResp)
+	if xmlResp.StatusCode != http.StatusOK || !strings.HasPrefix(xmlResp.Header.Get("Content-Type"), "application/xml") ||
+		!strings.Contains(xmlBody, "<price_minor_including_vat>12990000</price_minor_including_vat>") ||
+		!strings.Contains(xmlBody, "<item>Dragkrok</item>") || strings.Contains(xmlBody, "8543210") || strings.Contains(xmlBody, "Sam") {
+		t.Fatalf("the XML feed: %d\n%s", xmlResp.StatusCode, xmlBody)
+	}
+	if err := xml.Unmarshal([]byte(xmlBody), new(struct{ XMLName xml.Name })); err != nil {
+		t.Errorf("the XML feed is not XML: %v", err)
 	}
 }
 
