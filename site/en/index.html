@@ -285,6 +285,7 @@
     <button type="button" role="tab" data-tab="34">Stock</button>
     <button type="button" role="tab" data-tab="35">Dealer plates</button>
     <button type="button" role="tab" data-tab="36">Damage</button>
+    <button type="button" role="tab" data-tab="37">Charges</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1961,6 +1962,43 @@
     </div>
   </div>
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: the protocol is filled in at check-out and check-in, a torn cloth becomes a damage case and a workshop job is opened &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/47-scene-rental-damage.spec.ts">read the test</a>. Names and registrations are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>The congestion tax that lands on the right renter</h2>
+  <p class="lede">Congestion tax, parking fees and tolls come to the shop as the vehicle's owner. Which rental had the car is read from the registration and the actual handovers. Near a handover a person decides, and the charge then lands on that rental as a charge to confirm.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a congestion tax is recorded on a registration, shown against the rental that had the car and passed on to it.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Record a charge</div>
+              <div class="wf-field"><span class="lbl">Registration</span><span data-type="0.6,1.2">TLT 001</span></div>
+              <div class="wf-field"><span class="lbl">Amount, in kronor</span><span data-type="2.4,0.8">45</span></div>
+              <div class="wf-field"><span class="lbl">Their reference</span><span data-type="3.8,1.2">TS-4711</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">Record the charge</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Charges for vehicles</div>
+              <div class="cl-qrow"><span>Congestion tax &middot; TLT 001 &middot; TS-4711</span><span>45 kr</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">Pass it to the rental</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Charges for vehicles</div>
+              <div class="cl-qrow"><span>Congestion tax &middot; TLT 001</span><span class="rd-tag pass">passed to the rental</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The charge is recorded with registration, time, amount and the authority's reference.</div>
+      <div class="an-cap" data-t="8,15.8">It is read against the handovers. Near a handover a person picks the rental.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The charge stands on that rental and waits to be confirmed before it is invoiced.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a congestion tax is recorded on a returned trailer and passed on to the rental that had it &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/48-scene-vehicle-charges.spec.ts">read the test</a>. Registrations and amounts are <span class="wf-example">examples</span>.</p>
 </section>
   </div>
 </section>

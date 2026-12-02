@@ -288,6 +288,7 @@
     <button type="button" role="tab" data-tab="34">Lagret</button>
     <button type="button" role="tab" data-tab="35">Skyltar</button>
     <button type="button" role="tab" data-tab="36">Skadan</button>
+    <button type="button" role="tab" data-tab="37">Avgifter</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1907,6 +1908,43 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: protokollet fylls i vid utlämning och återlämning, en trasig duk blir ett skadeärende och ett verkstadsjobb öppnas &ndash; <a href="{{test "e2e/tests/47-scene-rental-damage.spec.ts" "a torn cloth at the return becomes a damage case, not a charge"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Trängselskatten som hamnar hos rätt hyresgäst</h2>
+  <p class="lede">Trängselskatt, parkeringsavgifter och vägtullar kommer till verkstaden som bilens ägare. Vilken uthyrning som hade bilen läses ur registreringsnumret och de faktiska utlämningarna. Ligger tiden nära en utlämning avgör en människa, och avgiften landar då som en avgift att bekräfta på just den uthyrningen.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en trängselskatt läggs in på ett registreringsnummer, visas mot uthyrningen som hade bilen och skickas vidare till den.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Record a charge"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Registration"}}</span><span data-type="0.6,1.2">TLT 001</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="2.4,0.8">45</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Their reference"}}</span><span data-type="3.8,1.2">TS-4711</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">{{t "Record the charge"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Charges for vehicles"}}</div>
+              <div class="cl-qrow"><span>{{t "Congestion tax"}} &middot; TLT 001 &middot; TS-4711</span><span>45 kr</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">{{t "Pass it to the rental"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Charges for vehicles"}}</div>
+              <div class="cl-qrow"><span>{{t "Congestion tax"}} &middot; TLT 001</span><span class="rd-tag pass">{{t "passed to the rental"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Avgiften läggs in med registreringsnummer, tid, belopp och myndighetens referens.</div>
+      <div class="an-cap" data-t="8,15.8">Den läses mot utlämningarna. Ligger tiden nära en utlämning väljer en person uthyrningen.</div>
+      <div class="an-cap" data-t="16,23.6">Avgiften står på den uthyrningen och väntar på att bekräftas innan den faktureras.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en trängselskatt läggs in på en återlämnad släpvagn och skickas vidare till uthyrningen som hade den &ndash; <a href="{{test "e2e/tests/48-scene-vehicle-charges.spec.ts" "a congestion tax charge is passed on to the rental that had the car"}}">läs testet</a>. Registreringsnummer och belopp är <span class="wf-example">exempel</span>.</p>
 </section>
   </div>
 </section>
