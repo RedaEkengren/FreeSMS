@@ -9762,6 +9762,7 @@
     "pick from 1 to 100 units": {"other": "välj mellan 1 och 100 enheter"},
     "summer or winter": {"other": "sommar eller vinter"},
     "%d sets of the right season in storage": {"other": "%d uppsättningar av rätt säsong i lager"},
+    "%d rentals in the winter period are booked on it": {"other": "%d uthyrningar under vinterperioden är bokade på den"},
     "A rental holds these cars then, so nothing was moved or cancelled. Decide on them:": {"other": "En uthyrning håller de här bilarna då, så inget flyttades eller avbokades. Avgör dem:"},
     "Jobs opened: %d.": {"other": "Jobb öppnade: %d."},
     "Needs a change": {"other": "Behöver bytas"},

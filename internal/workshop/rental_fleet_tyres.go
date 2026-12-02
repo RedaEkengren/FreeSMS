@@ -35,6 +35,10 @@ type FleetTyreRow struct {
 	StoredRight int
 	// Whether it needs a change for the season asked.
 	NeedsChange bool
+	// How many rentals still to come, held or confirmed, touch the winter
+	// period, 1 December to 31 March: for a car that needs a change, each is a
+	// handover that will lack its tyres.
+	WinterRentals int
 }
 
 // seasonsFor are the sets that will do for a season: all-season where allowed,
@@ -69,8 +73,15 @@ func FleetTyreChange(ctx context.Context, pool *pgxpool.Pool, scope access.Scope
 			                 ORDER BY ts.created_at DESC LIMIT 1), ''),
 			       (SELECT count(*)::int FROM tyre_sets ts JOIN shop_own_customers o ON o.customer_id = ts.customer_id
 			        JOIN tyre_set_placements pl ON pl.tyre_set_id = ts.id AND pl.removed_at IS NULL
-			        WHERE ts.season = ANY($1))
-			FROM rental_units u
+			        WHERE ts.season = ANY($1)),
+			       (SELECT count(*)::int FROM resource_blocks k
+			        WHERE k.resource_id = u.resource_id AND k.kind = 'rental' AND k.status IN ('held', 'confirmed')
+			          AND NOT (k.status = 'held' AND k.expires_at <= clock_timestamp())
+			          AND (upper_inf(k.period) OR upper(k.period) > clock_timestamp())
+			          AND EXISTS (SELECT 1 FROM generate_series(extract(year FROM lower(k.period) AT TIME ZONE z.timezone)::int - 1,
+			                                                    extract(year FROM CASE WHEN upper_inf(k.period) THEN greatest(lower(k.period), clock_timestamp()) + interval '1 year' ELSE upper(k.period) END AT TIME ZONE z.timezone)::int) y
+			                      WHERE k.period && tstzrange(make_timestamptz(y, 12, 1, 0, 0, 0, z.timezone), make_timestamptz(y + 1, 4, 1, 0, 0, 0, z.timezone))))
+			FROM rental_units u CROSS JOIN (SELECT timezone FROM shops LIMIT 1) z
 			JOIN resources r ON r.id = u.resource_id AND r.retired_at IS NULL AND r.vehicle_id IS NOT NULL
 			JOIN fleet_memberships m ON m.unit_id = u.id AND m.left_at IS NULL
 			LEFT JOIN vehicle_registrations reg ON reg.vehicle_id = r.vehicle_id AND reg.valid_to IS NULL
@@ -81,7 +92,7 @@ func FleetTyreChange(ctx context.Context, pool *pgxpool.Pool, scope access.Scope
 		defer rows.Close()
 		for rows.Next() {
 			var f FleetTyreRow
-			if err := rows.Scan(&f.UnitID, &f.Label, &f.Registration, &f.OnSeason, &f.StoredRight); err != nil {
+			if err := rows.Scan(&f.UnitID, &f.Label, &f.Registration, &f.OnSeason, &f.StoredRight, &f.WinterRentals); err != nil {
 				return err
 			}
 			f.NeedsChange = !slices.Contains(seasonsFor(season), f.OnSeason)
