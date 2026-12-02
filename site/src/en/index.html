@@ -282,6 +282,10 @@
     <button type="button" role="tab" data-tab="28">Erasing a person</button>
     <button type="button" role="tab" data-tab="29">Take it all with you</button>
     <button type="button" role="tab" data-tab="30">Ready for e-invoicing</button>
+    <button type="button" role="tab" data-tab="31">Rental booking</button>
+    <button type="button" role="tab" data-tab="32">Courtesy car</button>
+    <button type="button" role="tab" data-tab="33">Service due</button>
+    <button type="button" role="tab" data-tab="34">Stock</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1679,6 +1683,153 @@
   <p class="truth">The labels and sentences come from the product's own language catalogue. The flow is run against the real product in a browser: the workshop states its details, the customer card is filled in, a wrong country is refused, and the invoice prints the reference and keeps it when the card is changed &ndash; <a href="{{test "e2e/tests/41-einvoice-details.spec.ts" "the details an electronic invoice needs are asked for and frozen onto the invoice"}}">read the test</a> and <a href="{{test "e2e/tests/41-einvoice-details.spec.ts" "an invoice that was issued without the details says what it lacks, and one with them is written as an electronic invoice"}}">the test of the file itself</a>. Names and details are <span class="wf-example">example</span>.</p>
 </section>
 
+
+<section class="scene pane" role="tabpanel">
+  <h2>The same van cannot be rented out twice</h2>
+  <p class="lede">A rental car is booked on a timeline the database itself guards. Two renters over the same time is impossible however many press at once, and a refused booking leaves nothing behind. After the first rental and its cleaning time the van is free again.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: Rita books a van for two days. Ture tries the same time and is refused with the reason. He books after the first rental ends and gets it.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "rental_agent"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Rental unit"}} V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>{{t "Renter"}}: Rita Hyrare</span><span class="rd-tag pass">{{t "Booked"}}</span></div>
+              <div class="an-muted">10 &ndash; 12</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Rental unit"}} V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>{{t "Renter"}}: Ture Tvåan</span><span class="rd-tag rd-risk">11 &ndash; 13</span></div>
+              <div class="an-muted an-fade" data-t="10">{{t "it is taken then by a rental"}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Rental unit"}} V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>{{t "Renter"}}: Rita Hyrare</span><span class="rd-tag pass">{{t "Booked"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="18"><span>{{t "Renter"}}: Ture Tvåan</span><span class="rd-tag pass">{{t "Booked"}}</span></div>
+              <div class="an-muted">10 &ndash; 12 &middot; 14 &ndash; 15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Rita books the van for two days. The booking and the unit's busy time are written in one transaction.</div>
+      <div class="an-cap" data-t="8,15.8">Ture wants it over the same time and is refused with the reason. Nothing was created for him, and the booking cannot be forced.</div>
+      <div class="an-cap" data-t="16,23.6">After Rita returns it and it is cleaned, Ture books the day after. The time is free, and the database keeps track.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: Rental is switched on, a van joins the fleet and is priced, it is booked, a second booking over the same time is refused with the reason and a later one accepted &ndash; <a href="{{test "e2e/tests/42-scene-rental-booking.spec.ts" "a van cannot be rented to two people at once"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>A courtesy car for the workshop customer</h2>
+  <p class="lede">The customer who leaves their car is lent one from the rental fleet. The loan hangs on the job and lasts until the job's promise, the car is blocked in the rental calendar like any rental, and the agreement and licence check apply at handover. If the car is still out when the customer's car is collected, the summary says so.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a job has a promise. The front desk lends the customer a car. The job shows that the courtesy car is out until the promise.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "rental_agent"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">LAN 123 &middot; Kopplingen slirar</div>
+              <div class="cl-qrow"><span>Lena Lånebil</span><span class="rd-tag">{{t "Booked"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">{{t "Lend a car"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Lend a car"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Car"}}</span><span data-type="8.4,1.4">V1 &middot; HYR 001</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Price plan"}}</span><span data-type="10,1.6">Dygn liten van</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">{{t "Lend the car"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">LAN 123 &middot; Kopplingen slirar</div>
+              <div class="cl-qrow"><span><span class="rd-tag">{{t "Courtesy car"}}</span> V1 &middot; HYR 001</span><span class="rd-tag pass">{{t "Booked"}}</span></div>
+              <div class="an-muted an-fade" data-t="18">{{t "It is lent until the job is promised, and the agreement and licence check are asked at handover as for any rental."}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The job has a promise. The customer wants a car meanwhile, and the front desk opens &ldquo;Lend a car&rdquo; on the job.</div>
+      <div class="an-cap" data-t="8,15.8">The front desk picks a car from the rental fleet and a price plan. The loan costs what the plan says and runs to the promise.</div>
+      <div class="an-cap" data-t="16,23.6">The job shows the courtesy car is out, and the rental calendar has blocked it. Nobody can rent out the same car over the loan.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a job gets a promise, a car is lent from the fleet and the job shows the loan &ndash; <a href="{{test "e2e/tests/43-scene-courtesy-car.spec.ts" "a customer whose car is in the workshop is lent a car from the rental fleet"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>The service closes the calendar before it falls due</h2>
+  <p class="lede">A fleet car gets a service plan: how often, and how long it takes. As the date approaches FreeSMS sets time aside in the first free stretch before it falls due, without moving or cancelling anything. With no free stretch it stays as something to resolve. Two kinds of service in the same week share one block, so the car goes to the workshop once.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a service plan is saved. The service falls due with no time set aside. The desk sets time aside and confirms it.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "rental_agent"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Plan a service"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Every how many months"}}</span><span data-type="0.6,0.8">12</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Hours it takes"}}</span><span data-type="2,0.8">4</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.5">{{t "Save the plan"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Service"}} &middot; V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>{{t "No time set aside"}}</span><span class="rd-tag rd-risk">!</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="11">{{t "Set time aside"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Service"}} &middot; V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>{{t "Held"}}</span><span class="rd-tag pass">&#10003;</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="19">{{t "Confirm the time"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The plan says how often the car goes to service and how long it takes. The last time is what is counted from.</div>
+      <div class="an-cap" data-t="8,15.8">The service is approaching and nothing is set aside. The desk sees it in its list and presses &ldquo;Set time aside&rdquo;.</div>
+      <div class="an-cap" data-t="16,23.6">The time is held in the first free stretch before it falls due, over no booking. The desk confirms once the workshop has said yes.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a service plan is saved, a done service recorded, and time set aside and confirmed &ndash; <a href="{{test "e2e/tests/44-scene-service-due.spec.ts" "a service that falls due gets time set aside in the rental calendar"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>The stock, with days and value</h2>
+  <p class="lede">Every car the dealer bought to sell is on one list: how long it has stood and what it cost. The stock value is seen only by whoever may see purchase prices. A salesperson sees the same list without one figure about what the car cost. The list can be narrowed by age, status and salesperson.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a purchase is recorded. The car is on the stock list at zero days and the owner sees the stock value.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Record a car bought"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Registration"}}</span><span data-type="0.6,1.2">LAG 123</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Paid, in kronor"}}</span><span data-type="2.2,1">85 000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">{{t "Record the purchase"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Cars in stock"}}</div>
+              <div class="an-muted">{{t "Stock value %s" (money 8500000)}}</div>
+              <div class="cl-qrow"><span>LAG 123</span><span class="rd-tag">{{n "%d day in stock" 0}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Cars in stock"}} &middot; {{role "sales"}}</div>
+              <div class="cl-qrow"><span>LAG 123</span><span class="rd-tag">{{n "%d day in stock" 0}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The purchase is recorded with the car, the odometer and what was paid. The car gets a stock cycle from the same day.</div>
+      <div class="an-cap" data-t="8,15.8">The car is on the list at zero days. The owner sees the stock value above, because the owner may see purchase prices.</div>
+      <div class="an-cap" data-t="16,23.6">The salesperson sees the same list, but nothing about what the car cost. The figures are not even fetched for the salesperson's page.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: Dealer is switched on, a purchase is recorded and the car is on the stock list with its value &ndash; <a href="{{test "e2e/tests/45-scene-stock-list.spec.ts" "a car bought for resale is on the stock list with its days and value"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</section>
   </div>
 </section>
 

@@ -412,6 +412,7 @@ func (s *Server) readJob(r *http.Request, linkURL string) (pageData, error) {
 	// reads the job; what it may be lent from only to the rental desk.
 	var courtesy rentalData
 	if session.Scope.Uses(access.Rental) {
+		courtesy.Key = newFormKey()
 		if courtesy.Courtesy, err = workshop.CourtesyOf(r.Context(), s.pool, session.Scope, id); err != nil {
 			s.log.Error("read courtesy cars", "error", err)
 		}

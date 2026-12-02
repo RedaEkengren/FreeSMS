@@ -26,7 +26,7 @@
   {{if .NeedsExtension}}{{$.T "The job is promised later than the loan runs."}}
     {{if $.Session.Scope.Role.HandsOverRentals}}<form method="post" action="/rental/courtesy/extend" class="inline"><input type="hidden" name="job" value="{{$.Job.ID}}"><input type="hidden" name="booking" value="{{.BookingID}}"><button type="submit" class="secondary">{{$.T "Extend the loan"}}</button></form>{{end}}{{end}}</p>{{end}}</div>{{end}}
 {{if and .Rental.CourtesyUnits .Rental.CourtesyPlans}}<details><summary>{{.T "Lend a car"}}</summary>
-<form method="post" action="/rental/courtesy"><input type="hidden" name="job" value="{{.Job.ID}}"><input type="hidden" name="key" value="courtesy-{{.Job.ID}}-{{.Job.UpdatedKey}}">
+<form method="post" action="/rental/courtesy"><input type="hidden" name="job" value="{{.Job.ID}}"><input type="hidden" name="key" value="courtesy-{{.Job.ID}}-{{.Rental.Key}}">
   <label>{{.T "Car"}} <select name="unit">{{range .Rental.CourtesyUnits}}<option value="{{.ID}}">{{.FleetNumber}}{{with .Registration}} &middot; {{.}}{{end}}</option>{{end}}</select></label>
   <label>{{.T "Price plan"}} <select name="plan">{{range .Rental.CourtesyPlans}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select></label>
   <p class="waiting">{{.T "It is lent until the job is promised, and the agreement and licence check are asked at handover as for any rental."}}</p>
