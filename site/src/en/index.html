@@ -289,6 +289,7 @@
     <button type="button" role="tab" data-tab="35">Dealer plates</button>
     <button type="button" role="tab" data-tab="36">Damage</button>
     <button type="button" role="tab" data-tab="37">Charges</button>
+    <button type="button" role="tab" data-tab="38">Deposit</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1945,6 +1946,46 @@
     </div>
   </div>
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a congestion tax is recorded on a returned trailer and passed on to the rental that had it &ndash; <a href="{{test "e2e/tests/48-scene-vehicle-charges.spec.ts" "a congestion tax charge is passed on to the rental that had the car"}}">read the test</a>. Registrations and amounts are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>The deposit that is the customer's money</h2>
+  <p class="lede">A deposit is the customer's money until a settled claim is set against it. The booking shows what was asked, what came in, what went back and what is still held for the customer. FreeSMS records it; it is not a cash register, and a recorded amount is not a receipt.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a deposit is asked for, received and partly given back. The booking shows what is still held for the customer.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Ask for a deposit"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="0.6,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">{{t "Save"}}</span>
+              <div class="wf-h an-fade" data-t="4">{{t "Record money received"}}</div>
+              <div class="wf-field an-fade" data-t="4"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="4.4,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6.5">{{t "Record it"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Give back"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="8.6,1">2000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12">{{t "Give it back"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Deposit"}}</div>
+              <div class="cl-qrow"><span>{{t "Received"}}</span><span>3 000 kr</span></div>
+              <div class="cl-qrow"><span>{{t "Given back"}}</span><span>2 000 kr</span></div>
+              <div class="cl-qrow"><span>{{t "Held for the customer"}}</span><span class="rd-tag pass">1 000 kr</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The deposit is asked for on the booking and the money is recorded when it comes in.</div>
+      <div class="an-cap" data-t="8,15.8">When part goes back, the amount and the reason are written down.</div>
+      <div class="an-cap" data-t="16,23.6">The booking shows what was received, what was given back and what is still held for the customer.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a deposit is asked for, received and partly given back &ndash; <a href="{{test "e2e/tests/49-scene-rental-deposit.spec.ts" "a deposit is asked for, received and part of it given back"}}">read the test</a>. Amounts are <span class="wf-example">examples</span>.</p>
 </section>
   </div>
 </section>

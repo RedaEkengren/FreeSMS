@@ -289,6 +289,7 @@
     <button type="button" role="tab" data-tab="35">Skyltar</button>
     <button type="button" role="tab" data-tab="36">Skadan</button>
     <button type="button" role="tab" data-tab="37">Avgifter</button>
+    <button type="button" role="tab" data-tab="38">Deposition</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1945,6 +1946,46 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en trängselskatt läggs in på en återlämnad släpvagn och skickas vidare till uthyrningen som hade den &ndash; <a href="{{test "e2e/tests/48-scene-vehicle-charges.spec.ts" "a congestion tax charge is passed on to the rental that had the car"}}">läs testet</a>. Registreringsnummer och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Depositionen som är kundens pengar</h2>
+  <p class="lede">En deposition är kundens pengar tills ett fastställt krav läggs mot den. Bokningen visar vad som begärts, vad som tagits emot, vad som getts tillbaka och vad som fortfarande hålls åt kunden. FreeSMS bokför det, men är ingen kassa och ett registrerat belopp är inget kvitto.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en deposition begärs, tas emot och delvis betalas tillbaka. Bokningen visar vad som fortfarande hålls åt kunden.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Ask for a deposit"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="0.6,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">{{t "Save"}}</span>
+              <div class="wf-h an-fade" data-t="4">{{t "Record money received"}}</div>
+              <div class="wf-field an-fade" data-t="4"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="4.4,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6.5">{{t "Record it"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Give back"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="8.6,1">2000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12">{{t "Give it back"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Deposit"}}</div>
+              <div class="cl-qrow"><span>{{t "Received"}}</span><span>3 000 kr</span></div>
+              <div class="cl-qrow"><span>{{t "Given back"}}</span><span>2 000 kr</span></div>
+              <div class="cl-qrow"><span>{{t "Held for the customer"}}</span><span class="rd-tag pass">1 000 kr</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Depositionen begärs på bokningen och pengarna registreras när de tas emot.</div>
+      <div class="an-cap" data-t="8,15.8">Betalas en del tillbaka skriver man vilket belopp och varför.</div>
+      <div class="an-cap" data-t="16,23.6">Bokningen visar mottaget, återbetalt och det som fortfarande hålls åt kunden.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en deposition begärs, tas emot och betalas delvis tillbaka &ndash; <a href="{{test "e2e/tests/49-scene-rental-deposit.spec.ts" "a deposit is asked for, received and part of it given back"}}">läs testet</a>. Belopp är <span class="wf-example">exempel</span>.</p>
 </section>
   </div>
 </section>
