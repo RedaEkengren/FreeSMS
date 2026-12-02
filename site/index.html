@@ -279,6 +279,10 @@
     <button type="button" role="tab" data-tab="28">Radera en person</button>
     <button type="button" role="tab" data-tab="29">Ta med dig allt</button>
     <button type="button" role="tab" data-tab="30">Redo för e-faktura</button>
+    <button type="button" role="tab" data-tab="31">Hyra ut</button>
+    <button type="button" role="tab" data-tab="32">Lånebil</button>
+    <button type="button" role="tab" data-tab="33">Service</button>
+    <button type="button" role="tab" data-tab="34">Lagret</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1733,6 +1737,153 @@
   <p class="truth">Etiketterna och meningarna kommer ur produktens språkkatalog. Flödet körs mot den riktiga produkten i en webbläsare: verkstaden anger sina uppgifter, kundkortet fylls i, ett felaktigt land avvisas, fakturan skriver ut referensen och behåller den när kortet ändras &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/41-einvoice-details.spec.ts">läs testet</a> och <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/41-einvoice-details.spec.ts">testet av själva filen</a>. Namn och uppgifter är <span class="wf-example">exempel</span>.</p>
 </section>
 
+
+<section class="scene pane" role="tabpanel">
+  <h2>Samma bil kan inte hyras ut två gånger</h2>
+  <p class="lede">En hyrbil bokas på en tidsaxel som databasen själv vaktar. Två hyresgäster över samma tid går inte, hur många som än trycker samtidigt, och bokningen som nekas lämnar ingenting efter sig. Efter första uthyrningen och städtiden är bilen ledig igen.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: Rita bokar en van i två dygn. Ture försöker boka samma tid och nekas med skälet. Han bokar efter första uthyrningen och får den.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Hyresdisk</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Hyresenhet V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>Hyrestagare: Rita Hyrare</span><span class="rd-tag pass">Bokad</span></div>
+              <div class="an-muted">10 &ndash; 12</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Hyresenhet V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>Hyrestagare: Ture Tvåan</span><span class="rd-tag rd-risk">11 &ndash; 13</span></div>
+              <div class="an-muted an-fade" data-t="10">den är upptagen då av en uthyrning</div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Hyresenhet V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>Hyrestagare: Rita Hyrare</span><span class="rd-tag pass">Bokad</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="18"><span>Hyrestagare: Ture Tvåan</span><span class="rd-tag pass">Bokad</span></div>
+              <div class="an-muted">10 &ndash; 12 &middot; 14 &ndash; 15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Rita bokar vanen i två dygn. Bokningen och bilens upptagna tid skrivs i samma transaktion.</div>
+      <div class="an-cap" data-t="8,15.8">Ture vill ha den över samma tid och får nej med skälet. Ingenting har skapats åt honom, och bokningen går inte att tvinga igenom.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Efter att Rita lämnat och bilen städats bokar Ture dagen efter. Tiden är ledig, och databasen håller reda på det.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: Rental slås på, en van läggs in i flottan och prissätts, den bokas, en andra bokning över samma tid nekas med skälet och en senare accepteras &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/42-scene-rental-booking.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Lånebil till verkstadskunden</h2>
+  <p class="lede">Kunden som lämnar sin bil får en bil ur hyrflottan. Lånet hänger på jobbet och varar till jobbets löfte, bilen blockeras i hyreskalendern som vilken uthyrning som helst, och avtal och körkortskontroll gäller vid utlämningen. Står bilen kvar efter att kundens bil hämtats säger sammanfattningen det.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ett jobb har ett löfte. Receptionen låter kunden låna en bil. Jobbet visar att lånebilen är ute till löftet.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Hyresdisk</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">LAN 123 &middot; Kopplingen slirar</div>
+              <div class="cl-qrow"><span>Lena Lånebil</span><span class="rd-tag">Bokad</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">Låna ut en bil</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Låna ut en bil</div>
+              <div class="wf-field"><span class="lbl">Bil</span><span data-type="8.4,1.4">V1 &middot; HYR 001</span></div>
+              <div class="wf-field"><span class="lbl">Prisplan</span><span data-type="10,1.6">Dygn liten van</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">Låna ut bilen</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">LAN 123 &middot; Kopplingen slirar</div>
+              <div class="cl-qrow"><span><span class="rd-tag">Lånebil</span> V1 &middot; HYR 001</span><span class="rd-tag pass">Bokad</span></div>
+              <div class="an-muted an-fade an-off" data-t="18">Bilen lånas ut till dess jobbet är lovat, och avtal och körkortskontroll krävs vid utlämning som vid all annan uthyrning.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Jobbet har ett löfte. Kunden vill ha en bil under tiden, och receptionen öppnar &rdquo;Låna ut en bil&rdquo; på jobbet.</div>
+      <div class="an-cap" data-t="8,15.8">Receptionen väljer en bil ur hyrflottan och en prisplan. Lånet kostar vad planen säger och löper till löftet.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Jobbet visar att lånebilen är ute, och hyreskalendern har blockerat den. Ingen kan hyra ut samma bil över lånet.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ett jobb får ett löfte, en bil lånas ut från flottan och jobbet visar lånet &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/43-scene-courtesy-car.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Servicen stänger kalendern innan den förfaller</h2>
+  <p class="lede">En flottbil får en serviceplan: hur ofta, och hur lång tid det tar. När datumet närmar sig sätter FreeSMS av tid i den första lediga stunden före förfallodagen, utan att flytta eller avboka något. Finns ingen ledig stund står det kvar som något att lösa. Två slags service samma vecka delar ett block, så bilen går till verkstaden en gång.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en serviceplan sparas. Servicen förfaller utan avsatt tid. Receptionen sätter av tid och bekräftar den.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Hyresdisk</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Planera en service</div>
+              <div class="wf-field"><span class="lbl">Var hur många månader</span><span data-type="0.6,0.8">12</span></div>
+              <div class="wf-field"><span class="lbl">Timmar det tar</span><span data-type="2,0.8">4</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.5">Spara planen</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Service &middot; V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>Ingen tid avsatt</span><span class="rd-tag rd-risk">!</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="11">Sätt av tid</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Service &middot; V1 &middot; HYR 001</div>
+              <div class="cl-qrow"><span>Preliminär</span><span class="rd-tag pass">&#10003;</span></div>
+              <span class="an-btn mo-btn an-fade an-off" data-t="19">Bekräfta tiden</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Planen säger hur ofta bilen ska på service och hur lång tid det tar. Förra gången är det som räknas från.</div>
+      <div class="an-cap" data-t="8,15.8">Servicen närmar sig och inget är avsatt. Receptionen ser det i sin lista och trycker på &rdquo;Sätt av tid&rdquo;.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Tiden hålls i den första lediga stunden före förfallodagen, över ingen bokning. Receptionen bekräftar när verkstaden sagt ja.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en serviceplan sparas, en gjord service registreras, tid sätts av och bekräftas &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/44-scene-service-due.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Lagret, med dagar och värde</h2>
+  <p class="lede">Varje bil handlaren köpt för att sälja ligger på en lista: hur länge den stått, hur gammal den är i lagret och vad den kostat. Lagervärdet ser bara den som får se inköpspriser. En säljare ser samma lista utan en enda siffra om vad bilen kostade. Listan kan smalnas av på ålder, status och säljare.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ett inköp registreras. Bilen ligger på lagerlistan med noll dagar i lager och ägaren ser lagervärdet.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Registrera en inköpt bil</div>
+              <div class="wf-field"><span class="lbl">Registreringsnummer</span><span data-type="0.6,1.2">LAG 123</span></div>
+              <div class="wf-field"><span class="lbl">Betalt, i kronor</span><span data-type="2.2,1">85 000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">Registrera inköpet</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Bilar i lager</div>
+              <div class="an-muted">Lagervärde 85 000,00 kr</div>
+              <div class="cl-qrow"><span>LAG 123</span><span class="rd-tag">0 dagar i lager</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Bilar i lager &middot; Säljare</div>
+              <div class="cl-qrow"><span>LAG 123</span><span class="rd-tag">0 dagar i lager</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Inköpet registreras med bilen, odometern och vad som betalades. Bilen får ett lagervarv från samma dag.</div>
+      <div class="an-cap" data-t="8,15.8">Bilen ligger på listan med noll dagar i lager. Ägaren ser lagervärdet ovanför, för att ägaren får se inköpspriser.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Säljaren ser samma lista, men inget om vad bilen kostade. Siffrorna hämtas inte ens till säljarens sida.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: Dealer slås på, ett inköp registreras och bilen ligger på lagerlistan med sitt värde &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/45-scene-stock-list.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
   </div>
 </section>
 

@@ -16,6 +16,11 @@ only its SHA-256. Making a new one stops the old one working.
 
     GET /feed/v1/stock.json?since=2026-11-03T12:00:00Z
 
+The same feed is written as XML at `/feed/v1/stock.xml`, for a site that reads
+XML: one `<car>` per car under `<feed version="1">`, the same fields under the
+same names, a list as a wrapper holding `<item>` or `<photo>`, and `changed_at`
+in RFC 3339. The token, `since`, the ETag and the rate limit work the same way.
+
 `since` returns only the cars whose details, price or photographs changed
 after that moment -- a photograph added, taken away, or moved to the front
 included. A car that leaves the feed -- reserved, sold, delivered

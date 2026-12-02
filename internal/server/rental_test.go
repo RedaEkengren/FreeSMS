@@ -292,3 +292,44 @@ func TestTheBookingPageTakesTheDriverAndTheAgreement(t *testing.T) {
 		t.Errorf("signatures: %d, %v", signed, err)
 	}
 }
+
+// A job page in a shop that runs Rental, with a unit in the fleet and a price
+// plan, offers to lend a car (#209): the page that reads those must render, and
+// the lend form carries a key of its own so a repeated post lends once.
+func TestAJobPageOffersACourtesyCarWhenTheFleetAndAPlanExist(t *testing.T) {
+	ts, pool := testServer(t)
+	seedRentalDesk(t, func(t *testing.T, stmts []string) { seedShop(t, pool, shopA, stmts) })
+	desk := signIn(t, ts, rentalEmail)
+	owner := signIn(t, ts, ownerEmail)
+
+	resp, _ := desk.Get(ts.URL + "/rental")
+	body := readBody(t, resp)
+	i := strings.Index(body, `name="profile"><option value="`)
+	if i < 0 {
+		t.Fatal("no profile to choose on the rental page")
+	}
+	profile := body[i+len(`name="profile"><option value="`):][:36]
+	resp = postModuleForm(t, desk, ts.URL, "/rental/units", url.Values{"registration": {"KLM 124"},
+		"fleet_number": {"V8"}, "category": {"Liten skåpbil"}, "profile": {profile}})
+	unit := resp.Header.Get("Location")
+	if resp = postModuleForm(t, desk, ts.URL, unit+"/fleet", url.Values{"at": {"2026-01-05T08:00"}, "how": {"bought"}}); resp.StatusCode != http.StatusSeeOther {
+		t.Fatalf("putting it in the fleet: %d", resp.StatusCode)
+	}
+	if resp = postModuleForm(t, owner, ts.URL, "/rental/plans", url.Values{"name": {"Dygn"}, "vat_percent": {"25"},
+		"category": {"Liten skåpbil"}, "season_rule": {"at_start"}}); resp.StatusCode != http.StatusSeeOther {
+		t.Fatalf("adding a plan: %d", resp.StatusCode)
+	}
+	resp = postModuleForm(t, owner, ts.URL, "/jobs/new", url.Values{"registration": {"JOB 123"}, "complaint": {"Kopplingen slirar"}})
+	job := resp.Header.Get("Location")
+	if resp.StatusCode != http.StatusSeeOther || job == "" {
+		t.Fatalf("opening the job: %d", resp.StatusCode)
+	}
+	resp, err := owner.Get(ts.URL + job)
+	if err != nil {
+		t.Fatal(err)
+	}
+	page := readBody(t, resp)
+	if resp.StatusCode != http.StatusOK || !strings.Contains(page, "Lend a car") || !strings.Contains(page, `action="/rental/courtesy"`) {
+		t.Fatalf("the job page: %d\n%s", resp.StatusCode, page)
+	}
+}

@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"encoding/xml"
 	"errors"
 	"io"
 	"math"
@@ -40,6 +41,16 @@ func feedToken(r *http.Request) string {
 // publishes them, with Last-Modified and an ETag, and since=<RFC 3339> for
 // only what changed. Closed or wrong token: as a path that does not exist.
 func (s *Server) handleStockFeed(w http.ResponseWriter, r *http.Request) {
+	s.serveStockFeed(w, r, false)
+}
+
+// handleStockFeedXML is the same feed as /feed/v1/stock.xml, for a site that
+// reads XML: the same cars, the same fields, the same token, the same ETag rules.
+func (s *Server) handleStockFeedXML(w http.ResponseWriter, r *http.Request) {
+	s.serveStockFeed(w, r, true)
+}
+
+func (s *Server) serveStockFeed(w http.ResponseWriter, r *http.Request, asXML bool) {
 	// Before anything is read, and the same whether or not the feed is
 	// published, so that being refused says nothing about it.
 	if ok, wait := s.feedLimit.take(); !ok {
@@ -69,10 +80,15 @@ func (s *Server) handleStockFeed(w http.ResponseWriter, r *http.Request) {
 	if cars == nil {
 		cars = []workshop.FeedCar{}
 	}
-	body, err := json.Marshal(struct {
-		Version int                `json:"version"`
-		Cars    []workshop.FeedCar `json:"cars"`
-	}{1, cars})
+	var body []byte
+	if asXML {
+		body, err = marshalFeedXML(cars)
+	} else {
+		body, err = json.Marshal(struct {
+			Version int                `json:"version"`
+			Cars    []workshop.FeedCar `json:"cars"`
+		}{1, cars})
+	}
 	if err != nil {
 		http.Error(w, "the feed could not be written", http.StatusInternalServerError)
 		return
@@ -88,7 +104,11 @@ func (s *Server) handleStockFeed(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNotModified)
 		return
 	}
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	if asXML {
+		w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+	} else {
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	}
 	_, _ = w.Write(body)
 }
 
@@ -286,5 +306,48 @@ func (s *Server) listingRoutes(m routeMux) {
 	m.HandleFunc("POST /cars/feed", s.requireSession(s.handleStockFeedSettings))
 	m.HandleFunc("POST /cars/feed/webhook", s.requireSession(s.handleStockFeedWebhook))
 	m.HandleFunc("GET /feed/v1/stock.json", s.handleStockFeed)
+	m.HandleFunc("GET /feed/v1/stock.xml", s.handleStockFeedXML)
 	m.HandleFunc("GET /feed/v1/photos/{photo}", s.handleFeedPhoto)
+}
+
+// feedXMLCar is a car in the XML feed: the fields of the JSON feed under the
+// same names, written out from the same allow-listed values.
+type feedXMLCar struct {
+	XMLName           xml.Name `xml:"car"`
+	ID                string   `xml:"id"`
+	Make              string   `xml:"make"`
+	Model             string   `xml:"model"`
+	Variant           string   `xml:"variant,omitempty"`
+	ModelYear         *int     `xml:"model_year,omitempty"`
+	OdometerKm        *int64   `xml:"odometer_km,omitempty"`
+	Fuel              string   `xml:"fuel,omitempty"`
+	Gearbox           string   `xml:"gearbox,omitempty"`
+	Colour            string   `xml:"colour,omitempty"`
+	PriceIncludingVAT *int64   `xml:"price_minor_including_vat,omitempty"`
+	VATDeductible     bool     `xml:"vat_deductible_for_business"`
+	Equipment         []string `xml:"equipment>item"`
+	Description       string   `xml:"description,omitempty"`
+	Reserved          bool     `xml:"reserved"`
+	Photos            []string `xml:"photos>photo"`
+	ChangedAt         string   `xml:"changed_at"`
+}
+
+// marshalFeedXML writes the feed as <feed version="1"><car>...</car></feed>.
+func marshalFeedXML(cars []workshop.FeedCar) ([]byte, error) {
+	out := struct {
+		XMLName xml.Name     `xml:"feed"`
+		Version int          `xml:"version,attr"`
+		Cars    []feedXMLCar `xml:"car"`
+	}{Version: 1}
+	for _, c := range cars {
+		out.Cars = append(out.Cars, feedXMLCar{ID: c.ID, Make: c.Make, Model: c.Model, Variant: c.Variant, ModelYear: c.ModelYear,
+			OdometerKm: c.OdometerKm, Fuel: c.Fuel, Gearbox: c.Gearbox, Colour: c.Colour, PriceIncludingVAT: c.PriceIncludingVAT,
+			VATDeductible: c.VATDeductible, Equipment: c.Equipment, Description: c.Description, Reserved: c.Reserved,
+			Photos: c.Photos, ChangedAt: c.ChangedAt.UTC().Format(time.RFC3339)})
+	}
+	b, err := xml.Marshal(out)
+	if err != nil {
+		return nil, err
+	}
+	return append([]byte(xml.Header), b...), nil
 }
