@@ -21,6 +21,17 @@
   <label>{{.T "Insurer"}} <input name="insurer" maxlength="200" required></label>
   <label>{{.T "Policy"}} <input name="policy" maxlength="100" required></label>
   <button type="submit">{{.T "Record the licence"}}</button></form></details>
+{{with .Dealer.Licences}}
+<h2>{{$.T "Licences"}}</h2>
+<ul class="lines">{{range .}}
+  <li><div class="row"><span>{{.Reference}} &middot; {{.Insurer}}</span>
+    <span class="tag{{if .Expired}} late{{end}}">{{$.T "ends %s" ($.Date .ValidTo "2 Jan 2006")}}</span></div></li>{{end}}</ul>
+<details><summary>{{$.T "Add a plate"}}</summary>
+<form method="post" action="/dealer/plates/plate">
+  <label>{{$.T "Which licence"}} <select name="licence">{{range .}}<option value="{{.ID}}">{{.Reference}}</option>{{end}}</select></label>
+  <label>{{$.T "Plate"}} <input name="plate" maxlength="20" required></label>
+  <button type="submit">{{$.T "Add the plate"}}</button></form></details>
+{{end}}
 {{end}}
 
 <h2>{{.T "Hand out a plate"}}</h2>
