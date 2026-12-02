@@ -287,6 +287,7 @@
     <button type="button" role="tab" data-tab="33">Service</button>
     <button type="button" role="tab" data-tab="34">Lagret</button>
     <button type="button" role="tab" data-tab="35">Skyltar</button>
+    <button type="button" role="tab" data-tab="36">Skadan</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1870,6 +1871,42 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en licens läggs in, en skylt läggs under den, lämnas ut på en bil och lämnas tillbaka &ndash; <a href="{{test "e2e/tests/46-scene-dealer-plates.spec.ts" "a dealer plate is handed out on a car and handed back"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Skadan som hittas vid återlämningen</h2>
+  <p class="lede">Vid återlämningen visar protokollet vad som är sämre än vid utlämningen. Det som är nytt blir ett skadeärende att titta på, inte en faktura. Från ärendet öppnar uthyrningen en verkstadsorder på samma bil, och skadan blir en skuld först när beloppet är fastställt och kunden har fått veta.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en tältduk markeras som trasig vid återlämningen, skadan hamnar på enheten och ett verkstadsjobb öppnas på samma bil.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "rental_agent"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Check-in"}}</div>
+              <div class="cl-qrow"><span>Pinnar</span><span class="rd-tag pass">{{t "Pass"}}</span></div>
+              <div class="cl-qrow"><span>Duk</span><span class="rd-tag rd-risk an-fade" data-t="3">{{t "Fail"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">{{t "Finish the check-in"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Damage on the unit"}}</div>
+              <div class="cl-qrow"><span>Duk</span><span class="rd-tag">{{t "observed"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">{{t "Open a workshop job on this car"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Damage case"}}</div>
+              <div class="cl-qrow"><span>Verkstadsjobb</span><span class="rd-tag pass">Öppnat</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Vid återlämningen går uthyrningen igenom protokollet punkt för punkt. Duken är sämre än vid utlämningen.</div>
+      <div class="an-cap" data-t="8,15.8">Skadan står på enheten som iakttagen. Den är inte en kostnad förrän beloppet är fastställt och kunden har fått veta.</div>
+      <div class="an-cap" data-t="16,23.6">Ur ärendet öppnas en verkstadsorder på samma bil, och ärendet och ordern pekar på varandra.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: protokollet fylls i vid utlämning och återlämning, en trasig duk blir ett skadeärende och ett verkstadsjobb öppnas &ndash; <a href="{{test "e2e/tests/47-scene-rental-damage.spec.ts" "a torn cloth at the return becomes a damage case, not a charge"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </section>
   </div>
 </section>
