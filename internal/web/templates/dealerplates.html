@@ -1,5 +1,6 @@
 {{define "content"}}
 <h1>{{.T "Dealer plates"}}</h1>
+{{if .Error}}<p class="error" role="alert">{{.Sentence .Error}}</p>{{end}}
 <p class="waiting">{{.T "Which plate is on which car, who is driving it and why. A plate is out on one car at a time, and a car carries one plate."}}</p>
 
 <h2>{{.T "Plates"}}</h2>

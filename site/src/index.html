@@ -286,6 +286,7 @@
     <button type="button" role="tab" data-tab="32">Lånebil</button>
     <button type="button" role="tab" data-tab="33">Service</button>
     <button type="button" role="tab" data-tab="34">Lagret</button>
+    <button type="button" role="tab" data-tab="35">Skyltar</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1829,6 +1830,46 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: Dealer slås på, ett inköp registreras och bilen ligger på lagerlistan med sitt värde &ndash; <a href="{{test "e2e/tests/45-scene-stock-list.spec.ts" "a car bought for resale is on the stock list with its days and value"}}">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Vem körde vilken bil på handlarskylten</h2>
+  <p class="lede">Licensen läggs in en gång, med försäkringen och när den slutar, aldrig med licensnumret. Skyltarna läggs under den, och varje gång en skylt lämnas ut skrivs bilen, ändamålet, föraren, körkortets klass och när bilen ska vara tillbaka. En skylt är ute på en bil i taget och en bil bär en skylt. Förfaller tiden hamnar den på listan.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en licens läggs in och en skylt läggs under den. Skylten lämnas ut på en bil för provkörning och lämnas tillbaka.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Record the licence"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Reference"}}</span><span data-type="0.6,1.4">HL-2026-1</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Insurer"}}</span><span data-type="2.2,1.4">Trygg AB</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Plate"}}</span><span data-type="4,1">HL 001</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">{{t "Add the plate"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Hand it out"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Plate"}}</span><span data-type="8.4,1">HL 001</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Driver"}}</span><span data-type="9.8,1.6">Tess Provkörare</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Test drive"}}</span><span data-type="11.6,1">PRV 123</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="14">{{t "Hand it out"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Plates"}}</div>
+              <div class="cl-qrow"><span>HL 001</span><span class="rd-tag rd-risk">{{t "Out"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="19.5"><span>HL 001</span><span class="rd-tag pass">{{t "In the shop"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Licensen läggs in med försäkringen och slutdatumet, och skylten läggs under den. Licensnumret sparas aldrig.</div>
+      <div class="an-cap" data-t="8,15.8">Skylten lämnas ut på en bil: vem som kör, till vad, körkortets klass och när den ska vara tillbaka.</div>
+      <div class="an-cap" data-t="16,23.6">Skylten är ute tills den lämnas tillbaka. Då står den i verkstaden igen, och loggen visar vem som hade den.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en licens läggs in, en skylt läggs under den, lämnas ut på en bil och lämnas tillbaka &ndash; <a href="{{test "e2e/tests/46-scene-dealer-plates.spec.ts" "a dealer plate is handed out on a car and handed back"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </section>
   </div>
 </section>

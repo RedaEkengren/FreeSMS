@@ -283,6 +283,7 @@
     <button type="button" role="tab" data-tab="32">Lånebil</button>
     <button type="button" role="tab" data-tab="33">Service</button>
     <button type="button" role="tab" data-tab="34">Lagret</button>
+    <button type="button" role="tab" data-tab="35">Skyltar</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1883,6 +1884,46 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: Dealer slås på, ett inköp registreras och bilen ligger på lagerlistan med sitt värde &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/45-scene-stock-list.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Vem körde vilken bil på handlarskylten</h2>
+  <p class="lede">Licensen läggs in en gång, med försäkringen och när den slutar, aldrig med licensnumret. Skyltarna läggs under den, och varje gång en skylt lämnas ut skrivs bilen, ändamålet, föraren, körkortets klass och när bilen ska vara tillbaka. En skylt är ute på en bil i taget och en bil bär en skylt. Förfaller tiden hamnar den på listan.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en licens läggs in och en skylt läggs under den. Skylten lämnas ut på en bil för provkörning och lämnas tillbaka.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Lägg in licensen</div>
+              <div class="wf-field"><span class="lbl">Referens</span><span data-type="0.6,1.4">HL-2026-1</span></div>
+              <div class="wf-field"><span class="lbl">Försäkringsbolag</span><span data-type="2.2,1.4">Trygg AB</span></div>
+              <div class="wf-field"><span class="lbl">Skylt</span><span data-type="4,1">HL 001</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">Lägg till skylten</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Lämna ut den</div>
+              <div class="wf-field"><span class="lbl">Skylt</span><span data-type="8.4,1">HL 001</span></div>
+              <div class="wf-field"><span class="lbl">Förare</span><span data-type="9.8,1.6">Tess Provkörare</span></div>
+              <div class="wf-field"><span class="lbl">Provkörning</span><span data-type="11.6,1">PRV 123</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="14">Lämna ut den</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Skyltar</div>
+              <div class="cl-qrow"><span>HL 001</span><span class="rd-tag rd-risk">Ute</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="19.5"><span>HL 001</span><span class="rd-tag pass">Inne på verkstaden</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Licensen läggs in med försäkringen och slutdatumet, och skylten läggs under den. Licensnumret sparas aldrig.</div>
+      <div class="an-cap" data-t="8,15.8">Skylten lämnas ut på en bil: vem som kör, till vad, körkortets klass och när den ska vara tillbaka.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Skylten är ute tills den lämnas tillbaka. Då står den i verkstaden igen, och loggen visar vem som hade den.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en licens läggs in, en skylt läggs under den, lämnas ut på en bil och lämnas tillbaka &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/46-scene-dealer-plates.spec.ts">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </section>
   </div>
 </section>

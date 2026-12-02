@@ -41,4 +41,10 @@ func TestTheOwnerRecordsALicenceAndAddsAPlateFromThePage(t *testing.T) {
 	if resp.StatusCode != http.StatusOK || !strings.Contains(page, "HL001") || strings.Contains(page, `action="/dealer/plates/plate"`) || strings.Contains(page, `action="/dealer/plates/licence"`) {
 		t.Errorf("the salesperson's page: %d", resp.StatusCode)
 	}
+
+	// A refusal is shown on the page, not only answered with a status.
+	resp = postModuleForm(t, owner, ts.URL, "/dealer/plates/out", url.Values{"plate": {licence}, "registration": {"ABC 123"}, "purpose": {"test_drive"}})
+	if body := readBody(t, resp); resp.StatusCode != http.StatusBadRequest && resp.StatusCode != http.StatusNotFound || !strings.Contains(body, `role="alert"`) {
+		t.Errorf("a refused hand-out: %d, and the page says nothing:\n%s", resp.StatusCode, body)
+	}
 }
