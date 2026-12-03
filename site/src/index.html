@@ -46,7 +46,7 @@
     <ol>
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">24 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada och deposition</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flöden</span></a></li>
-    <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>lagret och handlarskyltarna</i></span><span class="lead" aria-hidden="true"></span><span class="n">2 flöden</span></a></li>
+    <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">7 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
@@ -1743,23 +1743,33 @@
     <span class="part-no" aria-hidden="true">03</span>
     <div>
       <h2>Bilhandeln</h2>
-      <p class="part-intro">Bilarna som står till salu, med dagar och värde, och vem som körde vilken bil på handlarskylten. Inköp, rekond, provkörning, affär och leverans finns i produkten; här visas de flöden som redan körs som test i en webbläsare.</p>
+      <p class="part-intro">Bilen följs från inköpet till nycklarna: lagret med dagar och värde, stegen som gör den säljbar, provkörningen och reservationen, och affären där bilen inte lämnas ut förrän avtalet är påskrivet och fakturan betald.</p>
     </div>
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i bilhandeln">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(2)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(6)</span></button>
       <div class="rail-list">
-      <p class="rail-group">Lager och skyltar</p>
+      <p class="rail-group">Lagret</p>
       <ol>
         <li><a href="#bil-01"><span class="no">01</span>Lagret</a></li>
-        <li><a href="#bil-02"><span class="no">02</span>Skyltar</a></li>
+        <li><a href="#bil-02"><span class="no">02</span>Göra i ordning</a></li>
+      </ol>
+      <p class="rail-group">Visa bilen</p>
+      <ol>
+        <li><a href="#bil-03"><span class="no">03</span>Skyltar</a></li>
+        <li><a href="#bil-04"><span class="no">04</span>Provkörning</a></li>
+        <li><a href="#bil-05"><span class="no">05</span>Reservation</a></li>
+      </ol>
+      <p class="rail-group">Affären</p>
+      <ol>
+        <li><a href="#bil-06"><span class="no">06</span>Affären</a></li>
       </ol>
       </div>
     </nav>
     <div class="stage">
 <article class="scene" id="bil-01">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 001</span><span class="scene-group">Lager och skyltar</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 001</span><span class="scene-group">Lagret</span></header>
   <h3>Lagret, med dagar och värde</h3>
   <p class="lede">Varje bil handlaren köpt för att sälja ligger på en lista: hur länge den stått, hur gammal den är i lagret och vad den kostat. Lagervärdet ser bara den som får se inköpspriser. En säljare ser samma lista utan en enda siffra om vad bilen kostade. Listan kan smalnas av på ålder, status och säljare.</p>
 
@@ -1796,7 +1806,47 @@
 </article>
 
 <article class="scene" id="bil-02">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 002</span><span class="scene-group">Lager och skyltar</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 002</span><span class="scene-group">Lagret</span></header>
+  <h3>Göra i ordning bilen, steg för steg</h3>
+  <p class="lede">En inköpt bil får en plan: ankomstkontroll, verkstad, rekond, foto och annons, eller verkstadens egna steg. Varje steg startas och blir klart av den som gör det, och ett steg hos en underleverantör kan få en egen länk. Vad steget kostade förs in på bilen, så att marginalen räknas på vad bilen faktiskt kostat och inte bara på inköpet.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en plan startas för en inköpt bil. Första steget blir klart och kostnaden förs in. Kostnaden ligger på bilen och bilen läggs ut till salu.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Getting it ready"}}</div>
+              <div class="cl-qrow"><span>1. {{t "Intake check"}}</span><span class="rd-tag">{{t "Start"}}</span></div>
+              <div class="cl-qrow"><span>2. {{t "Workshop"}}</span><span class="rd-tag">&ndash;</span></div>
+              <div class="cl-qrow"><span>3. {{t "Valet"}}</span><span class="rd-tag">&ndash;</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="1">{{t "Start a plan"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Getting it ready"}}</div>
+              <div class="cl-qrow"><span>1. {{t "Intake check"}}</span><span class="rd-tag pass">{{t "Done"}}</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Cost before VAT"}}</span><span data-type="10,1">1 200</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">{{t "Enter the cost"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Costs"}}</div>
+              <div class="cl-qrow"><span>1. {{t "Intake check"}}</span><span class="rd-tag">{{t "Cost %s" (money 120000)}}</span></div>
+              <div class="cl-qrow an-fade" data-t="19.5"><span>REK 123</span><span class="rd-tag pass">{{t "For sale"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Planen startar från verkstadens vanliga steg, på verkstadens språk. Fler steg kan läggas till på just den här bilen.</div>
+      <div class="an-cap" data-t="8,15.8">Ett steg startas och blir klart. Vad det kostade förs in på steget, med dagen pengarna gick.</div>
+      <div class="an-cap" data-t="16,23.6">Kostnaden ligger på bilen bredvid inköpet. När bilen är klar läggs den ut till salu.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en bil köps in, planen startas, ett steg blir klart och får sin kostnad, och bilen läggs ut till salu &ndash; <a href="{{test "e2e/tests/50-scene-car-recon.spec.ts" "a car is got ready step by step and what it cost is on the car"}}">läs testet</a>. Registreringsnummer och belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="bil-03">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 003</span><span class="scene-group">Visa bilen</span></header>
   <h3>Vem körde vilken bil på handlarskylten</h3>
   <p class="lede">Licensen läggs in en gång, med försäkringen och när den slutar, aldrig med licensnumret. Skyltarna läggs under den, och varje gång en skylt lämnas ut skrivs bilen, ändamålet, föraren, körkortets klass och när bilen ska vara tillbaka. En skylt är ute på en bil i taget och en bil bär en skylt. Förfaller tiden hamnar den på listan.</p>
 
@@ -1834,6 +1884,125 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en licens läggs in, en skylt läggs under den, lämnas ut på en bil och lämnas tillbaka &ndash; <a href="{{test "e2e/tests/46-scene-dealer-plates.spec.ts" "a dealer plate is handed out on a car and handed back"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="bil-04">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 004</span><span class="scene-group">Visa bilen</span></header>
+  <h3>Provkörningen, med körkortet kontrollerat</h3>
+  <p class="lede">En provkörning bokas på bilen som allt annat som bokas på den, så den krockar inte med en uthyrning eller ett verkstadsbesök. Körkortet kontrolleras och det som sparas är att det sågs, vilka behörigheter och hur länge det gäller, aldrig numret. Avtalet görs och skrivs under, nycklarna lämnas ut med mätarställningen avläst och tas tillbaka med den avläst igen.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en provkörning bokas för en förare. Körkortet kontrolleras och avtalet skrivs under. Nycklarna lämnas ut och tas tillbaka med mätarställningen.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Book a test drive"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Driver's name"}}</span><span data-type="0.6,1.4">Tess Provkörare</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Car"}}</span><span data-type="2.6,1">PRO 123</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">{{t "Book the test drive"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Test drive"}}</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>{{t "Licence"}}</span><span class="rd-tag pass">{{t "Checked"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="11.5"><span>{{t "Agreement"}}</span><span class="rd-tag pass">{{t "Signed"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13.5">{{t "Hand the keys over"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Test drive"}}</div>
+              <div class="cl-qrow"><span>{{t "Odometer out"}}</span><span class="rd-tag">72 000 km</span></div>
+              <div class="cl-qrow an-fade" data-t="19"><span>{{t "Odometer back"}}</span><span class="rd-tag pass">72 018 km</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="17">{{t "Take the keys back"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Provkörningen bokas på en bil i lager, för en namngiven förare och en bestämd tid.</div>
+      <div class="an-cap" data-t="8,15.8">Körkortet kontrolleras och avtalet skrivs under innan nycklarna lämnas ut. Körkortsnumret sparas aldrig.</div>
+      <div class="an-cap" data-t="16,23.6">Mätarställningen läses av ut och in. Arton kilometer, och det står kvar på bilen vem som körde.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en provkörning bokas, körkortet kontrolleras, avtalet görs och skrivs under, och nycklarna lämnas ut och tas tillbaka &ndash; <a href="{{test "e2e/tests/52-scene-test-drive.spec.ts" "a test drive goes out with a checked licence and comes back with its kilometres"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="bil-05">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 005</span><span class="scene-group">Visa bilen</span></header>
+  <h3>Reservera bilen, med handpenning</h3>
+  <p class="lede">En bil till salu kan hållas åt en köpare till en bestämd tid. Handpenningen bokförs som kundens pengar tills något räknas av mot den, och villkoren säger om den går tillbaka. Faller köpet betalas den tillbaka eller behålls, med ett skäl, och bilen är till salu igen. En reservation som gått ut hamnar på listan i stället för att tyst ligga kvar.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en bil reserveras åt en köpare. Handpenningen tas emot. Reservationen avbryts, handpenningen betalas tillbaka och bilen är till salu igen.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Reservation"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Name"}}</span><span data-type="0.6,1.4">Karin Köpare</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Reserved until"}}</span><span data-type="2.6,1">fre 15:00</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">{{t "Reserve the car"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Reservation"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Deposit received, in kronor"}}</span><span data-type="8.6,1">5 000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="11">{{t "Record the deposit"}}</span>
+              <div class="an-muted an-fade" data-t="12.5">{{t "Deposit held %s" (money 500000)}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Cancel the reservation"}}</div>
+              <div class="cl-qrow"><span>{{t "The deposit"}}</span><span class="rd-tag pass">{{t "Refund it"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="19.5"><span>RES 123</span><span class="rd-tag pass">{{t "For sale"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Bilen hålls åt en köpare till en bestämd tid. Ingen annan kan reservera eller köpa den under tiden.</div>
+      <div class="an-cap" data-t="8,15.8">Handpenningen tas emot och står som kundens pengar. Det är inte en kassaapparat och inget kassakvitto.</div>
+      <div class="an-cap" data-t="16,23.6">Köparen ångrar sig. Handpenningen betalas tillbaka, skälet skrivs ner och bilen är till salu igen.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en bil reserveras, handpenningen tas emot, och när reservationen avbryts betalas den tillbaka och bilen är till salu igen &ndash; <a href="{{test "e2e/tests/51-scene-car-reservation.spec.ts" "a car is reserved with a deposit that is given back when it falls through"}}">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="bil-06">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 006</span><span class="scene-group">Affären</span></header>
+  <h3>Affären, från villkor till nycklar</h3>
+  <p class="lede">En affär öppnas på bilen med köparen, priset och hur försäljningen beskattas. Varje känt fel skrivs ut och köparen svarar på det, i stället för en allmän "befintligt skick"-klausul som ändå inte gäller mot en konsument. Avtalet görs av villkoren som de står, skrivs under och slutförs, och försäljningen faktureras. Bilen lämnas inte ut förrän avtalet är påskrivet och fakturan betald, om inte den som driver verkstaden skriver varför.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en affär öppnas med köpare och pris. Ett känt fel godkänns och avtalet slutförs. Leveransen nekas tills fakturan är betald, sedan lämnas bilen ut.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "New deal"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Buyer's name"}}</span><span data-type="0.6,1.4">Karin Köpare</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Price of the car"}}</span><span data-type="2.6,1">129 000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">{{t "Open the deal"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Known defects"}}</div>
+              <div class="cl-qrow an-fade" data-t="10"><span>Stenskott i vindrutan</span><span class="rd-tag pass">{{t "Accepted"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="11.5">{{t "Make the contract"}}</span>
+              <span class="an-btn mo-btn an-fade" data-t="13.5">{{t "Complete the contract"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Delivery"}}</div>
+              <div class="cl-qrow"><span>{{t "The invoice is paid."}}</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="19"><span>{{t "The invoice is paid."}}</span><span class="rd-tag pass">&#10003;</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="21">{{t "Record the delivery"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Affären öppnas på en bil i lager, med köparen, priset och hur försäljningen beskattas.</div>
+      <div class="an-cap" data-t="8,15.8">Det kända felet skrivs ut och köparen godkänner det. Avtalet görs av villkoren, skrivs under och slutförs.</div>
+      <div class="an-cap" data-t="16,23.6">Försäljningen faktureras. Leveransen nekas så länge fakturan är obetald, och går igenom när den är betald.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en affär öppnas, ett känt fel godkänns, avtalet skrivs under och slutförs, försäljningen faktureras, leveransen nekas obetald och går igenom när fakturan är betald &ndash; <a href="{{test "e2e/tests/53-scene-car-deal.spec.ts" "a car is sold: terms, a known defect, contract, invoice, payment and delivery"}}">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
