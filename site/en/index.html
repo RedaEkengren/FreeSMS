@@ -30,6 +30,8 @@
   <span class="badge"><span class="dot"></span>Open source &middot; early version</span>
   <h1>The workshop system that works in <em>the pit</em>.</h1>
   <p class="sub">For independent car repair shops. Built for a phone in a dirty hand, wifi that does not reach under the car, and a front desk that has to have an answer when the customer rings.</p>
+  <p class="sub">One system for three businesses: the workshop, the rental fleet and the car dealer. Switch on what you run. Each part has its own scenes below.</p>
+  <div class="parts"><a href="#scener" data-open-tab="0">Workshop</a><a href="#scener" data-open-tab="31">Rental</a><a href="#scener" data-open-tab="34">Dealer</a></div>
   <p class="facts">No licence fee &middot; your own server &middot; an SIE file for the books</p>
   <div class="ctas">
     <a class="btn" href="#scenes">See it work</a>
@@ -285,6 +287,8 @@
     <button type="button" role="tab" data-tab="34">Stock</button>
     <button type="button" role="tab" data-tab="35">Dealer plates</button>
     <button type="button" role="tab" data-tab="36">Damage</button>
+    <button type="button" role="tab" data-tab="37">Charges</button>
+    <button type="button" role="tab" data-tab="38">Deposit</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1961,6 +1965,83 @@
     </div>
   </div>
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: the protocol is filled in at check-out and check-in, a torn cloth becomes a damage case and a workshop job is opened &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/47-scene-rental-damage.spec.ts">read the test</a>. Names and registrations are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>The congestion tax that lands on the right renter</h2>
+  <p class="lede">Congestion tax, parking fees and tolls come to the shop as the vehicle's owner. Which rental had the car is read from the registration and the actual handovers. Near a handover a person decides, and the charge then lands on that rental as a charge to confirm.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a congestion tax is recorded on a registration, shown against the rental that had the car and passed on to it.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Record a charge</div>
+              <div class="wf-field"><span class="lbl">Registration</span><span data-type="0.6,1.2">TLT 001</span></div>
+              <div class="wf-field"><span class="lbl">Amount, in kronor</span><span data-type="2.4,0.8">45</span></div>
+              <div class="wf-field"><span class="lbl">Their reference</span><span data-type="3.8,1.2">TS-4711</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">Record the charge</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Charges for vehicles</div>
+              <div class="cl-qrow"><span>Congestion tax &middot; TLT 001 &middot; TS-4711</span><span>45 kr</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">Pass it to the rental</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Charges for vehicles</div>
+              <div class="cl-qrow"><span>Congestion tax &middot; TLT 001</span><span class="rd-tag pass">passed to the rental</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The charge is recorded with registration, time, amount and the authority's reference.</div>
+      <div class="an-cap" data-t="8,15.8">It is read against the handovers. Near a handover a person picks the rental.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The charge stands on that rental and waits to be confirmed before it is invoiced.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a congestion tax is recorded on a returned trailer and passed on to the rental that had it &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/48-scene-vehicle-charges.spec.ts">read the test</a>. Registrations and amounts are <span class="wf-example">examples</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>The deposit that is the customer's money</h2>
+  <p class="lede">A deposit is the customer's money until a settled claim is set against it. The booking shows what was asked, what came in, what went back and what is still held for the customer. FreeSMS records it; it is not a cash register, and a recorded amount is not a receipt.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a deposit is asked for, received and partly given back. The booking shows what is still held for the customer.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Ask for a deposit</div>
+              <div class="wf-field"><span class="lbl">Amount, in kronor</span><span data-type="0.6,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">Save</span>
+              <div class="wf-h an-fade" data-t="4">Record money received</div>
+              <div class="wf-field an-fade" data-t="4"><span class="lbl">Amount, in kronor</span><span data-type="4.4,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6.5">Record it</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Give back</div>
+              <div class="wf-field"><span class="lbl">Amount, in kronor</span><span data-type="8.6,1">2000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12">Give it back</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Deposit</div>
+              <div class="cl-qrow"><span>Received</span><span>3 000 kr</span></div>
+              <div class="cl-qrow"><span>Given back</span><span>2 000 kr</span></div>
+              <div class="cl-qrow"><span>Held for the customer</span><span class="rd-tag pass">1 000 kr</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The deposit is asked for on the booking and the money is recorded when it comes in.</div>
+      <div class="an-cap" data-t="8,15.8">When part goes back, the amount and the reason are written down.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The booking shows what was received, what was given back and what is still held for the customer.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a deposit is asked for, received and partly given back &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/49-scene-rental-deposit.spec.ts">read the test</a>. Amounts are <span class="wf-example">examples</span>.</p>
 </section>
   </div>
 </section>

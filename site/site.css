@@ -97,8 +97,11 @@ header nav .gh:hover { background: var(--brand); color: #fff; transform: transla
 .tabs-sec { padding: 4rem 0 1rem; }
 .tabbar { display: none; }
 .tabs-on .tabbar { display: flex; justify-content: center; gap: .5rem; margin: 0 auto 1.25rem;
-  overflow-x: auto; padding: .25rem; scrollbar-width: none; }
-.tabbar::-webkit-scrollbar { display: none; }
+  flex-wrap: wrap; padding: .25rem; max-width: 62rem; }
+.parts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 1.25rem auto 0; }
+.parts a { font-weight: 600; text-decoration: none; background: var(--card); color: var(--text); border: 1px solid var(--line);
+  border-radius: 99px; padding: .5rem 1.1rem; box-shadow: var(--shadow); }
+.parts a:hover { border-color: var(--brand); }
 .tabbar button { flex: 0 0 auto; font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
   background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 99px; padding: .6rem 1.15rem;
   box-shadow: var(--shadow); transition: background .15s ease, color .15s ease; }
@@ -108,7 +111,7 @@ header nav .gh:hover { background: var(--brand); color: #fff; transform: transla
   padding: 1.5rem; box-shadow: var(--shadow); }
 .tabs-on .pane h2 { font-size: 1.25rem; }
 .pane[hidden] { display: none; }
-@media (max-width: 720px) { .tabs-on .tabbar { justify-content: flex-start; } .tabs-on .pane { padding: 1rem .6rem; } }
+@media (max-width: 720px) { .tabs-on .tabbar { justify-content: center; } .tabs-on .pane { padding: 1rem .6rem; } }
 
 /* ── Proof ───────────────────────────────────────────────────────────── */
 .proof { padding: 4.5rem 0 1rem; }

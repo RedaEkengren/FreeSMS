@@ -33,6 +33,8 @@
   <span class="badge"><span class="dot"></span>Öppen källkod &middot; tidig version</span>
   <h1>Verkstadssystemet som klarar <em>gropen</em>.</h1>
   <p class="sub">För oberoende bilverkstäder. Byggt för en telefon i en smutsig hand, ett wifi som inte når ner under bilen och en disk som måste kunna svara när kunden ringer.</p>
+  <p class="sub">Ett system för tre verksamheter: verkstaden, uthyrningen och bilhandeln. Slå på det ni kör. Varje del har sina egna scener nedan.</p>
+  <div class="parts"><a href="#scener" data-open-tab="0">Verkstad</a><a href="#scener" data-open-tab="31">Uthyrning</a><a href="#scener" data-open-tab="34">Bilhandel</a></div>
   <p class="facts">Ingen licensavgift &middot; din egen server &middot; SIE-fil till bokföringen</p>
   <div class="ctas">
     <a class="btn" href="#scener">Se hur det fungerar</a>
@@ -288,6 +290,8 @@
     <button type="button" role="tab" data-tab="34">Lagret</button>
     <button type="button" role="tab" data-tab="35">Skyltar</button>
     <button type="button" role="tab" data-tab="36">Skadan</button>
+    <button type="button" role="tab" data-tab="37">Avgifter</button>
+    <button type="button" role="tab" data-tab="38">Deposition</button>
   </div>
   <div class="panes">
 <section class="scene pane" role="tabpanel">
@@ -1907,6 +1911,83 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: protokollet fylls i vid utlämning och återlämning, en trasig duk blir ett skadeärende och ett verkstadsjobb öppnas &ndash; <a href="{{test "e2e/tests/47-scene-rental-damage.spec.ts" "a torn cloth at the return becomes a damage case, not a charge"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Trängselskatten som hamnar hos rätt hyresgäst</h2>
+  <p class="lede">Trängselskatt, parkeringsavgifter och vägtullar kommer till verkstaden som bilens ägare. Vilken uthyrning som hade bilen läses ur registreringsnumret och de faktiska utlämningarna. Ligger tiden nära en utlämning avgör en människa, och avgiften landar då som en avgift att bekräfta på just den uthyrningen.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en trängselskatt läggs in på ett registreringsnummer, visas mot uthyrningen som hade bilen och skickas vidare till den.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Record a charge"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Registration"}}</span><span data-type="0.6,1.2">TLT 001</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="2.4,0.8">45</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Their reference"}}</span><span data-type="3.8,1.2">TS-4711</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">{{t "Record the charge"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Charges for vehicles"}}</div>
+              <div class="cl-qrow"><span>{{t "Congestion tax"}} &middot; TLT 001 &middot; TS-4711</span><span>45 kr</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13">{{t "Pass it to the rental"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Charges for vehicles"}}</div>
+              <div class="cl-qrow"><span>{{t "Congestion tax"}} &middot; TLT 001</span><span class="rd-tag pass">{{t "passed to the rental"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Avgiften läggs in med registreringsnummer, tid, belopp och myndighetens referens.</div>
+      <div class="an-cap" data-t="8,15.8">Den läses mot utlämningarna. Ligger tiden nära en utlämning väljer en person uthyrningen.</div>
+      <div class="an-cap" data-t="16,23.6">Avgiften står på den uthyrningen och väntar på att bekräftas innan den faktureras.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en trängselskatt läggs in på en återlämnad släpvagn och skickas vidare till uthyrningen som hade den &ndash; <a href="{{test "e2e/tests/48-scene-vehicle-charges.spec.ts" "a congestion tax charge is passed on to the rental that had the car"}}">läs testet</a>. Registreringsnummer och belopp är <span class="wf-example">exempel</span>.</p>
+</section>
+
+<section class="scene pane" role="tabpanel">
+  <h2>Depositionen som är kundens pengar</h2>
+  <p class="lede">En deposition är kundens pengar tills ett fastställt krav läggs mot den. Bokningen visar vad som begärts, vad som tagits emot, vad som getts tillbaka och vad som fortfarande hålls åt kunden. FreeSMS bokför det, men är ingen kassa och ett registrerat belopp är inget kvitto.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en deposition begärs, tas emot och delvis betalas tillbaka. Bokningen visar vad som fortfarande hålls åt kunden.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Ask for a deposit"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="0.6,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">{{t "Save"}}</span>
+              <div class="wf-h an-fade" data-t="4">{{t "Record money received"}}</div>
+              <div class="wf-field an-fade" data-t="4"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="4.4,1">3000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6.5">{{t "Record it"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Give back"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Amount, in kronor"}}</span><span data-type="8.6,1">2000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12">{{t "Give it back"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Deposit"}}</div>
+              <div class="cl-qrow"><span>{{t "Received"}}</span><span>3 000 kr</span></div>
+              <div class="cl-qrow"><span>{{t "Given back"}}</span><span>2 000 kr</span></div>
+              <div class="cl-qrow"><span>{{t "Held for the customer"}}</span><span class="rd-tag pass">1 000 kr</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Depositionen begärs på bokningen och pengarna registreras när de tas emot.</div>
+      <div class="an-cap" data-t="8,15.8">Betalas en del tillbaka skriver man vilket belopp och varför.</div>
+      <div class="an-cap" data-t="16,23.6">Bokningen visar mottaget, återbetalt och det som fortfarande hålls åt kunden.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en deposition begärs, tas emot och betalas delvis tillbaka &ndash; <a href="{{test "e2e/tests/49-scene-rental-deposit.spec.ts" "a deposit is asked for, received and part of it given back"}}">läs testet</a>. Belopp är <span class="wf-example">exempel</span>.</p>
 </section>
   </div>
 </section>

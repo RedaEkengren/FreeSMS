@@ -62,8 +62,8 @@ test('a torn cloth at the return becomes a damage case, not a charge', async ({ 
   await plan.locator('input[name=category]').fill('Tält');
   await plan.locator('button[type=submit]').click();
   await open(page);
-  await page.locator('form[action$="/seasons"] input[name=day]').last().fill('900');
-  await page.locator('form[action$="/seasons"] button[type=submit]').last().click();
+  await page.locator('section.card:has(h3:has-text("Dygn tält")) form[action$="/seasons"] input[name=day]').fill('900');
+  await page.locator('section.card:has(h3:has-text("Dygn tält")) form[action$="/seasons"] button[type=submit]').click();
 
   // Booked, and checked out.
   await page.goto(unit);

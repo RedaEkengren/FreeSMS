@@ -47,6 +47,17 @@
       });
     });
     show(0);
+    // Links elsewhere on the page that open a particular scene.
+    [].slice.call(document.querySelectorAll('[data-open-tab]')).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var k = parseInt(a.getAttribute('data-open-tab'), 10);
+        if (isNaN(k) || !tabs[k]) return;
+        e.preventDefault();
+        chosen = true;
+        show(k);
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
