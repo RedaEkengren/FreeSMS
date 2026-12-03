@@ -45,8 +45,8 @@ test('a deposit is asked for, received and part of it given back', async ({ page
   await plan.locator('input[name=category]').fill('Depositionsvan');
   await plan.locator('button[type=submit]').click();
   await open(page);
-  await page.locator('form[action$="/seasons"] input[name=day]').last().fill('500');
-  await page.locator('form[action$="/seasons"] button[type=submit]').last().click();
+  await page.locator('section.card:has(h3:has-text("Dygn depositionsvan")) form[action$="/seasons"] input[name=day]').fill('500');
+  await page.locator('section.card:has(h3:has-text("Dygn depositionsvan")) form[action$="/seasons"] button[type=submit]').click();
 
   await page.goto(unit);
   await open(page);
