@@ -234,7 +234,26 @@ func reconTemplateTx(ctx context.Context, tx pgx.Tx) ([]ReconTemplateStep, error
 		return nil, err
 	}
 	if len(out) == 0 {
-		return append([]ReconTemplateStep(nil), defaultReconSteps...), nil
+		return defaultReconStepsTx(ctx, tx)
+	}
+	return out, nil
+}
+
+// defaultReconStepsTx is the steps the application starts with, named in
+// the shop's language. A step's name is stored on the plan and is the
+// shop's own word from then on, so it is translated here, once, and never
+// when it is shown: a Swedish dealer's first plan must not be in English.
+func defaultReconStepsTx(ctx context.Context, tx pgx.Tx) ([]ReconTemplateStep, error) {
+	out := append([]ReconTemplateStep(nil), defaultReconSteps...)
+	var locale string
+	if err := tx.QueryRow(ctx, `SELECT locale FROM shops`).Scan(&locale); err != nil {
+		return nil, fmt.Errorf("read the shop's language: %w", err)
+	}
+	if c := catalogues(); c != nil {
+		p := c.For(locale)
+		for i := range out {
+			out[i].Name = p.T(out[i].Name)
+		}
 	}
 	return out, nil
 }

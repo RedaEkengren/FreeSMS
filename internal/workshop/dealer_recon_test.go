@@ -94,6 +94,34 @@ func TestAPlanIsMadeOnceAndItsStepsMoveAsRows(t *testing.T) {
 
 // A shop's template replaces the steps new plans start with, and a plan made
 // before it is left as it was.
+// The steps the application starts with are named in the shop's language
+// when the plan is made, and stored so: a Swedish dealer's first plan is in
+// Swedish, and stays as written if the shop changes language afterwards.
+func TestAPlanFromTheStartingStepsIsInTheShopsLanguage(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	if _, err := pool.Exec(ctx, `UPDATE shops SET locale = 'sv' WHERE id = $1`, shopID); err != nil {
+		t.Fatal(err)
+	}
+	p := boughtCar(t, pool)
+	if err := workshop.StartReconPlan(ctx, pool, sales(), p.StockUnitID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, `UPDATE shops SET locale = 'en' WHERE id = $1`, shopID); err != nil {
+		t.Fatal(err)
+	}
+	plan, err := workshop.ReconPlanOf(ctx, pool, sales(), p.StockUnitID)
+	if err != nil || len(plan.Steps) != 5 {
+		t.Fatalf("the plan: %+v, %v", plan, err)
+	}
+	want := []string{"Ankomstkontroll", "Verkstad", "Rekond", "Fotografering", "Annons"}
+	for i, s := range plan.Steps {
+		if s.Name != want[i] {
+			t.Errorf("step %d is %q, want %q", i+1, s.Name, want[i])
+		}
+	}
+}
+
 func TestAShopsTemplateIsWhatNewPlansAreMadeFrom(t *testing.T) {
 	pool := setup(t)
 	ctx := context.Background()
