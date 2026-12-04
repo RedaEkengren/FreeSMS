@@ -45,7 +45,7 @@
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">24 flöden</span></a></li>
-    <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada och deposition</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flöden</span></a></li>
+    <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
     </ol>
@@ -1482,7 +1482,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i uthyrningen">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(6)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(8)</span></button>
       <div class="rail-list">
       <p class="rail-group">Boka och planera</p>
       <ol>
@@ -1495,6 +1495,11 @@
         <li><a href="#hyr-04"><span class="no">04</span>Skadan</a></li>
         <li><a href="#hyr-05"><span class="no">05</span>Avgifter</a></li>
         <li><a href="#hyr-06"><span class="no">06</span>Deposition</a></li>
+      </ol>
+      <p class="rail-group">Pengarna</p>
+      <ol>
+        <li><a href="#hyr-07"><span class="no">07</span>Fakturan</a></li>
+        <li><a href="#hyr-08"><span class="no">08</span>Siffrorna</a></li>
       </ol>
       </div>
     </nav>
@@ -1727,6 +1732,82 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en deposition begärs, tas emot och betalas delvis tillbaka &ndash; <a href="{{test "e2e/tests/49-scene-rental-deposit.spec.ts" "a deposit is asked for, received and part of it given back"}}">läs testet</a>. Belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="hyr-07">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 007</span><span class="scene-group">Pengarna</span></header>
+  <h3>Fakturan till priset som avtalades</h3>
+  <p class="lede">Priset på en hyra bestäms när den bokas, och fryses då på bokningen rad för rad. Höjs prisplanen eller ett tillval efteråt gäller det nästa bokning, inte den här. När enheten är tillbaka faktureras hyran som den bokades, tillsammans med de avgifter kunden fått veta om, och ingenting prissätts om. Betalas den direkt vid disken blir det en faktura som säger att den är betald, inte ett kassakvitto.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ett släp bokas i två dygn för tusen kronor. Dygnspriset höjs efteråt och bokningen står kvar på tusen. Vid återlämningen faktureras tusen kronor.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Price"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Per day, kr"}}</span><span data-type="0.6,0.8">500</span></div>
+              <div class="cl-qrow an-fade" data-t="3.5"><span>2 dygn &middot; SLP 001</span><span class="rd-tag">{{money 100000}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">{{t "Book"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Price"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Per day, kr"}}</span><span data-type="8.6,0.8">800</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>{{t "Total including VAT"}}</span><span class="rd-tag pass">{{money 100000}}</span></div>
+              <div class="an-muted an-fade" data-t="12">{{t "Agreed when it was booked. A later change to a plan or an extra does not change it."}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Invoices"}}</div>
+              <span class="an-btn mo-btn an-fade" data-t="16.5">{{t "Invoice what is not invoiced yet"}}</span>
+              <div class="cl-qrow an-fade" data-t="19"><span>A-1042 &middot; SLP 001</span><span class="rd-tag pass">{{money 100000}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Släpet bokas i två dygn. Priset räknas ur planen som den är just då och skrivs på bokningen.</div>
+      <div class="an-cap" data-t="8,15.8">Planen höjs efteråt till 800 per dygn. Bokningen står kvar på det som avtalades.</div>
+      <div class="an-cap" data-t="16,23.6">Släpet lämnas ut och tillbaka, och hyran faktureras som den bokades: 1 000 kronor, inte 1 600.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ett släp bokas, prisplanen höjs efteråt, bokningen behåller sitt pris, och fakturan vid återlämningen bär det avtalade priset &ndash; <a href="{{test "e2e/tests/59-scene-rental-invoice.spec.ts" "a rental is invoiced at the price agreed when it was booked"}}">läs testet</a>. Namn, fakturanummer och belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="hyr-08">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 008</span><span class="scene-group">Pengarna</span></header>
+  <h3>Vad varje enhet faktiskt ger</h3>
+  <p class="lede">Per månad och per enhet: hur många timmar den var tillgänglig, hur många den var uthyrd, beläggningen, stilleståndet och intäkten före moms. Uthyrd räknas från den verkliga utlämningen till återlämningen, inte från bokningen, och hyran fördelas över dagarna den var ute. Det som inte är hyresintäkt hålls utanför och sägs rakt ut: vidarefakturerad trängselskatt och böter, skadeersättning och depositioner. Samma siffror summeras per kategori. Bara den som driver verksamheten kommer åt sidan.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: siffrorna visar vad ett släp gav före moms, per enhet och per kategori. Deposition och trängselskatt räknas inte som intäkt. En tekniker kommer inte åt sidan.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Rental figures"}} &middot; {{role "owner"}}</div>
+              <div class="cl-qrow an-fade" data-t="2"><span>S1 &middot; {{t "Revenue, net"}}</span><span class="rd-tag pass">{{money 80000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="4"><span>Släp &middot; {{t "Revenue, net"}}</span><span class="rd-tag">{{money 80000}}</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Rental figures"}} &middot; {{role "owner"}}</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>{{t "Utilisation"}}</span><span class="rd-tag">61,3 %</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>Deposition</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="12.5"><span>Trängselskatt</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Rental figures"}} &middot; {{role "technician"}}</div>
+              <div class="cl-qrow an-fade" data-t="17.5"><span>S1 &middot; {{t "Revenue, net"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Fakturan på 1 000 kronor med moms är 800 kronor i intäkt, på enheten och på dess kategori.</div>
+      <div class="an-cap" data-t="8,15.8">Beläggningen räknas på verklig tid ute. Deposition och vidarefakturerad trängselskatt är inte hyresintäkt.</div>
+      <div class="an-cap" data-t="16,23.6">En tekniker har ingen sådan sida. Siffrorna hämtas bara åt den som driver verksamheten.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: efter att släpet hyrts ut och fakturerats visar siffrorna 800 kronor i intäkt på enheten och dess kategori, och en tekniker kommer inte åt sidan &ndash; <a href="{{test "e2e/tests/60-scene-rental-figures.spec.ts" "the rental figures show what each unit earned, to whoever runs the shop"}}">läs testet</a>. Enheter, procent och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
