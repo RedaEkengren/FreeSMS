@@ -42,7 +42,7 @@
     <p class="index-head"><span>Contents</span><span>FreeSMS</span></p>
     <ol>
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">25 flows</span></a></li>
-    <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
+    <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flows</span></a></li>
     <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
     </ol>
@@ -1581,7 +1581,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the rental fleet">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(8)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(9)</span></button>
       <div class="rail-list">
       <p class="rail-group">Booking and planning</p>
       <ol>
@@ -1599,6 +1599,10 @@
       <ol>
         <li><a href="#rnt-07"><span class="no">07</span>The invoice</a></li>
         <li><a href="#rnt-08"><span class="no">08</span>The figures</a></li>
+      </ol>
+      <p class="rail-group">Order and oversight</p>
+      <ol>
+        <li><a href="#rnt-09"><span class="no">09</span>The register</a></li>
       </ol>
       </div>
     </nav>
@@ -1907,6 +1911,44 @@
     </div>
   </div>
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: after the trailer has been rented out and invoiced the figures show 800 kronor of revenue on the unit and its category, and a technician cannot reach the page &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">read the test</a>. Units, percentages and amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="rnt-09">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 009</span><span class="scene-group">Order and oversight</span></header>
+  <h3>Who had the car then?</h3>
+  <p class="lede">The rental register answers who had which unit when: the booking, when the unit really went out and came back, who rented it, which drivers were on the rental and whether their licences were checked. It is what the authority that granted the permit, or the police, may ask to see. The register cannot be read without saying why, and every read is kept with who read it, when and for what reason. How long it is kept is the business's decision, and it stands as a missing detail until it has been made.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: the register is read for a registration but does not go without a reason. With the reason filled in the rental is shown: who rented and when the unit was out.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Rental register</div>
+              <div class="wf-field"><span class="lbl">Registration</span><span data-type="0.6,1">SLP 001</span></div>
+              <div class="cl-qrow an-fade" data-t="3"><span>Why it is read</span><span class="rd-tag rd-risk">&times;</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.5">Read the register</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Rental register</div>
+              <div class="wf-field"><span class="lbl">Why it is read</span><span data-type="8.6,2.2">The police ask who had the trailer</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12.5">Read the register</span>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Rentals</div>
+              <div class="cl-qrow"><span>H-7 &middot; SLP 001</span><span class="rd-tag pass">Sixten Släpare</span></div>
+              <div class="an-muted an-fade an-off" data-t="18">Out 4 Dec 09:02 &middot; back 6 Dec 08:47</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Without a reason there is no read. The reason is not a formality: it is kept with the read.</div>
+      <div class="an-cap" data-t="8,15.8">With the reason filled in the register is read, and the read is kept with who, when and why.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The rental is there: who rented, and when the trailer really went out and came back.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the register cannot be read without a reason, with the reason the rental is shown with its renter and times, and a technician cannot reach it &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/67-scene-rental-register.spec.ts">read the test</a>. Names, numbers and times are <span class="wf-example">examples</span>.</p>
 </article>
 
       <div class="pager" hidden>

@@ -45,7 +45,7 @@
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">25 flöden</span></a></li>
-    <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
+    <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
     </ol>
@@ -1527,7 +1527,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i uthyrningen">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(8)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(9)</span></button>
       <div class="rail-list">
       <p class="rail-group">Boka och planera</p>
       <ol>
@@ -1545,6 +1545,10 @@
       <ol>
         <li><a href="#hyr-07"><span class="no">07</span>Fakturan</a></li>
         <li><a href="#hyr-08"><span class="no">08</span>Siffrorna</a></li>
+      </ol>
+      <p class="rail-group">Ordning och tillsyn</p>
+      <ol>
+        <li><a href="#hyr-09"><span class="no">09</span>Registret</a></li>
       </ol>
       </div>
     </nav>
@@ -1853,6 +1857,44 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: efter att släpet hyrts ut och fakturerats visar siffrorna 800 kronor i intäkt på enheten och dess kategori, och en tekniker kommer inte åt sidan &ndash; <a href="{{test "e2e/tests/60-scene-rental-figures.spec.ts" "the rental figures show what each unit earned, to whoever runs the shop"}}">läs testet</a>. Enheter, procent och belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="hyr-09">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 009</span><span class="scene-group">Ordning och tillsyn</span></header>
+  <h3>Vem hade bilen då?</h3>
+  <p class="lede">Uthyrningsregistret svarar på vem som hade vilken enhet när: bokningen, när enheten faktiskt lämnades ut och kom tillbaka, vem som hyrde, vilka förare som stod på hyran och om deras körkort kontrollerades. Det är det tillståndsmyndigheten eller polisen kan be att få se. Registret går inte att läsa utan att säga varför, och varje läsning sparas med vem som läste, när och med vilket skäl. Hur länge det sparas bestämmer verksamheten, och det står som en saknad uppgift tills det är bestämt.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: registret läses för ett registreringsnummer men går inte utan ett skäl. Med skälet ifyllt visas hyran: vem som hyrde och när enheten var ute.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Rental register"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Registration"}}</span><span data-type="0.6,1">SLP 001</span></div>
+              <div class="cl-qrow an-fade" data-t="3"><span>{{t "Why it is read"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.5">{{t "Read the register"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Rental register"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Why it is read"}}</span><span data-type="8.6,2.2">Polisen frågar vem som hade släpet</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12.5">{{t "Read the register"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Rentals"}}</div>
+              <div class="cl-qrow"><span>H-7 &middot; SLP 001</span><span class="rd-tag pass">Sixten Släpare</span></div>
+              <div class="an-muted an-fade" data-t="18">{{t "Out %s" "4 dec 09:02"}} &middot; {{t "back %s" "6 dec 08:47"}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Utan ett skäl blir det ingen läsning. Skälet är inte en formalitet: det sparas med läsningen.</div>
+      <div class="an-cap" data-t="8,15.8">Med skälet ifyllt läses registret, och läsningen sparas med vem, när och varför.</div>
+      <div class="an-cap" data-t="16,23.6">Hyran står där: vem som hyrde, och när släpet faktiskt lämnades ut och kom tillbaka.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: registret går inte att läsa utan skäl, med skälet visas hyran med hyresgäst och tider, och en tekniker kommer inte åt det &ndash; <a href="{{test "e2e/tests/67-scene-rental-register.spec.ts" "the rental register says who had the unit, and is read only for a stated reason"}}">läs testet</a>. Namn, nummer och tider är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
