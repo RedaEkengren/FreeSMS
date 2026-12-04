@@ -299,6 +299,9 @@ type pageData struct {
 	// The vehicle's cycles through stock (#160), for whoever buys or sells
 	// cars.
 	StockUnits []workshop.StockUnit
+	// What has happened to the vehicle across the modules (#206), when any
+	// of it was outside the workshop.
+	VehicleStory []workshop.StoryEntry
 	// What a car-sales page shows (handlers_dealer.go).
 	Dealer *dealerData
 	// One car in stock (handlers_carunit.go).
