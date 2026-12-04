@@ -87,7 +87,10 @@ var core = map[string]string{
 	// module's provider only while the shop runs it.
 	"SearchAll": "the one search across every module", "HomeFor": "the home page across every module",
 	"WaitingFor": "the one queue across every module (#158)", "CountWaiting": "the one queue across every module (#158)",
-	"Search": "vehicles", "VehicleByID": "vehicles, with their history", "EditVehicle": "vehicles",
+	"Search": "vehicles", "VehicleByID": "vehicles, with their history",
+	// A vehicle's story across the modules (#206): what happened stays readable
+	// with a module switched off; only its links go.
+	"VehicleStory": "a vehicle's history across the modules, kept when one is switched off", "EditVehicle": "vehicles",
 	"VehicleRevision": "vehicles", "VehicleChanges": "vehicles", "ChangeRegistration": "vehicles",
 	"CorrectRegistration": "vehicles", "SellVehicle": "vehicles", "PreviewVehicleMerge": "vehicles",
 	"MergeVehicles": "vehicles",
