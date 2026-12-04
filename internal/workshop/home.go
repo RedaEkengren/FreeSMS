@@ -104,6 +104,8 @@ var cardSources = []CardSource{
 		StockWhere: `u.status = 'in_preparation'`},
 	{Module: access.Dealer, Kind: CardInformation, Title: "Cars in stock, at purchase price", Link: "/cars/stock",
 		May: access.Roles.SeesPurchasePrice, Read: stockAtPurchasePrice, Money: true},
+	{Module: access.Dealer, Kind: CardInformation, Title: "Earned on cars sold this month, after every cost", Link: "/cars/results",
+		May: access.Roles.SeesMargin, Read: marginThisMonth, Money: true},
 	{Module: access.Dealer, Kind: CardInformation, Title: "%d day in stock on average", Link: "/cars/stock?sort=days",
 		May: access.Roles.RunsTheShop, Read: stockDaysOnAverage},
 	// Rental

@@ -94,7 +94,10 @@ var queryBudgets = map[string]int{
 	// units.
 	// 37 to 38 (#171): the dealer plates not back and the licence that ends, one
 	// statement for whoever sells cars.
-	"owner GET /":     39,
+	// 39 to 40 (#157): what the cars sold this month earned, one statement
+	// for the owner's card -- the results page's own query, bounded by the
+	// shop's month, not a second way of working a margin out.
+	"owner GET /":     40,
 	"desk GET /board": 21,
 	// 35: the quote the customer was shown and what they answered to it
 	// (two statements), which the counter reads on every live refresh.

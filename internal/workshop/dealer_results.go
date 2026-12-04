@@ -90,44 +90,9 @@ func SaleResults(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, fr
 	}
 	var out Results
 	err := database.InScope(ctx, pool, scope, func(ctx context.Context, tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, `
-			WITH sold AS (
-			  SELECT s.id, s.number, s.stock_unit_id, s.salesperson_id, min(i.issued_at) AS invoiced_at,
-			         sum(i.gross_minor - i.vat_minor - coalesce(i.margin_scheme_vat_minor, 0)) AS net
-			  FROM vehicle_sales s JOIN invoices i ON i.vehicle_sale_id = s.id
-			  GROUP BY s.id
-			  HAVING min(i.issued_at) FILTER (WHERE i.credit_of_id IS NULL) >= $1
-			     AND min(i.issued_at) FILTER (WHERE i.credit_of_id IS NULL) < $2)
-			SELECT x.id, x.number, `+carNameSQL+`, coalesce(sp.display_name, ''), x.invoiced_at, dl.delivered_at,
-			       (x.invoiced_at::date - u.opened_at::date), x.net, p.tax_purchase_price_minor,
-			       coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c WHERE c.stock_unit_id = u.id
-			                 AND (dl.delivered_at IS NULL OR c.happened_at <= dl.delivered_at)), 0),
-			       coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c WHERE c.stock_unit_id = u.id), 0),
-			       (SELECT k.target_margin_minor FROM purchase_calculation_acceptances a
-			          JOIN purchase_calculations k ON k.id = a.calculation_version_id
-			         WHERE k.vehicle_id = u.vehicle_id ORDER BY a.accepted_at DESC LIMIT 1)
-			FROM sold x
-			JOIN stock_units u ON u.id = x.stock_unit_id JOIN vehicles v ON v.id = u.vehicle_id
-			LEFT JOIN vehicle_registrations reg ON reg.vehicle_id = v.id AND reg.valid_to IS NULL
-			LEFT JOIN vehicle_purchases p ON p.stock_unit_id = u.id
-			LEFT JOIN vehicle_sale_deliveries dl ON dl.sale_id = x.id
-			LEFT JOIN users su ON su.id = x.salesperson_id LEFT JOIN people sp ON sp.id = su.person_id
-			ORDER BY x.invoiced_at, x.number`, from, to)
-		if err != nil {
-			return fmt.Errorf("read results: %w", err)
-		}
-		defer rows.Close()
-		for rows.Next() {
-			var r SaleResult
-			var delivered *time.Time
-			if err := rows.Scan(&r.SaleID, &r.SaleNumber, &r.Car, &r.Salesperson, &r.InvoicedOn, &delivered, &r.StockDays,
-				&r.NetRevenueMinor, &r.PurchaseMinor, &r.CostsAtDeliveryMinor, &r.CostsMinor, &r.TargetMarginMinor); err != nil {
-				return err
-			}
-			r.DeliveredOn = delivered
-			out.Rows = append(out.Rows, r)
-		}
-		return rows.Err()
+		var err error
+		out.Rows, err = saleResultsTx(ctx, tx, "$1", "$2", from, to)
+		return err
 	})
 	if err != nil {
 		return Results{}, err
@@ -160,4 +125,71 @@ func SaleResults(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, fr
 	}
 	out.BySalesperson, out.ByMonth = flatten(people), flatten(months)
 	return out, nil
+}
+
+// saleResultsTx reads the cars sold whose first invoice falls from fromSQL
+// up to toSQL, two SQL expressions for a moment: a placeholder for an
+// argument, or an expression of the shop's own clock. The caller has
+// checked who is asking.
+func saleResultsTx(ctx context.Context, tx pgx.Tx, fromSQL, toSQL string, args ...any) ([]SaleResult, error) {
+	rows, err := tx.Query(ctx, `
+			WITH sold AS (
+			  SELECT s.id, s.number, s.stock_unit_id, s.salesperson_id, min(i.issued_at) AS invoiced_at,
+			         sum(i.gross_minor - i.vat_minor - coalesce(i.margin_scheme_vat_minor, 0)) AS net
+			  FROM vehicle_sales s JOIN invoices i ON i.vehicle_sale_id = s.id
+			  GROUP BY s.id
+			  HAVING min(i.issued_at) FILTER (WHERE i.credit_of_id IS NULL) >= `+fromSQL+`
+			     AND min(i.issued_at) FILTER (WHERE i.credit_of_id IS NULL) < `+toSQL+`)
+			SELECT x.id, x.number, `+carNameSQL+`, coalesce(sp.display_name, ''), x.invoiced_at, dl.delivered_at,
+			       (x.invoiced_at::date - u.opened_at::date), x.net, p.tax_purchase_price_minor,
+			       coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c WHERE c.stock_unit_id = u.id
+			                 AND (dl.delivered_at IS NULL OR c.happened_at <= dl.delivered_at)), 0),
+			       coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c WHERE c.stock_unit_id = u.id), 0),
+			       (SELECT k.target_margin_minor FROM purchase_calculation_acceptances a
+			          JOIN purchase_calculations k ON k.id = a.calculation_version_id
+			         WHERE k.vehicle_id = u.vehicle_id ORDER BY a.accepted_at DESC LIMIT 1)
+			FROM sold x
+			JOIN stock_units u ON u.id = x.stock_unit_id JOIN vehicles v ON v.id = u.vehicle_id
+			LEFT JOIN vehicle_registrations reg ON reg.vehicle_id = v.id AND reg.valid_to IS NULL
+			LEFT JOIN vehicle_purchases p ON p.stock_unit_id = u.id
+			LEFT JOIN vehicle_sale_deliveries dl ON dl.sale_id = x.id
+			LEFT JOIN users su ON su.id = x.salesperson_id LEFT JOIN people sp ON sp.id = su.person_id
+			ORDER BY x.invoiced_at, x.number`, args...)
+	if err != nil {
+		return nil, fmt.Errorf("read results: %w", err)
+	}
+	defer rows.Close()
+	var out []SaleResult
+	for rows.Next() {
+		var r SaleResult
+		var delivered *time.Time
+		if err := rows.Scan(&r.SaleID, &r.SaleNumber, &r.Car, &r.Salesperson, &r.InvoicedOn, &delivered, &r.StockDays,
+			&r.NetRevenueMinor, &r.PurchaseMinor, &r.CostsAtDeliveryMinor, &r.CostsMinor, &r.TargetMarginMinor); err != nil {
+			return nil, err
+		}
+		r.DeliveredOn = delivered
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+// marginThisMonth is what the cars sold in the shop's calendar month so far
+// earned, every cost counted, and how many they are: the home page's card
+// (#157). A car with no purchase price is left out, as on the results page.
+// Only for a role that may see margins; the card checks.
+func marginThisMonth(ctx context.Context, tx pgx.Tx, _ access.Scope) (int, int64, error) {
+	rows, err := saleResultsTx(ctx, tx,
+		`(SELECT date_trunc('month', clock_timestamp() AT TIME ZONE s.timezone) AT TIME ZONE s.timezone FROM shops s)`, `'infinity'`)
+	if err != nil {
+		return 0, 0, err
+	}
+	n := 0
+	var margin int64
+	for _, r := range rows {
+		if r.Complete() {
+			n++
+			margin += r.MarginMinor()
+		}
+	}
+	return n, margin, nil
 }
