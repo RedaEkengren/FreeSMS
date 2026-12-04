@@ -46,7 +46,7 @@
     <ol>
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">25 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
-    <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
+    <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
@@ -1874,7 +1874,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i bilhandeln">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(10)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(11)</span></button>
       <div class="rail-list">
       <p class="rail-group">Lagret</p>
       <ol>
@@ -1892,11 +1892,12 @@
       <ol>
         <li><a href="#bil-07"><span class="no">07</span>Affären</a></li>
         <li><a href="#bil-08"><span class="no">08</span>Inbyte</a></li>
+        <li><a href="#bil-09"><span class="no">09</span>Kontroller före betalning</a></li>
       </ol>
       <p class="rail-group">Efter affären</p>
       <ol>
-        <li><a href="#bil-09"><span class="no">09</span>Reklamation</a></li>
-        <li><a href="#bil-10"><span class="no">10</span>Vad bilen gav</a></li>
+        <li><a href="#bil-10"><span class="no">10</span>Reklamation</a></li>
+        <li><a href="#bil-11"><span class="no">11</span>Vad bilen gav</a></li>
       </ol>
       </div>
     </nav>
@@ -2219,7 +2220,47 @@
 </article>
 
 <article class="scene" id="bil-09">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 009</span><span class="scene-group">Efter affären</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 009</span><span class="scene-group">Affären</span></header>
+  <h3>Inga pengar lämnar innan bilen är kontrollerad</h3>
+  <p class="lede">En bil som köps in eller tas i inbyte kan ha körförbud, vara köpt på kredit, ha obetald skatt eller en mätarställning som inte stämmer. Verkstaden bestämmer vilka kontroller som krävs, och varje kontroll skrivs in med resultat, vem som gjorde den och när. En kontroll som inte gick att göra är inte godkänd. Så länge någon saknas hålls pengarna: inbytet står i lagret men krediteras inte. Ägaren kan släppa igenom det ändå, men måste skriva varför, och det står kvar på bilen.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ett mottaget inbyte kan inte krediteras eftersom kontroller saknas. Kontrollerna skrivs in som godkända. Sedan krediteras inbytet.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Trade-ins to take in"}}</div>
+              <div class="cl-qrow"><span>INB 123</span><span class="rd-tag rd-risk">{{t "Received, not credited"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">{{t "Credit it now its checks have passed"}}</span>
+              <div class="an-muted an-fade" data-t="5">{{t "Still to pass:"}} {{t "No driving ban"}}, {{t "No credit purchase or undisclosed lender"}} &hellip;</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Checks before money leaves"}}</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>{{t "No driving ban"}}</span><span class="rd-tag pass">{{t "pass"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10.5"><span>{{t "No credit purchase or undisclosed lender"}}</span><span class="rd-tag pass">{{t "pass"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12"><span>{{t "No unpaid vehicle tax or fees"}}</span><span class="rd-tag pass">{{t "pass"}}</span></div>
+              <div class="an-muted an-fade" data-t="14">{{t "Every check required has passed."}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Trade-ins to take in"}}</div>
+              <span class="an-btn mo-btn an-fade" data-t="16.5">{{t "Credit it now its checks have passed"}}</span>
+              <div class="cl-qrow an-fade" data-t="19"><span>INB 123</span><span class="rd-tag pass">{{t "Credited"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Inbytet är mottaget och står i lagret. Att kreditera det nu nekas, och sidan säger vilka kontroller som saknas.</div>
+      <div class="an-cap" data-t="8,15.8">Varje kontroll skrivs in på bilen med resultat, vem och när. Okänt räknas aldrig som godkänt.</div>
+      <div class="an-cap" data-t="16,23.6">När alla krävda kontroller är godkända går krediteringen igenom, och det står på affären.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ett inbyte tas emot, krediteringen nekas tills kontrollerna är godkända, kontrollerna skrivs in på bilen, och sedan krediteras inbytet &ndash; <a href="{{test "e2e/tests/62-scene-purchase-checks.spec.ts" "a trade-in is credited only once its checks have passed"}}">läs testet</a>. Registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="bil-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 010</span><span class="scene-group">Efter affären</span></header>
   <h3>När köparen kommer tillbaka med ett fel</h3>
   <p class="lede">Leveransen sätter datumen: till en konsument står det på affären hur länge ett fel antas ha funnits vid leveransen och hur länge handlaren svarar för fel. En reklamation skrivs in på affären med hur den kom in och vad som är fel, och sidan säger var den hamnar mot de datumen och vilka fel köparen godkände i avtalet. Varje steg är en rad med vem som tog det, och åtgärden skrivs ut: avhjälpande, omleverans, prisavdrag eller hävning. Sidan avgör ingenting åt er, den håller ordning på vad som hänt och när.</p>
 
@@ -2254,8 +2295,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en bil säljs och levereras till en konsument, en reklamation skrivs in, sidan säger var den hamnar mot leveransdagen och ett steg med åtgärd läggs till &ndash; <a href="{{test "e2e/tests/56-scene-car-complaint.spec.ts" "a complaint after delivery is recorded on the deal with where it stands in time"}}">läs testet</a>. Namn och fel är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-10">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 010</span><span class="scene-group">Efter affären</span></header>
+<article class="scene" id="bil-11">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 011</span><span class="scene-group">Efter affären</span></header>
   <h3>Vad varje såld bil faktiskt gav</h3>
   <p class="lede">En bil som såldes för mer än den köptes för har inte nödvändigtvis gått med vinst. Varje kostnad som lagts på bilen räknas: rekond, verkstad, delar, transport. Resultatet per bil är priset före moms minus inköpet och kostnaderna, och står bredvid dagarna i lager och vad kalkylen sa innan köpet. Det läses per månad och per säljare, bara av den som får se marginaler. En säljare kommer inte åt sidan.</p>
 

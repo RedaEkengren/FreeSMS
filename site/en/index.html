@@ -43,7 +43,7 @@
     <ol>
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">25 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
-    <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
+    <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flows</span></a></li>
     <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
@@ -1928,7 +1928,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows at the dealer">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(10)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(11)</span></button>
       <div class="rail-list">
       <p class="rail-group">The stock</p>
       <ol>
@@ -1946,11 +1946,12 @@
       <ol>
         <li><a href="#dlr-07"><span class="no">07</span>The deal</a></li>
         <li><a href="#dlr-08"><span class="no">08</span>Trade-in</a></li>
+        <li><a href="#dlr-09"><span class="no">09</span>Checks before paying</a></li>
       </ol>
       <p class="rail-group">After the deal</p>
       <ol>
-        <li><a href="#dlr-09"><span class="no">09</span>Complaint</a></li>
-        <li><a href="#dlr-10"><span class="no">10</span>What the car earned</a></li>
+        <li><a href="#dlr-10"><span class="no">10</span>Complaint</a></li>
+        <li><a href="#dlr-11"><span class="no">11</span>What the car earned</a></li>
       </ol>
       </div>
     </nav>
@@ -2273,7 +2274,47 @@
 </article>
 
 <article class="scene" id="dlr-09">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 009</span><span class="scene-group">After the deal</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 009</span><span class="scene-group">The deal</span></header>
+  <h3>No money leaves before the car is checked</h3>
+  <p class="lede">A car bought or taken in trade may have a driving ban, be bought on credit, have unpaid tax or an odometer that does not add up. The shop decides which checks are required, and each check is recorded with its result, who made it and when. A check that could not be made has not passed. While one is missing the money is held: the trade-in is in stock but not credited. The owner can let it through anyway, but has to write why, and that stays on the car.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a trade-in that has been received cannot be credited because checks are missing. The checks are recorded as passed. Then the trade-in is credited.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Trade-ins to take in</div>
+              <div class="cl-qrow"><span>INB 123</span><span class="rd-tag rd-risk">Received, not credited</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3">Credit it now its checks have passed</span>
+              <div class="an-muted an-fade" data-t="5">Still to pass: No driving ban, No credit purchase or undisclosed lender &hellip;</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Checks before money leaves</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>No driving ban</span><span class="rd-tag pass">pass</span></div>
+              <div class="cl-qrow an-fade" data-t="10.5"><span>No credit purchase or undisclosed lender</span><span class="rd-tag pass">pass</span></div>
+              <div class="cl-qrow an-fade" data-t="12"><span>No unpaid vehicle tax or fees</span><span class="rd-tag pass">pass</span></div>
+              <div class="an-muted an-fade" data-t="14">Every check required has passed.</div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Trade-ins to take in</div>
+              <span class="an-btn mo-btn an-fade an-off" data-t="16.5">Credit it now its checks have passed</span>
+              <div class="cl-qrow an-fade an-off" data-t="19"><span>INB 123</span><span class="rd-tag pass">Credited</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The trade-in is received and in stock. Crediting it now is refused, and the page says which checks are missing.</div>
+      <div class="an-cap" data-t="8,15.8">Each check is recorded on the car with its result, who and when. Unknown never counts as passed.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Once every required check has passed the credit goes through, and the deal says so.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a trade-in is received, the credit is refused until the checks have passed, the checks are recorded on the car, and then the trade-in is credited &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/62-scene-purchase-checks.spec.ts">read the test</a>. Registration numbers are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="dlr-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 010</span><span class="scene-group">After the deal</span></header>
   <h3>When the buyer comes back with a fault</h3>
   <p class="lede">The delivery sets the dates: for a consumer the deal says until when a defect is presumed to have been there at delivery and until when the dealer answers for defects. A complaint is recorded on the deal with how it came in and what is wrong, and the page says where it falls against those dates and which defects the buyer accepted in the contract. Each step is a row with who took it, and the remedy is named: repair, replacement, price reduction or rescission. The page decides nothing for you; it keeps track of what happened and when.</p>
 
@@ -2308,8 +2349,8 @@
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a car is sold and delivered to a consumer, a complaint is recorded, the page says where it falls against the delivery day and a step with a remedy is added &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/56-scene-car-complaint.spec.ts">read the test</a>. Names and faults are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="dlr-10">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 010</span><span class="scene-group">After the deal</span></header>
+<article class="scene" id="dlr-11">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 011</span><span class="scene-group">After the deal</span></header>
   <h3>What each car sold actually earned</h3>
   <p class="lede">A car sold for more than it was bought for has not necessarily made money. Every cost put on the car counts: valet, workshop, parts, transport. The result per car is the price before VAT less the purchase and the costs, and stands beside the days in stock and what the calculation said before the purchase. It is read by month and by salesperson, only by whoever may see margins. A salesperson cannot reach the page.</p>
 
