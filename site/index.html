@@ -43,7 +43,7 @@
     <ol>
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">26 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
-    <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flöden</span></a></li>
+    <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">16 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
@@ -2052,7 +2052,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i bilhandeln">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(15)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(16)</span></button>
       <div class="rail-list">
       <p class="rail-group">Lagret</p>
       <ol>
@@ -2065,21 +2065,22 @@
       </ol>
       <p class="rail-group">Kunden hör av sig</p>
       <ol>
-        <li><a href="#bil-07"><span class="no">07</span>Förfrågan</a></li>
-        <li><a href="#bil-08"><span class="no">08</span>Provkörning</a></li>
-        <li><a href="#bil-09"><span class="no">09</span>Reservation</a></li>
+        <li><a href="#bil-07"><span class="no">07</span>Hemsidans flöde</a></li>
+        <li><a href="#bil-08"><span class="no">08</span>Förfrågan</a></li>
+        <li><a href="#bil-09"><span class="no">09</span>Provkörning</a></li>
+        <li><a href="#bil-10"><span class="no">10</span>Reservation</a></li>
       </ol>
       <p class="rail-group">Affären</p>
       <ol>
-        <li><a href="#bil-10"><span class="no">10</span>Affären</a></li>
-        <li><a href="#bil-11"><span class="no">11</span>Inbyte</a></li>
-        <li><a href="#bil-12"><span class="no">12</span>Kontroller före betalning</a></li>
+        <li><a href="#bil-11"><span class="no">11</span>Affären</a></li>
+        <li><a href="#bil-12"><span class="no">12</span>Inbyte</a></li>
+        <li><a href="#bil-13"><span class="no">13</span>Kontroller före betalning</a></li>
       </ol>
       <p class="rail-group">Efter affären</p>
       <ol>
-        <li><a href="#bil-13"><span class="no">13</span>Ägarbytet</a></li>
-        <li><a href="#bil-14"><span class="no">14</span>Reklamation</a></li>
-        <li><a href="#bil-15"><span class="no">15</span>Vad bilen gav</a></li>
+        <li><a href="#bil-14"><span class="no">14</span>Ägarbytet</a></li>
+        <li><a href="#bil-15"><span class="no">15</span>Reklamation</a></li>
+        <li><a href="#bil-16"><span class="no">16</span>Vad bilen gav</a></li>
       </ol>
       </div>
     </nav>
@@ -2323,6 +2324,46 @@
 
 <article class="scene" id="bil-07">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 007</span><span class="scene-group">Kunden hör av sig</span></header>
+  <h3>Lagret på er egen hemsida</h3>
+  <p class="lede">Hur bilen erbjuds skrivs in en gång: pris, variant, drivmedel, växellåda, färg, utrustning, beskrivning och bilder med en omslagsbild. Er hemsida läser sedan bilarna till salu ur ett flöde, som JSON eller XML. Flödet är stängt tills ni publicerar det, och kan vara öppet eller kräva en nyckel. Det innehåller det en köpare får veta och ingenting annat: aldrig vad bilen kostade, vem som sålde den eller registreringsnumret. En reserverad bil försvinner ur flödet, eller visas som reserverad om ni väljer det, och hemsidan kan få en signal när lagret ändras.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: pris och beskrivning skrivs in för en bil. Flödet publiceras och visar bilen med pris men inte inköpspriset. Bilen reserveras och försvinner ur flödet.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Erbjuds som</div>
+              <div class="wf-field"><span class="lbl">Pris inklusive moms, i kronor</span><span data-type="0.6,1">99 000</span></div>
+              <div class="wf-field"><span class="lbl">Beskrivning</span><span data-type="2.2,1.6">En ägare, servad enligt bok</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">Spara hur den erbjuds</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Flödet till er webbplats</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>Publicera det</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="an-muted an-fade" data-t="10.5">/feed/v1/stock.json</div>
+              <div class="cl-qrow an-fade" data-t="12"><span>Volvo V60 &middot; 99 000</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="cl-qrow an-fade" data-t="13.5"><span>Inköpspris</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Flödet till er webbplats</div>
+              <div class="cl-qrow"><span>Volvo V60</span><span class="rd-tag rd-risk">Reserverad</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="19"><span>/feed/v1/stock.json &middot; Volvo V60</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Hur bilen erbjuds skrivs in på bilens sida: pris med moms, utrustning och beskrivning.</div>
+      <div class="an-cap" data-t="8,15.8">Flödet publiceras. Hemsidan får bilen med pris och beskrivning, men inköpspriset finns inte i flödet alls.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Bilen reserveras åt en köpare, och i samma stund är den borta ur flödet.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: flödet är stängt tills det publiceras, visar bilen med pris, utrustning och beskrivning men aldrig inköpspris, säljare eller registreringsnummer, och en reserverad bil försvinner ur det &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/71-scene-stock-feed.spec.ts">läs testet</a>. Bil och belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="bil-08">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 008</span><span class="scene-group">Kunden hör av sig</span></header>
   <h3>Förfrågan som inte tappas bort</h3>
   <p class="lede">Någon ringer om en bil. Förfrågan skrivs in med bilen, hur den kom in och vem som har den. Varje kontakt är en rad med vem som tog den, nästa steg har ett datum, och när bilen reserveras eller säljs av någon annan står det på förfrågan att en annan bil bör erbjudas. Affären öppnas från förfrågan med köparen redan ifylld. En förfrågan som aldrig blev affär behåller personens uppgifter i det antal månader verkstaden bestämt, sedan rensas de.</p>
 
@@ -2361,8 +2402,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en förfrågan skrivs in på en bil, en kontakt och ett nästa steg läggs till, och en affär öppnas från den med köparen ifylld &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/54-scene-car-lead.spec.ts">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-08">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 008</span><span class="scene-group">Kunden hör av sig</span></header>
+<article class="scene" id="bil-09">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 009</span><span class="scene-group">Kunden hör av sig</span></header>
   <h3>Provkörningen, med körkortet kontrollerat</h3>
   <p class="lede">En provkörning bokas på bilen som allt annat som bokas på den, så den krockar inte med en uthyrning eller ett verkstadsbesök. Körkortet kontrolleras och det som sparas är att det sågs, vilka behörigheter och hur länge det gäller, aldrig numret. Avtalet görs och skrivs under, nycklarna lämnas ut med mätarställningen avläst och tas tillbaka med den avläst igen.</p>
 
@@ -2401,8 +2442,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en provkörning bokas, körkortet kontrolleras, avtalet görs och skrivs under, och nycklarna lämnas ut och tas tillbaka &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/52-scene-test-drive.spec.ts">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-09">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 009</span><span class="scene-group">Kunden hör av sig</span></header>
+<article class="scene" id="bil-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 010</span><span class="scene-group">Kunden hör av sig</span></header>
   <h3>Reservera bilen, med handpenning</h3>
   <p class="lede">En bil till salu kan hållas åt en köpare till en bestämd tid. Handpenningen bokförs som kundens pengar tills något räknas av mot den, och villkoren säger om den går tillbaka. Faller köpet betalas den tillbaka eller behålls, med ett skäl, och bilen är till salu igen. En reservation som gått ut hamnar på listan i stället för att tyst ligga kvar.</p>
 
@@ -2440,8 +2481,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en bil reserveras, handpenningen tas emot, och när reservationen avbryts betalas den tillbaka och bilen är till salu igen &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/51-scene-car-reservation.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-10">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 010</span><span class="scene-group">Affären</span></header>
+<article class="scene" id="bil-11">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 011</span><span class="scene-group">Affären</span></header>
   <h3>Affären, från villkor till nycklar</h3>
   <p class="lede">En affär öppnas på bilen med köparen, priset och hur försäljningen beskattas. Varje känt fel skrivs ut och köparen svarar på det, i stället för en allmän "befintligt skick"-klausul som ändå inte gäller mot en konsument. Avtalet görs av villkoren som de står, skrivs under och slutförs, och försäljningen faktureras. Bilen lämnas inte ut förrän avtalet är påskrivet och fakturan betald, om inte den som driver verkstaden skriver varför.</p>
 
@@ -2480,8 +2521,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en affär öppnas, ett känt fel godkänns, avtalet skrivs under och slutförs, försäljningen faktureras, leveransen nekas obetald och går igenom när fakturan är betald &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/53-scene-car-deal.spec.ts">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-11">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 011</span><span class="scene-group">Affären</span></header>
+<article class="scene" id="bil-12">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 012</span><span class="scene-group">Affären</span></header>
   <h3>Inbytet är ett eget köp, inte en rabatt</h3>
   <p class="lede">När köparen byter in sin bil skrivs den in som det den är: ett köp av kundens bil som räknas av mot försäljningen. Den sålda bilen behåller sitt fulla pris, så momsen räknas på rätt belopp. Inbytet står på affären med vad det krediteras till, löser det ett lån står det hur mycket som går till långivaren, och sidan visar vad som är kvar att betala. Bilen tas emot först när avtalet är klart, och blir då en egen bil i lagret med egna kontroller.</p>
 
@@ -2520,8 +2561,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en affär öppnas med ett inbyte, den sålda bilens pris står kvar och det som är kvar att betala visas, och inbytet tas emot som en egen bil i lagret &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/57-scene-trade-in.spec.ts">läs testet</a>. Registreringsnummer och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-12">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 012</span><span class="scene-group">Affären</span></header>
+<article class="scene" id="bil-13">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 013</span><span class="scene-group">Affären</span></header>
   <h3>Inga pengar lämnar innan bilen är kontrollerad</h3>
   <p class="lede">En bil som köps in eller tas i inbyte kan ha körförbud, vara köpt på kredit, ha obetald skatt eller en mätarställning som inte stämmer. Verkstaden bestämmer vilka kontroller som krävs, och varje kontroll skrivs in med resultat, vem som gjorde den och när. En kontroll som inte gick att göra är inte godkänd. Så länge någon saknas hålls pengarna: inbytet står i lagret men krediteras inte. Ägaren kan släppa igenom det ändå, men måste skriva varför, och det står kvar på bilen.</p>
 
@@ -2560,8 +2601,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ett inbyte tas emot, krediteringen nekas tills kontrollerna är godkända, kontrollerna skrivs in på bilen, och sedan krediteras inbytet &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/62-scene-purchase-checks.spec.ts">läs testet</a>. Registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-13">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 013</span><span class="scene-group">Efter affären</span></header>
+<article class="scene" id="bil-14">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 014</span><span class="scene-group">Efter affären</span></header>
   <h3>Ägarbytet, tills det är bekräftat</h3>
   <p class="lede">När bilen lämnats ut ska ägarbytet anmälas till Transportstyrelsen. Affären håller reda på var det står: från vem till vem, vilken dag, om det är anmält och om det är bekräftat, med myndighetens referens. Kontrollnumret från registreringsbeviset sparas aldrig; den som anmäler intygar bara att den hade det. Avvisas anmälan skrivs skälet in, och ett ägarbyte som inte är bekräftat två dagar efter att bilen bytt ägare hamnar på listan över det som väntar. Samma sak gäller åt andra hållet, när handlaren köper in en bil.</p>
 
@@ -2598,8 +2639,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en bil säljs och levereras, ägarbytet anmäls utan att kontrollnumret sparas och bekräftas med myndighetens referens &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/66-scene-ownership-filing.spec.ts">läs testet</a>. Namn och referens är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-14">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 014</span><span class="scene-group">Efter affären</span></header>
+<article class="scene" id="bil-15">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 015</span><span class="scene-group">Efter affären</span></header>
   <h3>När köparen kommer tillbaka med ett fel</h3>
   <p class="lede">Leveransen sätter datumen: till en konsument står det på affären hur länge ett fel antas ha funnits vid leveransen och hur länge handlaren svarar för fel. En reklamation skrivs in på affären med hur den kom in och vad som är fel, och sidan säger var den hamnar mot de datumen och vilka fel köparen godkände i avtalet. Varje steg är en rad med vem som tog det, och åtgärden skrivs ut: avhjälpande, omleverans, prisavdrag eller hävning. Sidan avgör ingenting åt er, den håller ordning på vad som hänt och när.</p>
 
@@ -2634,8 +2675,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en bil säljs och levereras till en konsument, en reklamation skrivs in, sidan säger var den hamnar mot leveransdagen och ett steg med åtgärd läggs till &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/56-scene-car-complaint.spec.ts">läs testet</a>. Namn och fel är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="bil-15">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 015</span><span class="scene-group">Efter affären</span></header>
+<article class="scene" id="bil-16">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>BIL 016</span><span class="scene-group">Efter affären</span></header>
   <h3>Vad varje såld bil faktiskt gav</h3>
   <p class="lede">En bil som såldes för mer än den köptes för har inte nödvändigtvis gått med vinst. Varje kostnad som lagts på bilen räknas: rekond, verkstad, delar, transport. Resultatet per bil är priset före moms minus inköpet och kostnaderna, och står bredvid dagarna i lager och vad kalkylen sa innan köpet. Det läses per månad och per säljare, bara av den som får se marginaler. En säljare kommer inte åt sidan.</p>
 
