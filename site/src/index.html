@@ -44,7 +44,7 @@
   <nav class="index" aria-label="Innehåll">
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">26 flöden</span></a></li>
+    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">27 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">17 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
@@ -292,7 +292,7 @@
   <h3 class="closer">Närmare, flöde för flöde</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i verkstaden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(26)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(27)</span></button>
       <div class="rail-list">
       <p class="rail-group">Innan bilen kommer</p>
       <ol>
@@ -337,6 +337,7 @@
       <ol>
         <li><a href="#vrk-25"><span class="no">25</span>Däckhotellet</a></li>
         <li><a href="#vrk-26"><span class="no">26</span>Säsongsutskick</a></li>
+        <li><a href="#vrk-27"><span class="no">27</span>Bytesdagar</a></li>
       </ol>
       </div>
     </nav>
@@ -1546,6 +1547,47 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en kampanj skapas, sidan visar vem som nås och vad de får läsa, meddelandena köas, och efteråt nås ingen en gång till &ndash; <a href="{{test "e2e/tests/68-scene-tyre-campaign.spec.ts" "a seasonal message reaches each customer with a stored set once"}}">läs testet</a>. Namn och antal är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="vrk-27">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 027</span><span class="scene-group">Däckhotellet</span></header>
+  <h3>Bytesdagarna, innan de blir fulla</h3>
+  <p class="lede">När första frosten kommer vill alla byta samma vecka. Verkstaden säger hur många set en dag rymmer och hur lång tid ett byte tar. Ett set i förvaring bokas för byte från sin egen sida, och blir en bokning i verkstadens vanliga kalender. Dagarna framåt visar hur många som är bokade och hur många som får plats till, och en full dag tar inte emot fler. De kunder som fått säsongsutskicket men inte bokat hamnar på en ringlista efter det antal dagar verkstaden bestämt.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: verkstaden sätter att en dag rymmer tre set. Ett set i förvaring bokas för byte. Dagarna framåt visar bokade och lediga platser, och en full dag är markerad.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "How a change is planned"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Sets a day can hold"}}</span><span data-type="0.6,0.5">3</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Minutes per set"}}</span><span data-type="2,0.6">30</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.5">{{t "Save"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Book a change"}}</div>
+              <div class="cl-qrow"><span>Nokian Hakkapeliitta &middot; Hall A · Ställ 3</span><span class="rd-tag">&rarr;</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Day and time"}}</span><span data-type="9.5,1.4">mån 14 dec 10:00</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="12.5">{{t "Book the change"}}</span>
+              <div class="an-muted an-fade" data-t="14">{{t "Booked for a change on %s" "mån 14 dec 10:00"}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Tyre change days"}}</div>
+              <div class="cl-qrow"><span>mån 14 dec</span><span class="rd-tag pass">{{t "%d booked, %d free" 1 2}}</span></div>
+              <div class="cl-qrow an-fade" data-t="18.5"><span>tis 15 dec</span><span class="rd-tag rd-risk">{{t "%d booked, %d free" 3 0}}</span></div>
+              <div class="cl-qrow an-fade" data-t="20"><span>ons 16 dec</span><span class="rd-tag">{{t "%d booked, %d free" 0 3}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Verkstaden bestämmer hur många set en dag rymmer och hur lång tid ett byte tar.</div>
+      <div class="an-cap" data-t="8,15.8">Setet i förvaring bokas från sin egen sida. Det blir en vanlig bokning i verkstadens kalender.</div>
+      <div class="an-cap" data-t="16,23.6">Dagarna framåt: en bokad och två lediga på måndagen. Tisdagen är full och tar inte emot fler.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren sätter att en dag rymmer tre set, disken bokar ett set i förvaring för byte, och dagen visar en bokad och två lediga &ndash; <a href="{{test "e2e/tests/73-scene-tyre-change.spec.ts" "a stored set is booked for its change and the day shows what is left"}}">läs testet</a>. Dagar och antal är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
