@@ -25,6 +25,25 @@ test('a rental is invoiced at the price agreed when it was booked', async ({ pag
     await rental.getByRole('button', { name: 'Switch on' }).click();
   }
 
+  // The equipment profile needs a checklist for the handovers; an earlier
+  // scene may have chosen one already.
+  await page.goto('/rental/settings');
+  const profile = () => page.locator('section.card:has(h3:has-text("Equipment")) form[action^="/rental/profiles/"]').first();
+  if (!(await profile().locator('select[name=check_out_template]').inputValue())) {
+    await page.goto('/checklists');
+    await page.fill('input[name=name]', 'Släp');
+    await page.fill('textarea[name=checkpoints]', 'Belysning\nDäck');
+    await page.getByRole('button', { name: 'Make the checklist' }).click();
+    await page.getByRole('link', { name: 'Släp', exact: true }).click();
+    await page.locator('form[action$="/subjects"] input[value=check_out]').check();
+    await page.locator('form[action$="/subjects"] input[value=check_in]').check();
+    await page.getByRole('button', { name: 'Save what it is for' }).click();
+    await page.goto('/rental/settings');
+    await profile().locator('select[name=check_out_template]').selectOption({ label: 'Släp' });
+    await profile().locator('select[name=check_in_template]').selectOption({ label: 'Släp' });
+    await profile().locator('button[type=submit]').click();
+  }
+
   // A trailer in the fleet, at 500 a day.
   await page.goto('/rental');
   await open(page);
