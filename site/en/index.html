@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">26 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flows</span></a></li>
-    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
+    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
   </nav>
@@ -2648,7 +2648,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the core">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(8)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(9)</span></button>
       <div class="rail-list">
       <p class="rail-group">Getting started</p>
       <ol>
@@ -2663,6 +2663,10 @@
         <li><a href="#cor-06"><span class="no">06</span>Erasing a person</a></li>
         <li><a href="#cor-07"><span class="no">07</span>Take it all with you</a></li>
         <li><a href="#cor-08"><span class="no">08</span>Ready for e-invoicing</a></li>
+      </ol>
+      <p class="rail-group">Across the parts</p>
+      <ol>
+        <li><a href="#cor-09"><span class="no">09</span>One car, one story</a></li>
       </ol>
       </div>
     </nav>
@@ -2978,6 +2982,46 @@
     </div>
   </div>
   <p class="truth">The labels and sentences come from the product's own language catalogue. The flow is run against the real product in a browser: the workshop states its details, the customer card is filled in, a wrong country is refused, and the invoice prints the reference and keeps it when the card is changed &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/41-einvoice-details.spec.ts">read the test</a> and <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/41-einvoice-details.spec.ts">the test of the file itself</a>. Names and details are <span class="wf-example">example</span>.</p>
+</article>
+
+<article class="scene" id="cor-09">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 009</span><span class="scene-group">Across the parts</span></header>
+  <h3>One car, one story</h3>
+  <p class="lede">The same car can be bought, made ready in the workshop, rented out, damaged, repaired and sold. On the car's own page all of it stands in the order it happened, and each row leads to where it can be read in full: the job, the cycle in stock, the rental, the damage case. Nothing is copied into a timeline of its own; the rows are read from each part when the page is opened. A row says when and what, never who or how much, and each part decides for itself who is told: whoever may not open a rental is not told it happened either. Switch a part off and the story stays, without its links.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: the car's page shows it was bought and put up for sale, with the workshop job between. A rental unit shows when it joined the fleet, went out and came back. A technician sees only the workshop job.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>HIS 123</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">What has happened to it &middot; Owner</div>
+              <div class="cl-qrow an-fade" data-t="2"><span>Put up for sale</span><span class="rd-tag">4 Dec</span></div>
+              <div class="cl-qrow an-fade" data-t="3.5"><span>Bought into stock</span><span class="rd-tag">2 Dec</span></div>
+              <div class="cl-qrow an-fade" data-t="5"><span>Workshop job #41</span><span class="rd-tag">3 Dec</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">What has happened to it &middot; Owner</div>
+              <div class="cl-qrow an-fade" data-t="9.5"><span>Back from a rental</span><span class="rd-tag pass">6 Dec</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>Rented out</span><span class="rd-tag">4 Dec</span></div>
+              <div class="cl-qrow an-fade" data-t="12.5"><span>Put in the rental fleet as S1</span><span class="rd-tag">1 Dec</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">What has happened to it &middot; Technician</div>
+              <div class="cl-qrow"><span>Workshop job #41</span><span class="rd-tag">3 Dec</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="18.5"><span>Bought into stock</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="20"><span>Rented out</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The stock car: bought, in the workshop, put up for sale. Each row leads to its own page.</div>
+      <div class="an-cap" data-t="8,15.8">The rental trailer: put in the fleet, rented out and back. Who rented it is on the rental, not here.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The technician opens the same car and sees the workshop job. The rest is never asked for, so nothing hints it exists.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a stock car's page shows the purchase and that it was put up for sale, a rental trailer's page shows the fleet and the rental without the renter, and a technician sees neither &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/69-scene-vehicle-story.spec.ts">read the test</a>. Dates and numbers are <span class="wf-example">examples</span>.</p>
 </article>
 
       <div class="pager" hidden>
