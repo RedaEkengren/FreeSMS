@@ -46,7 +46,7 @@
     <ol>
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">24 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage and deposit</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flows</span></a></li>
-    <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flows</span></a></li>
+    <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
     <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">7 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
@@ -1748,22 +1748,29 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows at the dealer">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(6)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(10)</span></button>
       <div class="rail-list">
       <p class="rail-group">The stock</p>
       <ol>
         <li><a href="#dlr-01"><span class="no">01</span>The stock</a></li>
         <li><a href="#dlr-02"><span class="no">02</span>Getting it ready</a></li>
-      </ol>
-      <p class="rail-group">Showing the car</p>
-      <ol>
         <li><a href="#dlr-03"><span class="no">03</span>Plates</a></li>
-        <li><a href="#dlr-04"><span class="no">04</span>Test drive</a></li>
-        <li><a href="#dlr-05"><span class="no">05</span>Reservation</a></li>
+      </ol>
+      <p class="rail-group">The customer gets in touch</p>
+      <ol>
+        <li><a href="#dlr-04"><span class="no">04</span>Lead</a></li>
+        <li><a href="#dlr-05"><span class="no">05</span>Test drive</a></li>
+        <li><a href="#dlr-06"><span class="no">06</span>Reservation</a></li>
       </ol>
       <p class="rail-group">The deal</p>
       <ol>
-        <li><a href="#dlr-06"><span class="no">06</span>The deal</a></li>
+        <li><a href="#dlr-07"><span class="no">07</span>The deal</a></li>
+        <li><a href="#dlr-08"><span class="no">08</span>Trade-in</a></li>
+      </ol>
+      <p class="rail-group">After the deal</p>
+      <ol>
+        <li><a href="#dlr-09"><span class="no">09</span>Complaint</a></li>
+        <li><a href="#dlr-10"><span class="no">10</span>What the car earned</a></li>
       </ol>
       </div>
     </nav>
@@ -1846,7 +1853,7 @@
 </article>
 
 <article class="scene" id="dlr-03">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 003</span><span class="scene-group">Showing the car</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 003</span><span class="scene-group">The stock</span></header>
   <h3>Who drove which car on the dealer plate</h3>
   <p class="lede">The licence is recorded once, with its insurer and when it ends, never the licence number. The plates go under it, and each time a plate goes out the car, the purpose, the driver, the licence class and when it is due back are written down. A plate is out on one car at a time and a car carries one plate. A plate not back in time goes on the list.</p>
 
@@ -1887,7 +1894,47 @@
 </article>
 
 <article class="scene" id="dlr-04">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 004</span><span class="scene-group">Showing the car</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 004</span><span class="scene-group">The customer gets in touch</span></header>
+  <h3>The lead that does not get lost</h3>
+  <p class="lede">Somebody calls about a car. The lead is recorded with the car, how it came in and who has it. Each contact is a row with who took it, the next step has a date, and when the car is reserved or sold by somebody else the lead says another car should be offered. The deal is opened from the lead with the buyer already filled in. A lead that never became a deal keeps the person's details for the number of months the shop has set, then they are erased.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a lead is recorded on a car. A contact and a next step are added. A deal is opened from the lead.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "New lead"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Name"}}</span><span data-type="0.6,1.4">Lena Spekulant</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Car"}}</span><span data-type="2.4,1">LED 123</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Came in by"}}</span><span data-type="3.8,0.8">{{t "phone"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">{{t "Record the lead"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Contacts"}}</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>Called back, booking a viewing</span><span class="rd-tag">{{t "phone"}}</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Next step"}}</span><span data-type="11,1.4">Viewing on Saturday</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13.5">{{t "Set the next step"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Leads"}}</div>
+              <div class="cl-qrow an-fade" data-t="19"><span>Lena Spekulant &middot; LED 123</span><span class="rd-tag pass">{{t "The deal"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="17">{{t "Open a deal"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The lead is recorded with the car and how it came in. The same person twice is caught before it becomes two leads.</div>
+      <div class="an-cap" data-t="8,15.8">Each contact is a row, and the next step has a date so it shows when somebody should get in touch.</div>
+      <div class="an-cap" data-t="16,23.6">The deal is opened from the lead with the buyer already filled in, and the lead then points to the deal.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a lead is recorded on a car, a contact and a next step are added, and a deal is opened from it with the buyer filled in &ndash; <a href="{{test "e2e/tests/54-scene-car-lead.spec.ts" "a lead is followed from the first call to an open deal"}}">read the test</a>. Names and registration numbers are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="dlr-05">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 005</span><span class="scene-group">The customer gets in touch</span></header>
   <h3>The test drive, with the licence checked</h3>
   <p class="lede">A test drive is booked on the car like everything else that is booked on it, so it cannot collide with a rental or a workshop visit. The licence is checked, and what is kept is that it was seen, its categories and how long it is valid, never its number. The agreement is made and signed, the keys go out with the odometer read and come back with it read again.</p>
 
@@ -1926,8 +1973,8 @@
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a test drive is booked, the licence is checked, the agreement is made and signed, and the keys go out and come back &ndash; <a href="{{test "e2e/tests/52-scene-test-drive.spec.ts" "a test drive goes out with a checked licence and comes back with its kilometres"}}">read the test</a>. Names and registration numbers are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="dlr-05">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 005</span><span class="scene-group">Showing the car</span></header>
+<article class="scene" id="dlr-06">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 006</span><span class="scene-group">The customer gets in touch</span></header>
   <h3>Holding the car, with a deposit</h3>
   <p class="lede">A car for sale can be held for a buyer until a set time. The deposit is recorded as the customer's money until something is set against it, and the terms say whether it goes back. If the sale falls through it is refunded or kept, with a reason, and the car is for sale again. A reservation that has run out lands on the list instead of quietly staying.</p>
 
@@ -1965,8 +2012,8 @@
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a car is reserved, the deposit is received, and when the reservation is cancelled it is refunded and the car is for sale again &ndash; <a href="{{test "e2e/tests/51-scene-car-reservation.spec.ts" "a car is reserved with a deposit that is given back when it falls through"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="dlr-06">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 006</span><span class="scene-group">The deal</span></header>
+<article class="scene" id="dlr-07">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 007</span><span class="scene-group">The deal</span></header>
   <h3>The deal, from terms to keys</h3>
   <p class="lede">A deal is opened on the car with the buyer, the price and how the sale is taxed. Each known defect is written out and the buyer answers it, instead of a general "as is" clause that does not hold against a consumer anyway. The contract is made from the terms as they stand, signed and completed, and the sale is invoiced. The car is not handed over until the contract is signed and the invoice paid, unless whoever runs the shop writes why.</p>
 
@@ -2003,6 +2050,119 @@
     </div>
   </div>
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a deal is opened, a known defect is accepted, the contract is signed and completed, the sale is invoiced, delivery is refused unpaid and goes through once the invoice is paid &ndash; <a href="{{test "e2e/tests/53-scene-car-deal.spec.ts" "a car is sold: terms, a known defect, contract, invoice, payment and delivery"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="dlr-08">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 008</span><span class="scene-group">The deal</span></header>
+  <h3>The trade-in is a purchase of its own, not a discount</h3>
+  <p class="lede">When the buyer trades their car in it is recorded as what it is: a purchase of the customer's car, settled against the sale. The car sold keeps its full price, so VAT is counted on the right amount. The trade-in stands on the deal with what it is credited at, if it settles a loan it says how much goes to the lender, and the page shows what is left to pay. The car is received only once the contract is complete, and then becomes a car in stock of its own with its own checks.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a trade-in is added to the deal. The price of the car sold stands and the trade-in is set against it. The trade-in is received and becomes a car in stock.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Traded in"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Registration"}}</span><span data-type="0.6,1">GML 123</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Credited at, in kronor"}}</span><span data-type="2.4,1">40 000</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">{{t "Open the deal"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Deal"}}</div>
+              <div class="cl-qrow"><span>{{t "Price of the car"}}</span><span class="rd-tag">{{money 15000000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10.5"><span>{{t "Trade-in: %s" "GML 123"}}</span><span class="rd-tag">&minus;{{money 4000000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12.5"><span>{{t "Left to pay after the trade-in"}}</span><span class="rd-tag pass">{{money 11000000}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Trade-ins to take in"}}</div>
+              <div class="cl-qrow"><span>GML 123</span><span class="rd-tag rd-risk">{{t "Not yet received"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="18">{{t "Record it received"}}</span>
+              <div class="cl-qrow an-fade" data-t="20"><span>GML 123</span><span class="rd-tag pass">{{t "Received, not credited"}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The trade-in is written into the deal's terms: which car and what it is credited at.</div>
+      <div class="an-cap" data-t="8,15.8">The price of the car sold stands. The trade-in is set against it below, and the page shows what is left to pay.</div>
+      <div class="an-cap" data-t="16,23.6">Once the contract is complete the trade-in waits on the stock page until the car is handed over. Then it is a car in stock of its own.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a deal is opened with a trade-in, the price of the car sold stands and what is left to pay is shown, and the trade-in is received as a car in stock of its own &ndash; <a href="{{test "e2e/tests/57-scene-trade-in.spec.ts" "a trade-in is a purchase of its own, settled against the sale"}}">read the test</a>. Registration numbers and amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="dlr-09">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 009</span><span class="scene-group">After the deal</span></header>
+  <h3>When the buyer comes back with a fault</h3>
+  <p class="lede">The delivery sets the dates: for a consumer the deal says until when a defect is presumed to have been there at delivery and until when the dealer answers for defects. A complaint is recorded on the deal with how it came in and what is wrong, and the page says where it falls against those dates and which defects the buyer accepted in the contract. Each step is a row with who took it, and the remedy is named: repair, replacement, price reduction or rescission. The page decides nothing for you; it keeps track of what happened and when.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a complaint is recorded on a delivered deal. The page says it came in within the time a defect is presumed to have been there at delivery. A step with a remedy is recorded.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Complaints"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "What is wrong"}}</span><span data-type="0.8,1.4">The clutch slips</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.5">{{t "Record the complaint"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Complaints"}}</div>
+              <div class="an-muted">{{t "Received within the two years in which a defect is presumed to have been there at delivery."}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Complaints"}}</div>
+              <div class="cl-qrow an-fade" data-t="17.5"><span>{{t "Remedy"}}</span><span class="rd-tag pass">{{t "repair"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="20">{{t "Record the step"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The complaint is recorded on the deal it concerns: how it came in and what the buyer says is wrong.</div>
+      <div class="an-cap" data-t="8,15.8">The page counts from the delivery day and says where the complaint falls in time. It does not decide who is right.</div>
+      <div class="an-cap" data-t="16,23.6">Each step is a row with who took it, and the remedy is written out.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a car is sold and delivered to a consumer, a complaint is recorded, the page says where it falls against the delivery day and a step with a remedy is added &ndash; <a href="{{test "e2e/tests/56-scene-car-complaint.spec.ts" "a complaint after delivery is recorded on the deal with where it stands in time"}}">read the test</a>. Names and faults are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="dlr-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>DLR 010</span><span class="scene-group">After the deal</span></header>
+  <h3>What each car sold actually earned</h3>
+  <p class="lede">A car sold for more than it was bought for has not necessarily made money. Every cost put on the car counts: valet, workshop, parts, transport. The result per car is the price before VAT less the purchase and the costs, and stands beside the days in stock and what the calculation said before the purchase. It is read by month and by salesperson, only by whoever may see margins. A salesperson cannot reach the page.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a cost is put on a car. After the sale, what the car earned is shown. A salesperson cannot reach the page.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Costs"}}</div>
+              <div class="cl-qrow"><span>RSL 123 &middot; purchase</span><span class="rd-tag">{{money 10000000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="3"><span>Valet</span><span class="rd-tag">{{money 400000}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5">{{t "Record the cost"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "What the cars sold earned"}}</div>
+              <div class="cl-qrow an-fade" data-t="9.5"><span>RSL 123</span><span class="rd-tag pass">{{money 1600000}}</span></div>
+              <div class="an-muted an-fade" data-t="11">{{n "%d day in stock" 0}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "What the cars sold earned"}} &middot; {{role "sales"}}</div>
+              <div class="cl-qrow an-fade" data-t="17.5"><span>RSL 123</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The cost is put on the car while it stands in stock, beside what it was bought for.</div>
+      <div class="an-cap" data-t="8,15.8">Sold for 150,000 with VAT: 120,000 before VAT, less the purchase and the cost. The car earned 16,000.</div>
+      <div class="an-cap" data-t="16,23.6">The salesperson sells cars but may not see what they earned. The page does not exist for that role.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a car is bought, given a cost, sold and delivered, the result counts the cost, and a salesperson cannot reach the page &ndash; <a href="{{test "e2e/tests/55-scene-car-results.spec.ts" "what a sold car earned counts its costs, and a salesperson may not read it"}}">read the test</a>. Registration numbers and amounts are <span class="wf-example">examples</span>.</p>
 </article>
 
       <div class="pager" hidden>

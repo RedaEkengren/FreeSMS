@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -168,6 +169,48 @@ func TestThePageSaysSelfHostingIsFreeAndHostingIsPaid(t *testing.T) {
 			}
 			if !bytes.Contains(b, []byte(want)) || !bytes.Contains(b, []byte("AGPL-3.0")) {
 				t.Errorf("%s does not say self-hosting is free under AGPL-3.0 and a %q exists", file, want)
+			}
+		}
+	}
+}
+
+// Each part says how many flows it has in three places: on the index card,
+// on the phone's "all flows" button and in its list. All three are the
+// number of scenes the part really has, and every scene is in the list, so
+// a scene added to one place and not the others fails here.
+func TestEachPartCountsTheScenesItHas(t *testing.T) {
+	part := regexp.MustCompile(`(?s)<section class="part (m-[a-z]+)" id="[a-z]+">(.*?)</section>`)
+	scene := regexp.MustCompile(`<article class="scene" id="([a-z]+-\d\d)">`)
+	railLink := regexp.MustCompile(`<li><a href="#([a-z]+-\d\d)">`)
+	toggle := regexp.MustCompile(`class="rail-toggle" hidden>[^<]*<span>\((\d+)\)</span>`)
+	for _, p := range Pages {
+		out, err := os.ReadFile(filepath.Join("../..", p.Output))
+		if err != nil {
+			t.Fatal(err)
+		}
+		parts := part.FindAllSubmatch(out, -1)
+		if len(parts) != 4 {
+			t.Fatalf("%s has %d parts, want 4", p.Output, len(parts))
+		}
+		for _, m := range parts {
+			class, body := string(m[1]), m[2]
+			var scenes, links []string
+			for _, s := range scene.FindAllSubmatch(body, -1) {
+				scenes = append(scenes, string(s[1]))
+			}
+			for _, l := range railLink.FindAllSubmatch(body, -1) {
+				links = append(links, string(l[1]))
+			}
+			if strings.Join(scenes, " ") != strings.Join(links, " ") {
+				t.Errorf("%s %s: the list links to %v but the scenes are %v", p.Output, class, links, scenes)
+			}
+			n := strconv.Itoa(len(scenes))
+			if tg := toggle.FindSubmatch(body); tg == nil || string(tg[1]) != n {
+				t.Errorf("%s %s: the \"all flows\" button does not say %s", p.Output, class, n)
+			}
+			card := regexp.MustCompile(`<li class="` + class + `">.*?<span class="n">(\d+) `).FindSubmatch(out)
+			if card == nil || string(card[1]) != n {
+				t.Errorf("%s %s: the index card does not say %s flows", p.Output, class, n)
 			}
 		}
 	}
