@@ -161,6 +161,17 @@ type Deal struct {
 	EligibilityID string
 }
 
+// DueAfterTradeInsMinor is what is left of the total once each trade-in's
+// equity is set against it. The price of the car sold is not touched: a
+// trade-in is a purchase of its own, settled against the sale.
+func (d Deal) DueAfterTradeInsMinor() int64 {
+	due := d.TotalMinor()
+	for _, t := range d.Terms.TradeIns {
+		due -= t.EquityMinor()
+	}
+	return due
+}
+
 // TotalMinor is what the buyer pays: the car and the extras, VAT included.
 func (d Deal) TotalMinor() int64 {
 	t := d.Terms.PriceMinor

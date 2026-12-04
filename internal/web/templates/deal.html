@@ -89,6 +89,10 @@
   <li><div class="row"><span>{{.T "Price of the car"}}</span><span>{{.Money $x.Terms.PriceMinor}}</span></div></li>
   {{range $x.Terms.Lines}}<li><div class="row"><span>{{.Description}}</span><span>{{$.Money .GrossMinor}}</span></div></li>{{end}}
   <li><div class="row"><span>{{.T "To pay in all"}}</span><strong>{{.Money $x.TotalMinor}}</strong></div></li>
+  {{range $x.Terms.TradeIns}}<li><div class="row"><span>{{$.T "Trade-in: %s" .Car}}</span><span>&minus;{{$.Money .EquityMinor}}</span></div>
+    <div class="waiting">{{$.T "Credited at %s" ($.Money .CreditMinor)}}{{if .LoanMinor}} &middot; {{$.T "of which %s settles the loan with %s" ($.Money .LoanMinor) .Lender}}{{end}}
+      &middot; {{if .Credited}}{{$.T "Credited"}}{{else if .PurchaseID}}{{$.T "Received, not credited"}}{{else}}{{$.T "Not yet received"}}{{end}}</div></li>{{end}}
+  {{if $x.Terms.TradeIns}}<li><div class="row"><span>{{.T "Left to pay after the trade-in"}}</span><strong>{{.Money $x.DueAfterTradeInsMinor}}</strong></div></li>{{end}}
   <li><div class="row"><span>{{.T "How the sale is taxed"}}</span><span>{{if $x.Terms.TaxTreatment}}{{.T ($d.Word $x.Terms.TaxTreatment)}}{{else}}{{.T "Not chosen yet"}}{{end}}</span></div>
     {{if not $x.MarginSchemeEligible}}<div class="waiting">{{.T "Its purchase does not make this car eligible for the margin scheme."}}</div>{{end}}</li>
 </ul>
