@@ -45,7 +45,7 @@
     <p class="index-head"><span>Contents</span><span>FreeSMS</span></p>
     <ol>
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">26 flows</span></a></li>
-    <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flows</span></a></li>
+    <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flows</span></a></li>
     <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flows</span></a></li>
     </ol>
@@ -1567,7 +1567,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the rental fleet">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(9)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(10)</span></button>
       <div class="rail-list">
       <p class="rail-group">Booking and planning</p>
       <ol>
@@ -1585,10 +1585,11 @@
       <ol>
         <li><a href="#rnt-07"><span class="no">07</span>The invoice</a></li>
         <li><a href="#rnt-08"><span class="no">08</span>The figures</a></li>
+        <li><a href="#rnt-09"><span class="no">09</span>Extras</a></li>
       </ol>
       <p class="rail-group">Order and oversight</p>
       <ol>
-        <li><a href="#rnt-09"><span class="no">09</span>The register</a></li>
+        <li><a href="#rnt-10"><span class="no">10</span>The register</a></li>
       </ol>
       </div>
     </nav>
@@ -1900,7 +1901,48 @@
 </article>
 
 <article class="scene" id="rnt-09">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 009</span><span class="scene-group">Order and oversight</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 009</span><span class="scene-group">The money</span></header>
+  <h3>Extras as lines of their own</h3>
+  <p class="lede">An extra is priced once, per rental or per day, with its own VAT. When it is chosen at the booking it becomes a line of its own on the rental, beside the rent itself, and is frozen like everything else in the price. If the business stops offering the extra it cannot be chosen on new bookings, but the booking already made keeps its line and its price. The price plans work the same way: prices apply from a day, per hour, day, weekend, week or month, with kilometres included and a price per extra kilometre.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: an extra is added at fifty kronor a day. The booking gets one line for the rent and one for the extra. The extra stops being offered, and the booking keeps its line.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Add an extra"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Name"}}</span><span data-type="0.6,1">Ratchet straps</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Price including VAT, kr"}}</span><span data-type="2.2,0.6">50</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Charged"}}</span><span data-type="3.4,0.6">{{t "per day"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">{{t "Add the extra"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Price"}}</div>
+              <div class="cl-qrow"><span>Trailer &middot; 2 days</span><span class="rd-tag">{{money 160000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10"><span>Ratchet straps &middot; 2 days</span><span class="rd-tag">{{money 10000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12"><span>{{t "Total including VAT"}}</span><span class="rd-tag pass">{{money 170000}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Extras"}}</div>
+              <div class="cl-qrow an-fade" data-t="17"><span>Ratchet straps</span><span class="rd-tag rd-risk">{{t "archived"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="16">{{t "Stop offering it"}}</span>
+              <div class="cl-qrow an-fade" data-t="20"><span>The booking: Ratchet straps</span><span class="rd-tag pass">{{money 10000}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The extra is entered once: 50 kronor a day, VAT included.</div>
+      <div class="an-cap" data-t="8,15.8">It is chosen at the booking and becomes a line of its own: 1,600 for the trailer, 100 for the straps.</div>
+      <div class="an-cap" data-t="16,23.6">The extra stops being offered. New bookings cannot choose it, but this booking keeps its line.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: an extra is added and chosen at a booking, becomes a line of its own, and when it stops being offered the booking keeps its line and its price &ndash; <a href="{{test "e2e/tests/70-scene-rental-extras.spec.ts" "an extra is a line of its own on the rental, and stops being offered without touching it"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="rnt-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 010</span><span class="scene-group">Order and oversight</span></header>
   <h3>Who had the car then?</h3>
   <p class="lede">The rental register answers who had which unit when: the booking, when the unit really went out and came back, who rented it, which drivers were on the rental and whether their licences were checked. It is what the authority that granted the permit, or the police, may ask to see. The register cannot be read without saying why, and every read is kept with who read it, when and for what reason. How long it is kept is the business's decision, and it stands as a missing detail until it has been made.</p>
 
