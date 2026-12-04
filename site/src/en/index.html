@@ -47,7 +47,7 @@
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">24 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage and deposit</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
-    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">7 flows</span></a></li>
+    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
   </nav>
@@ -2184,20 +2184,21 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the core">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(7)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(8)</span></button>
       <div class="rail-list">
       <p class="rail-group">Getting started</p>
       <ol>
         <li><a href="#cor-01"><span class="no">01</span>Start from your file</a></li>
         <li><a href="#cor-02"><span class="no">02</span>Getting started</a></li>
-        <li><a href="#cor-03"><span class="no">03</span>Swedish and accessible</a></li>
+        <li><a href="#cor-03"><span class="no">03</span>The start page</a></li>
+        <li><a href="#cor-04"><span class="no">04</span>Swedish and accessible</a></li>
       </ol>
       <p class="rail-group">The records are yours</p>
       <ol>
-        <li><a href="#cor-04"><span class="no">04</span>Records</a></li>
-        <li><a href="#cor-05"><span class="no">05</span>Erasing a person</a></li>
-        <li><a href="#cor-06"><span class="no">06</span>Take it all with you</a></li>
-        <li><a href="#cor-07"><span class="no">07</span>Ready for e-invoicing</a></li>
+        <li><a href="#cor-05"><span class="no">05</span>Records</a></li>
+        <li><a href="#cor-06"><span class="no">06</span>Erasing a person</a></li>
+        <li><a href="#cor-07"><span class="no">07</span>Take it all with you</a></li>
+        <li><a href="#cor-08"><span class="no">08</span>Ready for e-invoicing</a></li>
       </ol>
       </div>
     </nav>
@@ -2282,6 +2283,44 @@
 
 <article class="scene" id="cor-03">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 003</span><span class="scene-group">Getting started</span></header>
+  <h3>One start page, different for each person</h3>
+  <p class="lede">Everybody lands on the same page, and it answers two questions: what do I need to do now, and how is the business doing. The parts you run decide which cards can be there, the role decides which may be shown, and what is to be done comes before the figures. Each card is a question of its own to the database, asked with the reader's permissions, so a salesperson never gets a sum built on purchase prices and a technician gets no money at all. Switch a part off and its cards are gone, and a card with nothing to count is not shown.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: the owner's start page shows a car to make ready and the value of the stock. The salesperson sees the same task without the value. The technician sees the workshop's cards and nothing about the dealer.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{t "Start page"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "What to do now"}} &middot; {{role "owner"}}</div>
+              <div class="cl-qrow"><span>{{n "%d car waiting to be made ready" 1}}</span><span class="rd-tag">&rarr;</span></div>
+              <div class="an-muted an-fade" data-t="3">{{t "How the business is doing"}}</div>
+              <div class="cl-qrow an-fade" data-t="4"><span>{{t "Cars in stock, at purchase price"}}</span><span class="rd-tag">{{money 7500000}}</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "What to do now"}} &middot; {{role "sales"}}</div>
+              <div class="cl-qrow"><span>{{n "%d car waiting to be made ready" 1}}</span><span class="rd-tag">&rarr;</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>{{t "Cars in stock, at purchase price"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "What to do now"}} &middot; {{role "technician"}}</div>
+              <div class="cl-qrow"><span>{{n "%d job waiting for parts" 1}}</span><span class="rd-tag">&rarr;</span></div>
+              <div class="cl-qrow an-fade" data-t="19"><span>{{n "%d car waiting to be made ready" 1}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The owner sees what is to be done and how it is going: a car waits to be made ready, and the stock stands at purchase price.</div>
+      <div class="an-cap" data-t="8,15.8">The salesperson sees the same car to get on with. The value of the stock is built on purchase prices and is never fetched for a salesperson.</div>
+      <div class="an-cap" data-t="16,23.6">The technician sees the workshop's cards. The dealer's cards and all money are gone, not hidden: they are never asked for.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a car is bought, the owner sees the task and the value of the stock, the salesperson sees the task without the value, the technician sees neither, and when the dealer part is switched off the cards are gone &ndash; <a href="{{test "e2e/tests/58-scene-home.spec.ts" "the start page shows each role its own cards, and only for the parts the shop runs"}}">read the test</a>. Numbers and amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="cor-04">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 004</span><span class="scene-group">Getting started</span></header>
   <h3>In Swedish all the way, on a phone, with a keyboard</h3>
   <p class="lede">Every sentence a reader can be shown has a Swedish translation, and a test walks the pages of an ordinary day in Swedish and fails if an English sentence is left. A refusal speaks Swedish and is read out by a screen reader. A keyboard gets past the menu with one press, always sees where it is, and the screen works at 360 pixels without scrolling sideways. What the workshop wrote itself &ndash; a part description, a note &ndash; is never translated.</p>
 
@@ -2316,8 +2355,8 @@
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The test is run against the real product in a browser: an automatic accessibility check in light and dark, in Swedish and English, a keyboard, a phone width and a refusal in Swedish &ndash; <a href="{{test "e2e/tests/37-accessibility.spec.ts" "the everyday pages have no automatic accessibility violations, in Swedish and in English"}}">read the test</a>. Names and numbers are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="cor-04">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 004</span><span class="scene-group">The records are yours</span></header>
+<article class="scene" id="cor-05">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 005</span><span class="scene-group">The records are yours</span></header>
   <h3>The same customer, once</h3>
   <p class="lede">The number changes, the car gets a new plate and the customer suddenly exists twice. The desk corrects the card and sees what changed, who did it and when. A duplicate is asked about before it is made, and two records that are one are joined after a page that says what moves &ndash; issued invoices stay as they were issued.</p>
 
@@ -2356,8 +2395,8 @@
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow is run against the real product in a browser: the number is corrected, two people editing at once are told, a mistyped plate is rewritten while a new one is added, the car is sold, the duplicate is asked about and the records are merged &ndash; <a href="{{test "e2e/tests/24-records.spec.ts" "a changed number, a mistaken plate, a sold car and two records that are one"}}">read the test</a>. Names and numbers are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="cor-05">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 005</span><span class="scene-group">The records are yours</span></header>
+<article class="scene" id="cor-06">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 006</span><span class="scene-group">The records are yours</span></header>
   <h3>Clear a person, keep the invoice</h3>
   <p class="lede">A customer who asks to be erased is entitled to it, and the workshop must still keep the invoice for seven years. FreeSMS does both: name, telephone, email and address are cleared, issued invoices keep the name they went out with, and what was cleared and what was kept, with the reason, is written down. Before that the person can have a copy of everything held about them. An employee who can sign in is not erased; the account is switched off first.</p>
 
@@ -2396,8 +2435,8 @@
   <p class="truth">The labels and sentences come from the product's own language catalogue; the list of what is cleared and kept is shortened here, the full text is on the Personal data page. The flow is run against the real product in a browser: a copy is downloaded, the person is erased, the invoice keeps the name, it cannot be done twice and not from the shop floor &ndash; <a href="{{test "e2e/tests/39-erasure.spec.ts" "a customer is given a copy, then erased, and the invoice keeps the name it went out with"}}">read the test</a>. Names and details are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="cor-06">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 006</span><span class="scene-group">The records are yours</span></header>
+<article class="scene" id="cor-07">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 007</span><span class="scene-group">The records are yours</span></header>
   <h3>The whole workshop in one file, without us</h3>
   <p class="lede">The owner can take the whole workshop away at any time: customers, vehicles and their history, jobs, invoices as issued, inspections with their photographs, stock and clocked time. It is a zip with a CSV per table, a README that says how to read it and a manifest with the row counts, readable without FreeSMS. Passwords and sign-ins never go along, and every export is listed so you can see who took the workshop out and when.</p>
 
@@ -2436,8 +2475,8 @@
   <p class="truth">The words come from the product's own language catalogue; the file listing is a selection of what the zip holds. The flow is run against the real product in a browser: the owner takes the workshop out, the file is built, it is a real zip with a manifest and a README, and neither the counter nor anybody else can get at it &ndash; <a href="{{test "e2e/tests/40-shop-export.spec.ts" "the owner takes the whole workshop out as one file, and nobody else can"}}">read the test</a>. Names and times are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="cor-07">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 007</span><span class="scene-group">The records are yours</span></header>
+<article class="scene" id="cor-08">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 008</span><span class="scene-group">The records are yours</span></header>
   <h3>An invoice that can be sent electronically</h3>
   <p class="lede">An electronic invoice wants more than a paper one: the country and the town as facts of their own, an electronic address for both parties, the customer's reference and how the workshop is paid. An issued invoice cannot be completed afterwards, so the details are asked for now and written onto the invoice when it is issued. The invoice can be downloaded as a Peppol BIS Billing 3.0 file, to send through an invoicing service you choose yourself; FreeSMS does not send it. If something is missing the page says what, and it cannot be added to an invoice that has already been issued.</p>
 
