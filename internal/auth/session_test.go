@@ -31,10 +31,11 @@ const (
 func testPool(t *testing.T) *pgxpool.Pool {
 	t.Helper()
 	ctx := context.Background()
-	pool := testsupport.FreshPool(t)
-	if err := database.Migrate(ctx, pool, migrations.FS); err != nil {
-		t.Fatalf("migrate: %v", err)
-	}
+	// A copy of a database migrated once for the process, not every
+	// migration again for each test (#139).
+	pool := testsupport.ClonedPool(t, func(ctx context.Context, p *pgxpool.Pool) error {
+		return database.Migrate(ctx, p, migrations.FS)
+	})
 
 	hash, err := HashPassword(pass)
 	if err != nil {
@@ -245,7 +246,10 @@ func TestRevokeAllSignsEverybodyOut(t *testing.T) {
 	}
 
 	// A process started afterwards: a new pool, nothing carried over in memory.
-	restarted, err := pgxpool.New(ctx, pool.Config().ConnString())
+	// By the pool's configuration, not its connection string: the string is
+	// the one the test process was given, and this test's database is a copy
+	// with a name of its own.
+	restarted, err := pgxpool.NewWithConfig(ctx, pool.Config())
 	if err != nil {
 		t.Fatalf("new pool: %v", err)
 	}

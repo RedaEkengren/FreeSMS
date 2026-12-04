@@ -22,11 +22,12 @@ import (
 //	FREESMS_TEST_DATABASE_URL=postgres://freesms:freesms@127.0.0.1:55432/freesms_test?sslmode=disable go test ./internal/database/
 func testPool(t *testing.T) *pgxpool.Pool {
 	t.Helper()
-	pool := testsupport.FreshPool(t)
-	if err := Migrate(context.Background(), pool, migrations.FS); err != nil {
-		t.Fatalf("migrate: %v", err)
-	}
-	return pool
+	// A copy of a database migrated once for the process, not every
+	// migration again for each test (#139). The tests that are about
+	// migrating build their own schema.
+	return testsupport.ClonedPool(t, func(ctx context.Context, p *pgxpool.Pool) error {
+		return Migrate(ctx, p, migrations.FS)
+	})
 }
 
 const shopID = "11111111-1111-1111-1111-111111111111"
