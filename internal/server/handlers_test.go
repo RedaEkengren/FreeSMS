@@ -79,9 +79,16 @@ const (
 	customerPhoneDigits = "46701234567"
 )
 
+// testServer is a server on a database of its own, copied from a template
+// migrated once for the whole test process (#139). Resetting the schema and
+// applying every migration again for each test was some four seconds of each
+// one's five: most of the package's twenty-five minutes in CI, against a
+// ceiling of thirty.
 func testServer(t *testing.T) (*httptest.Server, *pgxpool.Pool) {
 	t.Helper()
-	return testServerOn(t, testsupport.FreshPool(t))
+	return testServerOn(t, testsupport.ClonedPool(t, func(ctx context.Context, p *pgxpool.Pool) error {
+		return database.Migrate(ctx, p, migrations.FS)
+	}))
 }
 
 // testExportDirs is where each test server writes whole-shop exports, for a
