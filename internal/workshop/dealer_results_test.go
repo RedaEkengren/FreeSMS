@@ -59,3 +59,62 @@ func TestWhatACarEarnedCountsEveryCost(t *testing.T) {
 		}
 	}
 }
+
+// The home page says what the cars sold this month earned (#157): the same
+// figure as the results page, every cost counted, for a role that may see
+// margins. A car sold last month is not in it, a salesperson has no such
+// card, and with nothing sold this month there is no card at all.
+func TestTheHomePageSaysWhatThisMonthsSoldCarsEarned(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	const title = "Earned on cars sold this month, after every cost"
+	card := func(s access.Scope) (workshop.Card, bool) {
+		t.Helper()
+		h, failed := workshop.HomeFor(ctx, pool, s)
+		if failed != nil {
+			t.Fatalf("%s: %v", s.Role, failed)
+		}
+		for _, c := range append(h.Actions, h.Information...) {
+			if c.Title == title {
+				return c, true
+			}
+		}
+		return workshop.Card{}, false
+	}
+	if c, ok := card(everything(owner())); ok {
+		t.Fatalf("a card with nothing sold: %+v", c)
+	}
+	unit := eligibleCar(t, pool)
+	if _, err := workshop.RecordStockCost(ctx, pool, buyerScope(), unit, cost(workshop.CostReconditioning, 1_000_000)); err != nil {
+		t.Fatal(err)
+	}
+	deliveredOn(t, pool, unit, time.Now())
+	res, err := workshop.SaleResults(ctx, pool, buyerScope(), time.Now().AddDate(0, -1, 0), time.Now().Add(time.Hour))
+	if err != nil || len(res.Rows) != 1 {
+		t.Fatalf("the results: %+v, %v", res.Rows, err)
+	}
+	want := res.Rows[0].MarginMinor()
+	c, ok := card(everything(owner()))
+	if !ok || !c.Money || c.Minor != want || c.Count != 1 || c.Kind != workshop.CardInformation || c.Link != "/cars/results" {
+		t.Errorf("the owner's card: %+v, %v; want %d", c, ok, want)
+	}
+	for _, s := range []access.Scope{sales(), everything(technician()), everything(advisor()), rentalDesk()} {
+		if c, ok := card(s); ok {
+			t.Errorf("%s has the margin card: %+v", s.Role, c)
+		}
+	}
+	// Invoiced last month instead: not this month's.
+	if _, err := pool.Exec(ctx, `ALTER TABLE invoices DISABLE TRIGGER USER`); err != nil {
+		t.Fatal(err)
+	}
+	_, err = pool.Exec(ctx, `UPDATE invoices SET issued_at = issued_at - interval '40 days' WHERE vehicle_sale_id IS NOT NULL`)
+	if _, e := pool.Exec(ctx, `ALTER TABLE invoices ENABLE TRIGGER USER`); e != nil {
+		t.Fatal(e)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c, ok := card(everything(owner())); ok {
+		t.Errorf("a car sold last month is on this month's card: %+v", c)
+	}
+}

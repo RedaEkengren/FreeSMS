@@ -7999,6 +7999,7 @@
     "The margin wanted is not a number.": {"other": "Den önskade marginalen är inte ett tal."},
     "Reconditioning": {"other": "Rekonditionering"},
     "Intake check": {"other": "Ankomstkontroll"},
+    "Earned on cars sold this month, after every cost": {"other": "Tjänat på bilar sålda den här månaden, efter alla kostnader"},
     "Trade-in: %s": {"other": "Inbyte: %s"},
     "of which %s settles the loan with %s": {"other": "varav %s löser lånet hos %s"},
     "Left to pay after the trade-in": {"other": "Kvar att betala efter inbytet"},
