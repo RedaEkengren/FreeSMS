@@ -76,6 +76,17 @@
 </ul>
 {{end}}
 
+{{if .VehicleStory}}
+<h2>{{.T "What has happened to it"}}</h2>
+<p class="waiting">{{.T "In the workshop, in stock and in the rental fleet, the newest first. Who and how much is on each page, for whoever may open it."}}</p>
+<ul class="lines">
+  {{range .VehicleStory}}
+  <li><div class="row"><span>{{if .Link}}<a href="{{.Link}}">{{end}}{{if .Text}}{{$.T .Says .Text}}{{else}}{{$.T .Says}}{{end}}{{if .Link}}</a>{{end}}</span>
+    <span class="waiting">{{$.Date ($.Local .At) "2 Jan 2006"}}</span></div></li>
+  {{end}}
+</ul>
+{{end}}
+
 <h2>{{.T "History"}}</h2>
 {{if not .Vehicle.History}}
   <p class="empty">{{.T "Nothing recorded for this vehicle yet."}}</p>

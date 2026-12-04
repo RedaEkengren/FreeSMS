@@ -119,3 +119,27 @@ func TestEverySearchLabelHasASwedishSentence(t *testing.T) {
 		}
 	}
 }
+
+// Every sentence a vehicle's story can say has a Swedish translation
+// (#206), and an entry carries no person and no money: its fields are the
+// ones decided.
+func TestEveryStorySentenceIsInSwedishAndAnEntryCarriesNoPersonOrPrice(t *testing.T) {
+	cats, err := i18n.Load("en", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sv := cats.Messages("sv")
+	for _, says := range StorySentences() {
+		if _, ok := sv[says]; !ok {
+			t.Errorf("the story's %q has no Swedish sentence", says)
+		}
+	}
+	var fields []string
+	typ := reflect.TypeOf(StoryEntry{})
+	for i := 0; i < typ.NumField(); i++ {
+		fields = append(fields, typ.Field(i).Name)
+	}
+	if want := []string{"At", "Module", "Says", "Text", "Link"}; !slices.Equal(fields, want) {
+		t.Errorf("a story entry has the fields %v, want %v", fields, want)
+	}
+}

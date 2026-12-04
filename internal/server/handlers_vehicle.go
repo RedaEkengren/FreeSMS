@@ -65,12 +65,23 @@ func (s *Server) handleVehicle(w http.ResponseWriter, r *http.Request) {
 			s.log.Error("read stock units", "error", err)
 		}
 	}
+	// One story across the modules (#206), each module's entries only for
+	// a role it lets read them. A vehicle that has only been in for jobs
+	// has them below already.
+	story, err := workshop.VehicleStory(r.Context(), s.pool, session.Scope, vehicle.ID)
+	if err != nil {
+		s.log.Error("read the vehicle's story", "error", err)
+	}
+	if !workshop.StoryAcrossModules(story) {
+		story = nil
+	}
 	s.render(w, r, http.StatusOK, "vehicle", pageData{
 		Title:          vehicle.Describe(),
 		Session:        session,
 		Vehicle:        vehicle,
 		VehicleChanges: changes,
 		StockUnits:     units,
+		VehicleStory:   story,
 	})
 }
 
