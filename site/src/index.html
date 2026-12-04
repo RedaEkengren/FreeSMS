@@ -45,7 +45,7 @@
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">26 flöden</span></a></li>
-    <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
+    <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
     </ol>
@@ -1567,7 +1567,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i uthyrningen">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(9)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(10)</span></button>
       <div class="rail-list">
       <p class="rail-group">Boka och planera</p>
       <ol>
@@ -1585,10 +1585,11 @@
       <ol>
         <li><a href="#hyr-07"><span class="no">07</span>Fakturan</a></li>
         <li><a href="#hyr-08"><span class="no">08</span>Siffrorna</a></li>
+        <li><a href="#hyr-09"><span class="no">09</span>Tillval</a></li>
       </ol>
       <p class="rail-group">Ordning och tillsyn</p>
       <ol>
-        <li><a href="#hyr-09"><span class="no">09</span>Registret</a></li>
+        <li><a href="#hyr-10"><span class="no">10</span>Registret</a></li>
       </ol>
       </div>
     </nav>
@@ -1900,7 +1901,48 @@
 </article>
 
 <article class="scene" id="hyr-09">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 009</span><span class="scene-group">Ordning och tillsyn</span></header>
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 009</span><span class="scene-group">Pengarna</span></header>
+  <h3>Tillval som egna rader</h3>
+  <p class="lede">Ett tillval prissätts en gång, per hyra eller per dygn, med sin egen moms. När det väljs vid bokningen blir det en egen rad på hyran, bredvid hyran själv, och fryses som allt annat i priset. Slutar verksamheten erbjuda tillvalet går det inte att välja på nya bokningar, men bokningen som redan gjorts behåller sin rad och sitt pris. Prisplanerna fungerar på samma sätt: priser gäller från en dag, per timme, dygn, helg, vecka eller månad, med ingående kilometer och pris per extra kilometer.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ett tillval läggs till för femtio kronor per dygn. Bokningen får en rad för hyran och en för tillvalet. Tillvalet slutar erbjudas, och bokningen behåller sin rad.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Add an extra"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Name"}}</span><span data-type="0.6,1">Spännband</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Price including VAT, kr"}}</span><span data-type="2.2,0.6">50</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Charged"}}</span><span data-type="3.4,0.6">{{t "per day"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">{{t "Add the extra"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Price"}}</div>
+              <div class="cl-qrow"><span>Släp &middot; 2 dygn</span><span class="rd-tag">{{money 160000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10"><span>Spännband &middot; 2 dygn</span><span class="rd-tag">{{money 10000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12"><span>{{t "Total including VAT"}}</span><span class="rd-tag pass">{{money 170000}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Extras"}}</div>
+              <div class="cl-qrow an-fade" data-t="17"><span>Spännband</span><span class="rd-tag rd-risk">{{t "archived"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="16">{{t "Stop offering it"}}</span>
+              <div class="cl-qrow an-fade" data-t="20"><span>Bokningen: Spännband</span><span class="rd-tag pass">{{money 10000}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Tillvalet läggs in en gång: 50 kronor per dygn, med moms.</div>
+      <div class="an-cap" data-t="8,15.8">Vid bokningen väljs det, och blir en egen rad: 1 600 för släpet, 100 för spännbanden.</div>
+      <div class="an-cap" data-t="16,23.6">Tillvalet slutar erbjudas. Nya bokningar kan inte välja det, men den här bokningen har kvar sin rad.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ett tillval läggs till och väljs vid en bokning, blir en egen rad, och när det slutar erbjudas behåller bokningen sin rad och sitt pris &ndash; <a href="{{test "e2e/tests/70-scene-rental-extras.spec.ts" "an extra is a line of its own on the rental, and stops being offered without touching it"}}">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="hyr-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 010</span><span class="scene-group">Ordning och tillsyn</span></header>
   <h3>Vem hade bilen då?</h3>
   <p class="lede">Uthyrningsregistret svarar på vem som hade vilken enhet när: bokningen, när enheten faktiskt lämnades ut och kom tillbaka, vem som hyrde, vilka förare som stod på hyran och om deras körkort kontrollerades. Det är det tillståndsmyndigheten eller polisen kan be att få se. Registret går inte att läsa utan att säga varför, och varje läsning sparas med vem som läste, när och med vilket skäl. Hur länge det sparas bestämmer verksamheten, och det står som en saknad uppgift tills det är bestämt.</p>
 

@@ -84,8 +84,11 @@ test('a rental is invoiced at the price agreed when it was booked', async ({ pag
   // The plan is raised afterwards. The booking keeps what was agreed.
   await page.goto('/rental/prices');
   await open(page);
+  // A plan's prices change from a day: from tomorrow it is 800 a day.
+  await page.locator(`${season} input[name=valid_from]`).fill(stamp(1, 9).slice(0, 10));
   await page.locator(`${season} input[name=day]`).fill('800');
   await page.locator(`${season} button[type=submit]`).click();
+  await expect(page.locator('section.card:has(h3:has-text("Dygn släp"))')).toContainText(/800\.00/);
   await page.goto(booking);
   await expect(page.getByText('Agreed when it was booked. A later change to a plan or an extra does not change it.')).toBeVisible();
   await expect(total).toContainText(/1,000\.00/);
