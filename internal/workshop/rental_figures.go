@@ -113,6 +113,21 @@ func within(spans []span, limits ...[]span) time.Duration {
 	return total
 }
 
+// rentShare is the part of a rental's rent that falls in period: spread
+// over the time it was out, or, for one handed back within the second it
+// went out, all of it in the period it went out in. Spread over no time at
+// all it would be nobody's, and invoiced rent would be missing from every
+// month.
+func rentShare(net int64, out, period span) int64 {
+	if out.to.Sub(out.from) < time.Second {
+		if !out.from.Before(period.from) && out.from.Before(period.to) {
+			return net
+		}
+		return 0
+	}
+	return share(net, overlap(out, period), out.to.Sub(out.from))
+}
+
 // share is amount spread over whole: the part that part of it is, rounded
 // half away from zero, never in floats.
 func share(amount int64, part, whole time.Duration) int64 {
@@ -277,7 +292,7 @@ func RentalFigures(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, 
 				end = *in
 			}
 			whole := span{out, end}
-			f.RentMinor += share(RentalCharge{QuantityMilli: qty, UnitPriceMinor: &price}.Net(), overlap(whole, period), whole.to.Sub(whole.from))
+			f.RentMinor += rentShare(RentalCharge{QuantityMilli: qty, UnitPriceMinor: &price}.Net(), whole, period)
 		}
 		rows.Close()
 

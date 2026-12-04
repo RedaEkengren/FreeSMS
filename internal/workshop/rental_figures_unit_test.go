@@ -45,3 +45,25 @@ func TestTheRentalFiguresAreWhatTheirDefinitionsSay(t *testing.T) {
 		t.Error("a credit spread, or nothing to spread over")
 	}
 }
+
+// A rental's rent is spread over the time it was out, and one handed back
+// within the second it went out is counted whole in the month it went out:
+// spread over no time it would be in no month at all, and rent that was
+// invoiced would be missing from the figures.
+func TestRentIsSpreadOverTheTimeOutAndARentalBackAtOnceIsNotLost(t *testing.T) {
+	at := func(day, hour int) time.Time { return time.Date(2026, 3, day, hour, 0, 0, 0, time.UTC) }
+	march := span{at(1, 0), time.Date(2026, 4, 1, 0, 0, 0, 0, time.UTC)}
+	april := span{march.to, time.Date(2026, 5, 1, 0, 0, 0, 0, time.UTC)}
+	if got := rentShare(80000, span{at(10, 9), at(12, 9)}, march); got != 80000 {
+		t.Errorf("two days in March: %d", got)
+	}
+	// Out the last two days of March and the first two of April: half each.
+	across := span{at(30, 0), time.Date(2026, 4, 3, 0, 0, 0, 0, time.UTC)}
+	if m, a := rentShare(80000, across, march), rentShare(80000, across, april); m != 40000 || a != 40000 {
+		t.Errorf("across the month end: %d and %d", m, a)
+	}
+	atOnce := span{at(10, 9), at(10, 9).Add(300 * time.Millisecond)}
+	if m, a := rentShare(80000, atOnce, march), rentShare(80000, atOnce, april); m != 80000 || a != 0 {
+		t.Errorf("back at once: %d in March and %d in April, want all of it in March", m, a)
+	}
+}

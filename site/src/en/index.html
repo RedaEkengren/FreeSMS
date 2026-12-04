@@ -44,8 +44,8 @@
   <nav class="index" aria-label="Contents">
     <p class="index-head"><span>Contents</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">24 flows</span></a></li>
-    <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage and deposit</i></span><span class="lead" aria-hidden="true"></span><span class="n">6 flows</span></a></li>
+    <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">25 flows</span></a></li>
+    <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
     <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flows</span></a></li>
     </ol>
@@ -292,7 +292,7 @@
   <h3 class="closer">Closer, flow by flow</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the workshop">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(24)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(25)</span></button>
       <div class="rail-list">
       <p class="rail-group">Before the car arrives</p>
       <ol>
@@ -332,6 +332,10 @@
         <li><a href="#wrk-22"><span class="no">22</span>Correcting an invoice</a></li>
         <li><a href="#wrk-23"><span class="no">23</span>Unpaid</a></li>
         <li><a href="#wrk-24"><span class="no">24</span>Closing the day</a></li>
+      </ol>
+      <p class="rail-group">The tyre hotel</p>
+      <ol>
+        <li><a href="#wrk-25"><span class="no">25</span>The tyre hotel</a></li>
       </ol>
       </div>
     </nav>
@@ -1463,6 +1467,47 @@
   <p class="truth">The words come from the product's own language catalogue and the amounts from its money code when the page is generated. The flow is run against the real product in a browser: a day with a part payment and a credit is compared with the bank, signed off, and changed by a refund &ndash; <a href="{{test "e2e/tests/31-day.spec.ts" "a day compared with the bank, signed off, and changed afterwards"}}">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
 </article>
 
+<article class="scene" id="wrk-25">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>WRK 025</span><span class="scene-group">The tyre hotel</span></header>
+  <h3>The customer's tyres, on the right shelf</h3>
+  <p class="lede">A tyre set is taken in from the customer's page with its season, dimension, rims and week of manufacture. It is put in a named place that has a limit on how many sets it holds, so the counter can say where the tyres are without going to look. The tread is measured tyre by tyre and kept as readings over time. The legal minimum of 1.6 mm is always shown, and the workshop sets its own limit for when the customer should be told it is time.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a winter set is taken in from the customer's page. It is put in a named place. The tread is measured and lands at the workshop's own limit.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "service_advisor"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Take a set in"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Season"}}</span><span data-type="0.6,0.8">{{t "winter_friction"}}</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Brand"}}</span><span data-type="2,0.8">Nokian</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Dimension at the front"}}</span><span data-type="3.4,1.2">205/55R16 91T</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">{{t "Take the set in"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Place in storage"}}</div>
+              <div class="cl-qrow"><span>Nokian Hakkapeliitta</span><span class="rd-tag rd-risk">{{t "Not in storage"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>Nokian Hakkapeliitta</span><span class="rd-tag pass">{{t "Stored in %s" "Hall A · Rack 3"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="9.5">{{t "Save the place"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "The tyres"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Depth, mm"}}</span><span data-type="16.6,0.8">2.5</span></div>
+              <div class="cl-qrow an-fade" data-t="19"><span>{{t "front_left"}} &middot; 205/55R16</span><span class="rd-tag rd-risk">{{t "Tread %s mm" "2.5"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="18">{{t "Record the depth"}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The set is taken in from the customer's page: season, brand, dimension and rims.</div>
+      <div class="an-cap" data-t="8,15.8">It is put in a named place. The set now says where it is.</div>
+      <div class="an-cap" data-t="16,23.6">The tread is measured tyre by tyre. 2.5 mm is legal but at the workshop's own limit, and the tyre says so.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the owner makes a storage place, the front desk takes in a winter set from the customer's page, puts it in the place and measures the tread &ndash; <a href="{{test "e2e/tests/61-scene-tyre-hotel.spec.ts" "a tyre set is taken in, put on a shelf and measured"}}">read the test</a>. Brand, place and measurements are <span class="wf-example">examples</span>.</p>
+</article>
+
       <div class="pager" hidden>
         <button type="button" class="prev">&larr; Previous</button>
         <span class="pos" data-of="of"></span>
@@ -1482,7 +1527,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the rental fleet">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(6)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(8)</span></button>
       <div class="rail-list">
       <p class="rail-group">Booking and planning</p>
       <ol>
@@ -1495,6 +1540,11 @@
         <li><a href="#rnt-04"><span class="no">04</span>Damage</a></li>
         <li><a href="#rnt-05"><span class="no">05</span>Charges</a></li>
         <li><a href="#rnt-06"><span class="no">06</span>Deposit</a></li>
+      </ol>
+      <p class="rail-group">The money</p>
+      <ol>
+        <li><a href="#rnt-07"><span class="no">07</span>The invoice</a></li>
+        <li><a href="#rnt-08"><span class="no">08</span>The figures</a></li>
       </ol>
       </div>
     </nav>
@@ -1727,6 +1777,82 @@
     </div>
   </div>
   <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a deposit is asked for, received and partly given back &ndash; <a href="{{test "e2e/tests/49-scene-rental-deposit.spec.ts" "a deposit is asked for, received and part of it given back"}}">read the test</a>. Amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="rnt-07">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 007</span><span class="scene-group">The money</span></header>
+  <h3>The invoice at the price that was agreed</h3>
+  <p class="lede">The price of a rental is set when it is booked, and frozen on the booking line by line. If the price plan or an extra is raised afterwards, that applies to the next booking, not this one. When the unit is back the rent is invoiced as it was booked, with the charges the customer has been told of, and nothing is priced again. Paid at the counter straight away, it is an invoice that says it was paid, not a cash-register receipt.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a trailer is booked for two days at a thousand kronor. The day price is raised afterwards and the booking stays at a thousand. At the return a thousand kronor is invoiced.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Price"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Per day, kr"}}</span><span data-type="0.6,0.8">500</span></div>
+              <div class="cl-qrow an-fade" data-t="3.5"><span>2 days &middot; SLP 001</span><span class="rd-tag">{{money 100000}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.5">{{t "Book"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Price"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Per day, kr"}}</span><span data-type="8.6,0.8">800</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>{{t "Total including VAT"}}</span><span class="rd-tag pass">{{money 100000}}</span></div>
+              <div class="an-muted an-fade" data-t="12">{{t "Agreed when it was booked. A later change to a plan or an extra does not change it."}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Invoices"}}</div>
+              <span class="an-btn mo-btn an-fade" data-t="16.5">{{t "Invoice what is not invoiced yet"}}</span>
+              <div class="cl-qrow an-fade" data-t="19"><span>A-1042 &middot; SLP 001</span><span class="rd-tag pass">{{money 100000}}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The trailer is booked for two days. The price is counted from the plan as it is then and written on the booking.</div>
+      <div class="an-cap" data-t="8,15.8">The plan is raised afterwards to 800 a day. The booking stays at what was agreed.</div>
+      <div class="an-cap" data-t="16,23.6">The trailer goes out and comes back, and the rent is invoiced as it was booked: 1,000 kronor, not 1,600.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a trailer is booked, the price plan is raised afterwards, the booking keeps its price, and the invoice at the return carries the agreed price &ndash; <a href="{{test "e2e/tests/59-scene-rental-invoice.spec.ts" "a rental is invoiced at the price agreed when it was booked"}}">read the test</a>. Names, invoice numbers and amounts are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="rnt-08">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 008</span><span class="scene-group">The money</span></header>
+  <h3>What each unit actually earns</h3>
+  <p class="lede">By month and by unit: how many hours it was available, how many it was rented, the utilisation, the downtime and the revenue before VAT. Rented is counted from the actual check-out to the check-in, not from the booking, and the rent is spread over the days it was out. What is not rental revenue is kept out and said plainly: congestion tax and fines passed on, damage compensation and deposits. The same figures are summed by category. Only whoever runs the shop can reach the page.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: the figures show what a trailer earned before VAT, by unit and by category. A deposit and congestion tax do not count as revenue. A technician cannot reach the page.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Rental figures"}} &middot; {{role "owner"}}</div>
+              <div class="cl-qrow an-fade" data-t="2"><span>S1 &middot; {{t "Revenue, net"}}</span><span class="rd-tag pass">{{money 80000}}</span></div>
+              <div class="cl-qrow an-fade" data-t="4"><span>Trailers &middot; {{t "Revenue, net"}}</span><span class="rd-tag">{{money 80000}}</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Rental figures"}} &middot; {{role "owner"}}</div>
+              <div class="cl-qrow an-fade" data-t="9"><span>{{t "Utilisation"}}</span><span class="rd-tag">61.3 %</span></div>
+              <div class="cl-qrow an-fade" data-t="11"><span>Deposit</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="12.5"><span>Congestion tax</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Rental figures"}} &middot; {{role "technician"}}</div>
+              <div class="cl-qrow an-fade" data-t="17.5"><span>S1 &middot; {{t "Revenue, net"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">The invoice of 1,000 kronor with VAT is 800 kronor of revenue, on the unit and on its category.</div>
+      <div class="an-cap" data-t="8,15.8">Utilisation is counted on actual time out. A deposit and congestion tax passed on are not rental revenue.</div>
+      <div class="an-cap" data-t="16,23.6">A technician has no such page. The figures are fetched only for whoever runs the shop.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: after the trailer has been rented out and invoiced the figures show 800 kronor of revenue on the unit and its category, and a technician cannot reach the page &ndash; <a href="{{test "e2e/tests/60-scene-rental-figures.spec.ts" "the rental figures show what each unit earned, to whoever runs the shop"}}">read the test</a>. Units, percentages and amounts are <span class="wf-example">examples</span>.</p>
 </article>
 
       <div class="pager" hidden>
