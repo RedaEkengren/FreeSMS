@@ -44,7 +44,7 @@
   <nav class="index" aria-label="Innehåll">
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">25 flöden</span></a></li>
+    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">26 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">15 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">8 flöden</span></a></li>
@@ -292,7 +292,7 @@
   <h3 class="closer">Närmare, flöde för flöde</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i verkstaden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(25)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(26)</span></button>
       <div class="rail-list">
       <p class="rail-group">Innan bilen kommer</p>
       <ol>
@@ -336,6 +336,7 @@
       <p class="rail-group">Däckhotellet</p>
       <ol>
         <li><a href="#vrk-25"><span class="no">25</span>Däckhotellet</a></li>
+        <li><a href="#vrk-26"><span class="no">26</span>Säsongsutskick</a></li>
       </ol>
       </div>
     </nav>
@@ -1506,6 +1507,45 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren skapar en lagerplats, disken tar in ett vinterset från kundens sida, ställer det på platsen och mäter mönsterdjupet &ndash; <a href="{{test "e2e/tests/61-scene-tyre-hotel.spec.ts" "a tyre set is taken in, put on a shelf and measured"}}">läs testet</a>. Märke, plats och mått är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="vrk-26">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 026</span><span class="scene-group">Däckhotellet</span></header>
+  <h3>När säsongen vänder: ett meddelande, en gång</h3>
+  <p class="lede">När det är dags för däckbyte skrivs det till varje kund som har ett set i förvaring, en gång hur många set kunden än har, med kundens egna däck inskrivna i meddelandet. Innan något skickas visar sidan vilka som skulle nås och exakt vad de skulle få läsa, hur många som valt bort meddelanden och hur många som saknar adress eller nummer. Körs kampanjen igen når den ingen två gånger. Meddelandena läggs i kö och skickas genom den kanal verkstaden har kopplat in.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en kampanj skapas för vinterset i förvaring. Sidan visar vilka som nås och vad de får läsa. Meddelandena köas, och sedan nås ingen en gång till.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Start a campaign"}}</div>
+              <div class="wf-field"><span class="lbl">{{t "Name"}}</span><span data-type="0.6,1.2">Vinterbyte 2026</span></div>
+              <div class="wf-field"><span class="lbl">{{t "Sets in storage of"}}</span><span data-type="2.2,0.6">{{t "winter"}}</span></div>
+              <div class="wf-field"><span class="lbl">&nbsp;</span><span data-type="3.2,2">Dags för vinterdäck. Hos oss ligger: {sets}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">{{t "Make the campaign"}}</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Seasonal campaigns"}}</div>
+              <div class="an-muted">{{t "Today this campaign would reach %d customers. %d opted out, %d have nowhere to send to, and %d have been queued already." 3 1 1 0}}</div>
+              <div class="cl-qrow an-fade" data-t="10.5"><span>Sixten Släpare &middot; Nokian Hakkapeliitta</span><span class="rd-tag">{{t "sms"}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="13.5">{{t "Queue the messages"}}</span>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Seasonal campaigns"}}</div>
+              <div class="an-muted">{{t "Today this campaign would reach %d customers. %d opted out, %d have nowhere to send to, and %d have been queued already." 0 1 1 3}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Kampanjen gäller alla med ett vinterset i förvaring. {sets} byts mot kundens egna däck.</div>
+      <div class="an-cap" data-t="8,15.8">Innan något skickas: tre nås, en har valt bort meddelanden och en saknar nummer. Texten visas som kunden får den.</div>
+      <div class="an-cap" data-t="16,23.6">Meddelandena är köade. Körs kampanjen igen når den ingen: alla tre står som redan köade.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en kampanj skapas, sidan visar vem som nås och vad de får läsa, meddelandena köas, och efteråt nås ingen en gång till &ndash; <a href="{{test "e2e/tests/68-scene-tyre-campaign.spec.ts" "a seasonal message reaches each customer with a stored set once"}}">läs testet</a>. Namn och antal är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
