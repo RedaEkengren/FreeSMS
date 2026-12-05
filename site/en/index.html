@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">27 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">17 flows</span></a></li>
-    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flows</span></a></li>
+    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
   </nav>
@@ -2813,7 +2813,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the core">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(9)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(10)</span></button>
       <div class="rail-list">
       <p class="rail-group">Getting started</p>
       <ol>
@@ -2832,6 +2832,7 @@
       <p class="rail-group">Across the parts</p>
       <ol>
         <li><a href="#cor-09"><span class="no">09</span>One car, one story</a></li>
+        <li><a href="#cor-10"><span class="no">10</span>Talk between colleagues</a></li>
       </ol>
       </div>
     </nav>
@@ -3187,6 +3188,45 @@
     </div>
   </div>
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a stock car's page shows the purchase and that it was put up for sale, a rental trailer's page shows the fleet and the rental without the renter, and a technician sees neither &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/69-scene-vehicle-story.spec.ts">read the test</a>. Dates and numbers are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="cor-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 010</span><span class="scene-group">Across the parts</span></header>
+  <h3>The question stays on the job it is about</h3>
+  <p class="lede">A question between colleagues belongs where the matter is, not on a note or in somebody's own phone. On a job, a vehicle, a stock car or a rental, a person can write to their colleagues and mention whoever should answer. The one mentioned gets it among what is waiting, with a link straight there, and once it is read it is gone from the list. Who may read and write is the same rule as for the page itself. A message can be changed by whoever wrote it, and it shows that it was changed.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: the technician writes a question on the job and mentions the front desk. The question is on the job. The front desk sees it among what is waiting, opens the job and it is gone from the list.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>SAM 123</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Conversation &middot; Technician</div>
+              <div class="wf-field"><span class="lbl">Write to your colleagues</span><span data-type="0.8,2.6">The customer wanted the old discs back, is that right?</span></div>
+              <div class="wf-field"><span class="lbl">Mention</span><span data-type="4,0.8">Disa Disk</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">Send</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Conversation &middot; Technician</div>
+              <div class="cl-qrow"><span>Erik Mekaniker</span><span class="rd-tag">now</span></div>
+              <div class="an-muted">The customer wanted the old discs back, is that right?</div>
+              <div class="an-muted an-fade" data-t="11">Mentions: Disa Disk</div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">What to do now &middot; Front desk</div>
+              <div class="cl-qrow an-fade an-off" data-t="17"><span>SAM 123 &middot; Erik Mekaniker mentioned you in a conversation</span><span class="rd-tag">&rarr;</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="20.5"><span>SAM 123</span><span class="rd-tag pass">&#10003;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The technician writes the question on the job and mentions who should answer.</div>
+      <div class="an-cap" data-t="8,15.8">The question stays on the job, with who wrote it, when and whom it mentions.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The front desk has it among what is waiting, with a link to the job. Read, and it is gone from the list.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the technician writes on a job and mentions the front desk, who finds it among what is waiting, opens the job and then no longer has it on the list &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/74-scene-conversation.spec.ts">read the test</a>. Names and registration numbers are <span class="wf-example">examples</span>.</p>
 </article>
 
       <div class="pager" hidden>
