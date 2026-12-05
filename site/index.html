@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">27 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">17 flöden</span></a></li>
-    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">9 flöden</span></a></li>
+    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
   </nav>
@@ -2813,7 +2813,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i grunden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(9)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(10)</span></button>
       <div class="rail-list">
       <p class="rail-group">Komma igång</p>
       <ol>
@@ -2832,6 +2832,7 @@
       <p class="rail-group">Över alla delar</p>
       <ol>
         <li><a href="#grd-09"><span class="no">09</span>En bil, en historia</a></li>
+        <li><a href="#grd-10"><span class="no">10</span>Samtal mellan kollegor</a></li>
       </ol>
       </div>
     </nav>
@@ -3187,6 +3188,45 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en lagerbils sida visar inköpet och att den lagts ut till salu, ett hyrsläps sida visar flottan och hyran utan hyresgästen, och en tekniker ser ingetdera &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/69-scene-vehicle-story.spec.ts">läs testet</a>. Datum och nummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="grd-10">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 010</span><span class="scene-group">Över alla delar</span></header>
+  <h3>Frågan stannar på jobbet den gäller</h3>
+  <p class="lede">En fråga mellan kollegor hör hemma där saken finns, inte på en lapp eller i någons egen telefon. På ett jobb, en bil, en lagerbil eller en hyra går det att skriva till kollegorna och nämna den som ska svara. Den som nämns får det bland det som väntar, med en länk rakt dit, och när det är läst är det borta från listan. Vem som får läsa och skriva är samma regel som för själva sidan. Ett meddelande kan ändras av den som skrev det, och det syns att det ändrats.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: teknikern skriver en fråga på jobbet och nämner kundmottagaren. Frågan står på jobbet. Kundmottagaren ser den bland det som väntar, öppnar jobbet och den försvinner från listan.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>SAM 123</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Samtal &middot; Mekaniker</div>
+              <div class="wf-field"><span class="lbl">Skriv till dina kollegor</span><span data-type="0.8,2.6">Kunden ville ha tillbaka de gamla skivorna, stämmer det?</span></div>
+              <div class="wf-field"><span class="lbl">Nämn</span><span data-type="4,0.8">Disa Disk</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="6">Skicka</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Samtal &middot; Mekaniker</div>
+              <div class="cl-qrow"><span>Erik Mekaniker</span><span class="rd-tag">nu</span></div>
+              <div class="an-muted">Kunden ville ha tillbaka de gamla skivorna, stämmer det?</div>
+              <div class="an-muted an-fade" data-t="11">Nämner: Disa Disk</div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Att göra nu &middot; Kundmottagning</div>
+              <div class="cl-qrow an-fade an-off" data-t="17"><span>SAM 123 &middot; Erik Mekaniker nämnde dig i ett samtal</span><span class="rd-tag">&rarr;</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="20.5"><span>SAM 123</span><span class="rd-tag pass">&#10003;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Teknikern skriver frågan på jobbet och nämner den som ska svara.</div>
+      <div class="an-cap" data-t="8,15.8">Frågan står kvar på jobbet, med vem som skrev den, när och vem den nämner.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Kundmottagaren har den bland det som väntar, med länk till jobbet. Läst, och den är borta från listan.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: teknikern skriver på ett jobb och nämner kundmottagaren, som hittar det bland det som väntar, öppnar jobbet och sedan inte har det kvar på listan &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/74-scene-conversation.spec.ts">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
