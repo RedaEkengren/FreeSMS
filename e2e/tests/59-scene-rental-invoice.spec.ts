@@ -85,7 +85,11 @@ test('a rental is invoiced at the price agreed when it was booked', async ({ pag
   await page.goto('/rental/prices');
   await open(page);
   // A plan's prices change from a day: from tomorrow it is 800 a day.
-  await page.locator(`${season} input[name=valid_from]`).fill(stamp(1, 9).slice(0, 10));
+  // The day after the shop's own today, which the form offers: the test
+  // machine's clock may be on another day than the shop's.
+  const shopToday = await page.locator(`${season} input[name=valid_from]`).inputValue();
+  const next = new Date(Date.parse(shopToday + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);
+  await page.locator(`${season} input[name=valid_from]`).fill(next);
   await page.locator(`${season} input[name=day]`).fill('800');
   await page.locator(`${season} button[type=submit]`).click();
   await expect(page.locator('section.card:has(h3:has-text("Dygn släp"))')).toContainText(/800\.00/);

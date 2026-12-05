@@ -11,7 +11,7 @@ the picture above, and it is not a mock-up: every word in it comes from this
 code, and the same flow runs against the real product in a browser on every
 commit.
 
-**[See all five scenes on the site](https://redaekengren.github.io/FreeSMS/)** (Swedish, the language of the first users).
+**[See every flow on the site](https://redaekengren.github.io/FreeSMS/)** (Swedish, the language of the first users; [in English](https://redaekengren.github.io/FreeSMS/en/)). It shows the workshop first, and the rental and car-sales modules built on the same core; each flow there is a browser test in `e2e/tests`.
 
 ---
 
@@ -48,7 +48,7 @@ kind of thing usually hidden inside a commercial product, or missing from it:
   parser and checks dates, accounts, amounts and Swedish characters. It has not
   been tried against a commercial package's import yet, and `CLAUDE.md` says so.
 
-- **Marketing that cannot drift from the code** (`internal/site`, `e2e/tests/07`--`11`).
+- **Marketing that cannot drift from the code** (`internal/site`, the `scene` specs in `e2e/tests`).
   The site is generated from the product: its words from the translation
   catalogue, a job's "at risk" from the same code as the job page, the invoice's
   totals from `internal/money`, its SIE lines from the export. If a scene's
