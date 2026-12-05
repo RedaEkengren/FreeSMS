@@ -19,6 +19,12 @@ test('a vehicle page tells what happened to it across the parts, to whoever may 
   const story = page.locator('h2:has-text("What has happened to it") ~ ul.lines').first();
   await expect(story.getByRole('link', { name: 'Bought into stock' })).toBeVisible();
   await expect(story.getByRole('link', { name: 'Put up for sale' })).toBeVisible();
+  // Between them, Core's own: the plate it was registered with and what its
+  // odometer was read at when it was bought. They lead nowhere; this page
+  // is theirs.
+  await expect(story.getByText('Registered as ' + plate)).toBeVisible();
+  await expect(story.getByText('Odometer read: 64\u00a0000 km')).toBeVisible();
+  await expect(story.getByRole('link', { name: /Registered as|Odometer read/ })).toHaveCount(0);
   // An entry leads to where it is read in full.
   await story.getByRole('link', { name: 'Put up for sale' }).click();
   await expect(page).toHaveURL(/\/cars\/stock\/[0-9a-f-]{36}$/);

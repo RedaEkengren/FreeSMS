@@ -36,7 +36,7 @@ type rentalData struct {
 	FleetSeason    string
 	FleetBy        string
 	FleetOpened    int
-	FleetRefused   []string
+	FleetRefused   []workshop.FleetTyreRow
 	FleetRan       bool
 	DamageJobs     []workshop.DamageJob
 	// A job's courtesy cars, and what the desk may lend one from.

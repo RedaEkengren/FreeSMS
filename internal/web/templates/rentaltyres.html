@@ -9,7 +9,7 @@
 {{if .Rental.FleetRan}}
 <p class="status-big">{{.T "Jobs opened: %d." .Rental.FleetOpened}}</p>
 {{if .Rental.FleetRefused}}<div class="error"><p>{{.T "A rental holds these cars then, so nothing was moved or cancelled. Decide on them:"}}</p>
-<ul>{{range .Rental.FleetRefused}}<li><a href="/rental/units/{{.}}">{{.}}</a></li>{{end}}</ul></div>{{end}}
+<ul>{{range .Rental.FleetRefused}}<li><a href="/rental/units/{{.UnitID}}">{{if .Label}}{{.Label}}{{else}}{{.UnitID}}{{end}}</a></li>{{end}}</ul></div>{{end}}
 {{end}}
 {{if .Rental.FleetTyres}}
 <form method="post" action="/rental/tyres/jobs">

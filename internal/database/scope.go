@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sync"
+	"time"
 
 	"github.com/RedaEkengren/FreeSMS/internal/access"
 	"github.com/jackc/pgx/v5"
@@ -79,11 +80,24 @@ func inShop(ctx context.Context, pool *pgxpool.Pool, shopID, userID string, fn f
 	if err := fn(ctx, tx); err != nil {
 		return err
 	}
-	if err := tx.Commit(ctx); err != nil {
+	// The commit does not follow the caller's cancellation. fn has returned
+	// without an error, so the work is decided; what is left is one round
+	// trip, and its outcome has to be known. A browser that leaves the page
+	// while its request is being answered cancels ctx, and a commit cut off
+	// on the wire reports an error although the database may have committed:
+	// the handler then answered "failed", the idempotency key was given back,
+	// and the offline queue's retry did the work a second time. Bounded, so
+	// a database that has stopped answering cannot hold the request for ever.
+	commit, done := context.WithTimeout(context.WithoutCancel(ctx), commitTimeout)
+	defer done()
+	if err := tx.Commit(commit); err != nil {
 		return fmt.Errorf("commit: %w", err)
 	}
 	return nil
 }
+
+// commitTimeout is how long a commit may take once the work is done.
+const commitTimeout = 30 * time.Second
 
 // Reading runs fn with every InScope call made with its context sharing one
 // transaction: begun, scoped and ended once, rather than once a read.

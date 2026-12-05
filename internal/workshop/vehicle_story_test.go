@@ -128,3 +128,55 @@ func TestARentalsPartOfTheStoryIsForWhoeverHandsRentalsOver(t *testing.T) {
 		}
 	}
 }
+
+// The plates a vehicle has carried, the days it changed hands and what its
+// odometer was read at are part of its story (#206), for every role that
+// may open the vehicle: Core's own rows, with no link and no owner's name.
+// A reading lower than the one before says so. By themselves they do not
+// make a story across modules.
+func TestAVehiclesStoryHasItsPlatesItsOwnersDaysAndItsOdometer(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	var vehicle string
+	if err := pool.QueryRow(ctx, `INSERT INTO vehicles (shop_id, make, model, vin)
+		VALUES ($1, 'Volvo', 'V70', 'YV1' || upper(substr(md5(random()::text), 1, 14))) RETURNING id`, shopID).Scan(&vehicle); err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []string{
+		`INSERT INTO vehicle_registrations (shop_id, vehicle_id, registration, normalised, valid_from, valid_to)
+		 VALUES ($1, $2, 'OLD 111', 'OLD111', now() - interval '400 days', now() - interval '200 days')`,
+		`INSERT INTO vehicle_registrations (shop_id, vehicle_id, registration, normalised, valid_from)
+		 VALUES ($1, $2, 'NEW 222', 'NEW222', now() - interval '200 days')`,
+		`INSERT INTO vehicle_ownership (shop_id, vehicle_id, customer_id, owned_from)
+		 VALUES ($1, $2, '44444444-4444-4444-4444-444444444444', now() - interval '300 days')`,
+		`INSERT INTO odometer_readings (shop_id, vehicle_id, km, read_at, source) VALUES ($1, $2, 123456, now() - interval '100 days', 'manual')`,
+		`INSERT INTO odometer_readings (shop_id, vehicle_id, km, read_at, source, decreasing) VALUES ($1, $2, 98000, now() - interval '50 days', 'manual', true)`,
+	} {
+		if _, err := pool.Exec(ctx, q, shopID, vehicle); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := []string{
+		"Odometer read: %s km, lower than the reading before|98 000",
+		"Odometer read: %s km|123 456",
+		"Registered as %s|NEW 222",
+		"A new owner|",
+		"Registered as %s|OLD 111",
+	}
+	for _, s := range []access.Scope{everything(owner()), everything(technician()), sales(), rentalDesk()} {
+		story := mustStory(t, pool, s, vehicle)
+		var got []string
+		for _, e := range story {
+			got = append(got, e.Says+"|"+e.Text)
+			if e.Link != "" || e.Module != "" {
+				t.Errorf("%s: Core's %q has link %q and module %q", s.Role, e.Says, e.Link, e.Module)
+			}
+		}
+		if strings.Join(got, "\n") != strings.Join(want, "\n") {
+			t.Errorf("%s is told\n%s\nwant\n%s", s.Role, strings.Join(got, "\n"), strings.Join(want, "\n"))
+		}
+		if workshop.StoryAcrossModules(story) {
+			t.Errorf("%s: plates, owners and readings alone are a story across modules", s.Role)
+		}
+	}
+}

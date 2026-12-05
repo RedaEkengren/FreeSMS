@@ -14,7 +14,9 @@ import (
 )
 
 // One vehicle, one story (#206): what happened to it in the workshop, in
-// the dealer's stock and in the rental fleet, in the order it happened.
+// the dealer's stock and in the rental fleet, in the order it happened,
+// with the plates it has carried, the days it changed hands and what its
+// odometer was read at in between.
 // Nothing is copied into a table of its own: each module's rows are read
 // when the page is, in one statement, and an entry is a moment, what
 // happened and where to go -- never a customer, a renter, a buyer or a
@@ -54,6 +56,10 @@ var storySays = map[string]string{
 	"rental_out":        "Rented out",
 	"rental_back":       "Back from a rental",
 	"damage":            "Damage found",
+	"registered":        "Registered as %s",
+	"owner_changed":     "A new owner",
+	"odometer":          "Odometer read: %s km",
+	"odometer_lower":    "Odometer read: %s km, lower than the reading before",
 }
 
 // StorySentences is every sentence the story can say, for the catalogue's
@@ -76,7 +82,22 @@ var storyLinks = map[string]string{
 // story with it.
 const (
 	storyVehicles = `(SELECT id FROM vehicles WHERE id = $1 OR merged_into = $1)`
-	storyJobs     = `
+	// Core's own rows about the vehicle: the plates it has carried, the days
+	// it changed hands -- the day, never the owner -- and what its odometer
+	// has been read at, a reading lower than the one before said so. They
+	// belong to no module and link nowhere: the page they are on is theirs.
+	storyCore = `
+		SELECT 'registered', g.valid_from, '', g.registration, '', ''
+		FROM vehicle_registrations g WHERE g.vehicle_id IN ` + storyVehicles + `
+		UNION ALL
+		SELECT 'owner_changed', o.owned_from, '', '', '', ''
+		FROM vehicle_ownership o WHERE o.vehicle_id IN ` + storyVehicles + `
+		UNION ALL
+		SELECT CASE WHEN k.decreasing THEN 'odometer_lower' ELSE 'odometer' END, k.read_at, '',
+		       replace(to_char(k.km, 'FM999,999,999'), ',', chr(160)), '', ''
+		FROM odometer_readings k WHERE k.vehicle_id IN ` + storyVehicles + `
+		UNION ALL`
+	storyJobs = `
 		SELECT 'job', w.opened_at, 'workshop', '#' || w.number, 'job', w.id::text
 		FROM work_orders w WHERE w.vehicle_id IN ` + storyVehicles
 	storyStock = `
@@ -118,7 +139,7 @@ func VehicleStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, v
 	if !looksLikeUUID(vehicleID) {
 		return nil, ErrNotFound
 	}
-	sources := []string{storyJobs}
+	sources := []string{storyCore + storyJobs}
 	if scope.Role.BuysVehicles() || scope.Role.SellsVehicles() {
 		sources = append(sources, storyStock)
 	}
@@ -146,7 +167,7 @@ func VehicleStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, v
 			if e.Says == "" {
 				continue
 			}
-			if scope.Uses(e.Module) {
+			if link != "" && scope.Uses(e.Module) {
 				e.Link = storyLinks[link] + id
 			}
 			out = append(out, e)
@@ -158,10 +179,12 @@ func VehicleStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, v
 
 // StoryAcrossModules reports whether the story has anything from outside the
 // workshop: a vehicle that has only ever been in for jobs has its history
-// below already, and needs no second list of the same jobs.
+// below already, and needs no second list of the same jobs. Core's own
+// entries -- a plate, an owner, an odometer reading -- are on every
+// vehicle's page already and do not make a story by themselves.
 func StoryAcrossModules(story []StoryEntry) bool {
 	for _, e := range story {
-		if e.Module != access.Workshop {
+		if e.Module != access.Workshop && e.Module != "" {
 			return true
 		}
 	}
