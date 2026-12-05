@@ -203,3 +203,58 @@ func TestTechnicianDoesNotSeeCustomerPersonalData(t *testing.T) {
 		}
 	}
 }
+
+// Work that is done is committed, whatever has become of whoever asked for
+// it. A browser that leaves the page cancels its request; if that reached
+// the commit, a commit cut off on the wire reported an error although the
+// database might have committed, and the caller could not say whether the
+// work happened -- the offline queue then did it twice. The moment itself,
+// a cancellation between the commit leaving and its answer arriving, cannot
+// be staged in a test; this holds the rule that closes it: once fn has
+// returned without an error, the commit does not follow the cancellation.
+func TestWorkThatIsDoneIsCommittedThoughTheCallerHasGone(t *testing.T) {
+	pool := testPool(t)
+	seed(t, pool)
+	scope := access.Scope{ShopID: shopID, UserID: "33333333-3333-3333-3333-333333333333", Role: access.Of(access.RoleOwner)}
+
+	ctx, gone := context.WithCancel(context.Background())
+	err := InScope(ctx, pool, scope, func(ctx context.Context, tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, `INSERT INTO vehicles (shop_id, make, model) VALUES ($1, 'Kept', 'Through a hang-up')`, shopID); err != nil {
+			return err
+		}
+		gone()
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("the work was done and the caller was told it failed: %v", err)
+	}
+	var n int
+	if err := InScope(context.Background(), pool, scope, func(ctx context.Context, tx pgx.Tx) error {
+		return tx.QueryRow(ctx, `SELECT count(*) FROM vehicles WHERE model = 'Through a hang-up'`).Scan(&n)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if n != 1 {
+		t.Errorf("%d rows after work that returned without an error, want the one", n)
+	}
+
+	// Work that failed is still not committed, cancelled or not.
+	failed := errors.New("it did not work")
+	err = InScope(context.Background(), pool, scope, func(ctx context.Context, tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, `INSERT INTO vehicles (shop_id, make, model) VALUES ($1, 'Lost', 'Rolled back')`, shopID); err != nil {
+			return err
+		}
+		return failed
+	})
+	if !errors.Is(err, failed) {
+		t.Fatalf("the failure came back as %v", err)
+	}
+	if err := InScope(context.Background(), pool, scope, func(ctx context.Context, tx pgx.Tx) error {
+		return tx.QueryRow(ctx, `SELECT count(*) FROM vehicles WHERE model = 'Rolled back'`).Scan(&n)
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if n != 0 {
+		t.Errorf("%d rows after work that failed", n)
+	}
+}
