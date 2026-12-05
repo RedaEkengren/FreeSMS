@@ -136,6 +136,13 @@ func (s *Server) renderFleetTyres(w http.ResponseWriter, r *http.Request, d rent
 	if s.handoverError(w, r, err) {
 		return
 	}
+	for i, left := range d.FleetRefused {
+		for _, row := range rows {
+			if row.UnitID == left.UnitID {
+				d.FleetRefused[i] = row
+			}
+		}
+	}
 	d.FleetTyres, d.FleetSeason, d.FleetBy = rows, season, strings.TrimSpace(r.FormValue("by"))
 	s.render(w, r, http.StatusOK, "rentaltyres", pageData{Title: "The fleet's tyres", Session: session, Rental: d})
 }
@@ -158,7 +165,13 @@ func (s *Server) handleFleetTyreJobs(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.submitted(w, r)
-	s.renderFleetTyres(w, r, rentalData{FleetOpened: opened, FleetRefused: refused, FleetRan: true})
+	// The page names the cars it left alone as the list below names them:
+	// the units are carried as ids and looked up in the list the page reads.
+	left := make([]workshop.FleetTyreRow, len(refused))
+	for i, id := range refused {
+		left[i] = workshop.FleetTyreRow{UnitID: id}
+	}
+	s.renderFleetTyres(w, r, rentalData{FleetOpened: opened, FleetRefused: left, FleetRan: true})
 }
 
 // handleCourtesyLend lends a car from the fleet to the customer of a job.
