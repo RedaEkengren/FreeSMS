@@ -381,7 +381,7 @@ func countStock(ctx context.Context, tx pgx.Tx, cards []CardSource) ([]int, erro
 func stockDaysOnAverage(ctx context.Context, tx pgx.Tx, _ access.Scope) (int, int64, error) {
 	var days int
 	err := tx.QueryRow(ctx, `
-		SELECT coalesce(round(avg((clock_timestamp() AT TIME ZONE s.timezone)::date - (u.opened_at AT TIME ZONE s.timezone)::date)), 0)::int
+		SELECT coalesce(round(avg((clock_timestamp() AT TIME ZONE s.timezone)::date - `+stockSinceSQL("s.timezone")+`)), 0)::int
 		FROM stock_units u, shops s
 		WHERE u.closed_at IS NULL AND u.status IN ('in_preparation', 'for_sale', 'reserved')`).Scan(&days)
 	return days, 0, err

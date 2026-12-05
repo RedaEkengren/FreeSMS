@@ -363,3 +363,62 @@ func TestTheStockListShowsTheCoverPhotographAndWhatHoldsTheCar(t *testing.T) {
 		t.Errorf("out on a test drive: %+v", list.Rows[0])
 	}
 }
+
+// A car's days in stock are counted from the day it was bought, not from the
+// day somebody got round to typing the purchase in (#168: "days since
+// purchase"). A shop that enters the yard it already has on its first day
+// would otherwise be told every car arrived that morning.
+func TestACarRecordedLateHasBeenInStockSinceTheDayItWasBought(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	bought := func(daysAgo int) workshop.Purchase {
+		t.Helper()
+		var vehicle string
+		if err := pool.QueryRow(ctx, `INSERT INTO vehicles (shop_id, make, model, vin)
+			VALUES ($1, 'Saab', '9-3', 'YS3' || upper(substr(md5(random()::text), 1, 14))) RETURNING id`, shopID).Scan(&vehicle); err != nil {
+			t.Fatal(err)
+		}
+		p, err := workshop.RecordPurchase(ctx, pool, buyerScope(), workshop.NewPurchase{VehicleID: vehicle, Reason: workshop.StockFromPurchase,
+			SellerPartyID: theSeller(t, pool), PurchasedOn: time.Now().AddDate(0, 0, -daysAgo), PriceMinor: 10_000_000, SellerType: workshop.SellerPrivate})
+		if err != nil {
+			t.Fatalf("RecordPurchase: %v", err)
+		}
+		return p
+	}
+	late, today := bought(100), bought(0)
+
+	list, err := workshop.Stock(ctx, pool, buyerScope())
+	if err != nil {
+		t.Fatal(err)
+	}
+	days := map[string]int{}
+	for _, r := range list.Rows {
+		days[r.UnitID] = r.DaysInStock
+	}
+	// The purchase day is a calendar day typed by a person; the test's clock
+	// and the shop's may be a day apart around midnight.
+	if d := days[late.StockUnitID]; d < 99 || d > 101 {
+		t.Errorf("bought a hundred days ago, recorded today: %d days in stock", d)
+	}
+	if d := days[today.StockUnitID]; d < 0 || d > 1 {
+		t.Errorf("bought today: %d days in stock", d)
+	}
+	if list.Rows[0].UnitID != late.StockUnitID || list.Rows[0].Ageing() != "90+" {
+		t.Errorf("the car bought first is not first, or not past the oldest line: %+v", list.Rows[0])
+	}
+
+	// And the same day is what the queue and the owner's home page count from.
+	items, err := workshop.WaitingFor(ctx, pool, buyerScope())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var aged int
+	for _, it := range items {
+		if it.Kind == "stock_ageing" {
+			aged += it.Count
+		}
+	}
+	if aged != 1 {
+		t.Errorf("%d cars past the oldest line in the queue, want the one bought a hundred days ago", aged)
+	}
+}
