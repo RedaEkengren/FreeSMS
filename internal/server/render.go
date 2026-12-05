@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"net/http"
 	"net/url"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -530,7 +531,26 @@ func (d pageData) Num(v any) string {
 		s = strconv.Itoa(n)
 	case int64:
 		s = strconv.FormatInt(n, 10)
+	case *int64:
+		// A number that may be missing is kept as a pointer, and a template
+		// inside {{with}} hands the pointer on. Printed as it came, a price
+		// sign said "0x149658639708 km" and a service plan "limit 0x... km".
+		if n == nil {
+			return ""
+		}
+		s = strconv.FormatInt(*n, 10)
+	case *int:
+		if n == nil {
+			return ""
+		}
+		s = strconv.Itoa(*n)
 	default:
+		if rv := reflect.ValueOf(v); rv.Kind() == reflect.Pointer {
+			if rv.IsNil() {
+				return ""
+			}
+			return d.Num(rv.Elem().Interface())
+		}
 		s = fmt.Sprint(v)
 	}
 	if d.printer == nil {

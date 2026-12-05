@@ -29,6 +29,15 @@ type PriceSign struct {
 	PrintedAt              time.Time
 }
 
+// Km is the odometer reading as a number, 0 when there is none. The sign
+// printed the pointer itself once: "0x149658639708 km" in a windscreen.
+func (s PriceSign) Km() int64 {
+	if s.OdometerKm == nil {
+		return 0
+	}
+	return *s.OdometerKm
+}
+
 // PriceSignOf reads the sign of a car that is for sale. For whoever buys or
 // sells cars. A car with no asking price gets a sign that says so rather than
 // a made-up number.
