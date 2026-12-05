@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">28 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">18 flows</span></a></li>
-    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
+    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
   </nav>
@@ -2939,7 +2939,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the core">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(10)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(11)</span></button>
       <div class="rail-list">
       <p class="rail-group">Getting started</p>
       <ol>
@@ -2959,6 +2959,7 @@
       <ol>
         <li><a href="#cor-09"><span class="no">09</span>One car, one story</a></li>
         <li><a href="#cor-10"><span class="no">10</span>Talk between colleagues</a></li>
+        <li><a href="#cor-11"><span class="no">11</span>Agreeing with the bank</a></li>
       </ol>
       </div>
     </nav>
@@ -3354,6 +3355,48 @@
     </div>
   </div>
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the technician writes on a job and mentions the front desk, who finds it among what is waiting, opens the job and then no longer has it on the list &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/74-scene-conversation.spec.ts">read the test</a>. Names and registration numbers are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="cor-11">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 011</span><span class="scene-group">Across the parts</span></header>
+  <h3>Does it agree with the bank?</h3>
+  <p class="lede">A payment somebody typed in is a claim until the bank says the same. The reconciliation sets the bank's statement against the payments recorded as through the bank, Swish or the card terminal: lines with no payment, payments with no line, and what is matched. A line offers the unmatched payments of the same amount, and a match can be undone. Cash and a deposit applied never reach the bank and so are not here. The statement is typed in line by line or read from a file, and a line with the bank's own id is recorded once however often the file is imported. This is a record of payments, not a cash register.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: a bank payment has no line on the statement. The statement's line of the same amount offers the payment and is matched. A bank fee finds no payment. The match can be undone, and a file imported twice gives one line.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Payments with no line</div>
+              <div class="cl-qrow an-fade" data-t="1"><span>P-12 &middot; bank &middot; OCR 4471</span><span class="rd-tag">SEK 1,442.50</span></div>
+              <div class="an-muted an-fade" data-t="3">Every line is matched.</div>
+              <div class="an-muted an-fade" data-t="4.5">Cash: SEK 100.00 &ndash; never at the bank</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Lines with no payment</div>
+              <div class="cl-qrow an-fade" data-t="8.5"><span>5 dec &middot; Bankgiro 4471</span><span class="rd-tag">SEK 1,442.50</span></div>
+              <div class="an-muted an-fade" data-t="10">The payment: P-12 &middot; bank &middot; OCR 4471</div>
+              <span class="an-btn mo-btn an-fade" data-t="11.5">Match</span>
+              <div class="cl-qrow an-fade" data-t="13"><span>5 dec &middot; Bankavgift</span><span class="rd-tag rd-risk">SEK -45.50</span></div>
+              <div class="an-muted an-fade" data-t="14">No unmatched payment of this amount.</div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Matched</div>
+              <div class="cl-qrow an-fade an-off" data-t="17"><span>P-12 &middot; 5 dec &middot; Bankgiro 4471</span><span class="rd-tag pass">SEK 1,442.50</span></div>
+              <span class="an-btn mo-btn an-fade an-off" data-t="19">Undo the match</span>
+              <div class="an-muted an-fade an-off" data-t="20.5">Import the statement &times; 2 &rarr; 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">The invoice was paid with a hundred kronor in cash and the rest by bank. The bank payment waits for its line; the cash is not here.</div>
+      <div class="an-cap" data-t="8,15.8">The statement's line of the same amount offers the payment. A line of an amount nobody recorded finds none, and says so.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Matched, and it can be undone. A file imported twice still gives one line.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: an invoice is paid partly in cash and the rest by bank; the bank payment stands unmatched with the cash nowhere in sight, a statement line of the same amount is matched to it, a line of another amount finds no payment, the match is undone, and a statement imported twice is recorded once &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/79-scene-reconcile.spec.ts">read the test</a>. Amounts and references are <span class="wf-example">examples</span>.</p>
 </article>
 
       <div class="pager" hidden>

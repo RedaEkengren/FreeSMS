@@ -47,7 +47,7 @@
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">28 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">18 flöden</span></a></li>
-    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
+    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
   </nav>
@@ -2885,7 +2885,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i grunden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(10)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(11)</span></button>
       <div class="rail-list">
       <p class="rail-group">Komma igång</p>
       <ol>
@@ -2905,6 +2905,7 @@
       <ol>
         <li><a href="#grd-09"><span class="no">09</span>En bil, en historia</a></li>
         <li><a href="#grd-10"><span class="no">10</span>Samtal mellan kollegor</a></li>
+        <li><a href="#grd-11"><span class="no">11</span>Avstämning mot banken</a></li>
       </ol>
       </div>
     </nav>
@@ -3300,6 +3301,48 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: teknikern skriver på ett jobb och nämner kundmottagaren, som hittar det bland det som väntar, öppnar jobbet och sedan inte har det kvar på listan &ndash; <a href="{{test "e2e/tests/74-scene-conversation.spec.ts" "a question on a job reaches the colleague it mentions"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="grd-11">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 011</span><span class="scene-group">Över alla delar</span></header>
+  <h3>Stämmer det med banken?</h3>
+  <p class="lede">En betalning som någon har skrivit in är ett påstående tills banken säger samma sak. På avstämningen står bankens kontoutdrag mot de betalningar som registrerats via bank, Swish eller kortterminal: rader utan betalning, betalningar utan rad, och det som är matchat. En rad föreslår de omatchade betalningarna med samma belopp, och en matchning kan ångras. Kontanter och en använd deposition når aldrig banken och står därför inte här. Utdraget skrivs in rad för rad eller läses in som fil, och en rad med bankens eget id registreras en gång hur ofta filen än läses in. Betalningarna är registrerade, inte slagna i en kassa: det här är inget kassaregister.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en bankbetalning saknar rad på kontoutdraget. Utdragets rad med samma belopp föreslår betalningen och matchas. En bankavgift hittar ingen betalning. Matchningen kan ångras, och en fil som läses in två gånger ger en rad.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Payments with no line"}}</div>
+              <div class="cl-qrow an-fade" data-t="1"><span>P-12 &middot; {{t "bank"}} &middot; OCR 4471</span><span class="rd-tag">{{money 144250}}</span></div>
+              <div class="an-muted an-fade" data-t="3">{{t "Every line is matched."}}</div>
+              <div class="an-muted an-fade" data-t="4.5">Kontant: {{money 10000}} &ndash; aldrig på banken</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Lines with no payment"}}</div>
+              <div class="cl-qrow an-fade" data-t="8.5"><span>5 dec &middot; Bankgiro 4471</span><span class="rd-tag">{{money 144250}}</span></div>
+              <div class="an-muted an-fade" data-t="10">{{t "The payment"}}: P-12 &middot; {{t "bank"}} &middot; OCR 4471</div>
+              <span class="an-btn mo-btn an-fade" data-t="11.5">{{t "Match"}}</span>
+              <div class="cl-qrow an-fade" data-t="13"><span>5 dec &middot; Bankavgift</span><span class="rd-tag rd-risk">{{money -4550}}</span></div>
+              <div class="an-muted an-fade" data-t="14">{{t "No unmatched payment of this amount."}}</div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">{{t "Matched"}}</div>
+              <div class="cl-qrow an-fade" data-t="17"><span>P-12 &middot; 5 dec &middot; Bankgiro 4471</span><span class="rd-tag pass">{{money 144250}}</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="19">{{t "Undo the match"}}</span>
+              <div class="an-muted an-fade" data-t="20.5">{{t "Import the statement"}} &times; 2 &rarr; 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Fakturan betalades med hundra kronor kontant och resten via bank. Bankbetalningen väntar på sin rad; kontanterna står inte här.</div>
+      <div class="an-cap" data-t="8,15.8">Utdragets rad med samma belopp föreslår betalningen. En rad med ett belopp ingen registrerat hittar ingen, och säger det.</div>
+      <div class="an-cap" data-t="16,23.6">Matchat, och går att ångra. En fil som läses in två gånger ger fortfarande en rad.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en faktura betalas delvis kontant och resten via bank; bankbetalningen står som omatchad utan att kontanterna syns, en utdragsrad med samma belopp matchas mot den, en rad med annat belopp hittar ingen betalning, matchningen ångras, och ett utdrag som läses in två gånger registreras en gång &ndash; <a href="{{test "e2e/tests/79-scene-reconcile.spec.ts" "the bank statement is matched to the payments recorded through the bank"}}">läs testet</a>. Belopp och referenser är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
