@@ -41,7 +41,7 @@
   <nav class="index" aria-label="Contents">
     <p class="index-head"><span>Contents</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">27 flows</span></a></li>
+    <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">28 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">18 flows</span></a></li>
     <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flows</span></a></li>
@@ -282,7 +282,7 @@
   <h3 class="closer">Closer, flow by flow</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the workshop">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(27)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(28)</span></button>
       <div class="rail-list">
       <p class="rail-group">Before the car arrives</p>
       <ol>
@@ -326,8 +326,9 @@
       <p class="rail-group">The tyre hotel</p>
       <ol>
         <li><a href="#wrk-25"><span class="no">25</span>The tyre hotel</a></li>
-        <li><a href="#wrk-26"><span class="no">26</span>Seasonal message</a></li>
-        <li><a href="#wrk-27"><span class="no">27</span>Change days</a></li>
+        <li><a href="#wrk-26"><span class="no">26</span>Scan to the shelf</a></li>
+        <li><a href="#wrk-27"><span class="no">27</span>Seasonal message</a></li>
+        <li><a href="#wrk-28"><span class="no">28</span>Change days</a></li>
       </ol>
       </div>
     </nav>
@@ -1566,6 +1567,47 @@
 
 <article class="scene" id="wrk-26">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>WRK 026</span><span class="scene-group">The tyre hotel</span></header>
+  <h3>Scan the tyres onto the shelf</h3>
+  <p class="lede">When the season turns many sets arrive in a short time, and nobody has time for menus. Every storage place and every set has a barcode label that you print. An ordinary hand scanner reads it as if somebody typed on the keyboard: scan the set, scan the place, and the tyres stand there in the system. The page is ready for the next one at once. A place that is full says no, and the set stays where it was. A label that is not your shop's is not recognised.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: barcode labels for a shelf place and a tyre set. The set is scanned, then the place, and it is placed. The place is full, and the next set is refused.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Storage labels</div>
+              <div class="cl-qrow an-fade" data-t="1"><span>Hall B &middot; Fack 12</span><span class="rd-tag">||| | || |||</span></div>
+              <div class="cl-qrow an-fade" data-t="2.5"><span>Nokian Dubb</span><span class="rd-tag">|| ||| | || |</span></div>
+              <div class="an-muted an-fade" data-t="4.5">One label for each place and each set, read by the scanner as keyboard input.</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Scan to place</div>
+              <div class="wf-field"><span class="lbl">The set&#39;s label</span><span data-type="8.6,1">S-4F2A</span></div>
+              <div class="an-fade" data-t="10.5">Now scan the place for Nokian Dubb.</div>
+              <div class="wf-field"><span class="lbl">The place&#39;s label</span><span data-type="11.6,1">P-91C0</span></div>
+              <div class="cl-qrow an-fade" data-t="13.5"><span>Hall B &middot; Fack 12</span><span class="rd-tag pass">placed</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Storage places</div>
+              <div class="cl-qrow an-fade an-off" data-t="17"><span>Hall B &middot; Fack 12</span><span class="rd-tag rd-risk">0 of 1 places free</span></div>
+              <div class="an-muted an-fade an-off" data-t="18">Nokian Dubb</div>
+              <div class="an-muted an-fade an-off" data-t="20">Michelin X-Ice &rarr; Hall B &middot; Fack 12: that place is full</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">One label for each place and each set. The scanner reads them as keyboard input, with no special equipment.</div>
+      <div class="an-cap" data-t="8,15.8">Two scans: the set, then the place. The tyres are on the shelf, and the page waits for the next.</div>
+      <div class="an-cap an-off" data-t="16,23.6">The place holds one set and is full. The next set is refused and stays where it was.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a place for one set is made, the labels for the place and two sets are read, the first is scanned in and stands at the place, the second is refused because the place is full, and an unknown label is not recognised &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/78-scene-scan-to-shelf.spec.ts">read the test</a>. Places, tyres and codes are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="wrk-27">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>WRK 027</span><span class="scene-group">The tyre hotel</span></header>
   <h3>When the season turns: one message, once</h3>
   <p class="lede">When it is time to change tyres, every customer with a set in storage is written to, once however many sets they have, with their own tyres named in the message. Before anything is sent the page shows who would be reached and exactly what they would read, how many have opted out and how many have no address or number. Run again, the campaign reaches nobody twice. The messages are queued and sent through the channel the workshop has connected.</p>
 
@@ -1603,8 +1645,8 @@
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a campaign is made, the page shows who is reached and what they will read, the messages are queued, and afterwards nobody is reached again &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/68-scene-tyre-campaign.spec.ts">read the test</a>. Names and numbers are <span class="wf-example">examples</span>.</p>
 </article>
 
-<article class="scene" id="wrk-27">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>WRK 027</span><span class="scene-group">The tyre hotel</span></header>
+<article class="scene" id="wrk-28">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>WRK 028</span><span class="scene-group">The tyre hotel</span></header>
   <h3>The change days, before they fill</h3>
   <p class="lede">When the first frost comes everybody wants to change in the same week. The workshop says how many sets a day holds and how long a change takes. A set in storage is booked for its change from its own page, and becomes a booking in the workshop's ordinary diary. The days ahead show how many are booked and how many more fit, and a full day takes no more. The customers who got the seasonal message but have not booked land on a list to ring after the number of days the workshop has set.</p>
 

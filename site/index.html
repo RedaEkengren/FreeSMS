@@ -41,7 +41,7 @@
   <nav class="index" aria-label="Innehåll">
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">27 flöden</span></a></li>
+    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">28 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">18 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">10 flöden</span></a></li>
@@ -282,7 +282,7 @@
   <h3 class="closer">Närmare, flöde för flöde</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i verkstaden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(27)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(28)</span></button>
       <div class="rail-list">
       <p class="rail-group">Innan bilen kommer</p>
       <ol>
@@ -326,8 +326,9 @@
       <p class="rail-group">Däckhotellet</p>
       <ol>
         <li><a href="#vrk-25"><span class="no">25</span>Däckhotellet</a></li>
-        <li><a href="#vrk-26"><span class="no">26</span>Säsongsutskick</a></li>
-        <li><a href="#vrk-27"><span class="no">27</span>Bytesdagar</a></li>
+        <li><a href="#vrk-26"><span class="no">26</span>Skanna till hyllan</a></li>
+        <li><a href="#vrk-27"><span class="no">27</span>Säsongsutskick</a></li>
+        <li><a href="#vrk-28"><span class="no">28</span>Bytesdagar</a></li>
       </ol>
       </div>
     </nav>
@@ -1566,6 +1567,47 @@
 
 <article class="scene" id="vrk-26">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 026</span><span class="scene-group">Däckhotellet</span></header>
+  <h3>Skanna däcken till hyllan</h3>
+  <p class="lede">När säsongen vänder kommer många uppsättningar på kort tid, och ingen hinner leta i menyer. Varje lagerplats och varje uppsättning har en etikett med streckkod som ni skriver ut. En vanlig handskanner läser den som om någon skrev på tangentbordet: skanna uppsättningen, skanna platsen, och däcken står där i systemet. Sidan är genast redo för nästa. En plats som är full säger nej, och uppsättningen står kvar där den stod. En etikett som inte hör till er verkstad känns inte igen.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: etiketter med streckkod för en hyllplats och en däckuppsättning. Uppsättningen skannas, sedan platsen, och den är placerad. Platsen är full, och nästa uppsättning nekas.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Lageretiketter</div>
+              <div class="cl-qrow an-fade" data-t="1"><span>Hall B &middot; Fack 12</span><span class="rd-tag">||| | || |||</span></div>
+              <div class="cl-qrow an-fade" data-t="2.5"><span>Nokian Dubb</span><span class="rd-tag">|| ||| | || |</span></div>
+              <div class="an-muted an-fade" data-t="4.5">En etikett för varje plats och varje uppsättning, som skannern läser som tangentbordsinmatning.</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Skanna för att placera</div>
+              <div class="wf-field"><span class="lbl">Uppsättningens etikett</span><span data-type="8.6,1">S-4F2A</span></div>
+              <div class="an-fade" data-t="10.5">Skanna nu platsen för Nokian Dubb.</div>
+              <div class="wf-field"><span class="lbl">Platsens etikett</span><span data-type="11.6,1">P-91C0</span></div>
+              <div class="cl-qrow an-fade" data-t="13.5"><span>Hall B &middot; Fack 12</span><span class="rd-tag pass">placerad</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Lagerplatser</div>
+              <div class="cl-qrow an-fade an-off" data-t="17"><span>Hall B &middot; Fack 12</span><span class="rd-tag rd-risk">0 av 1 platser lediga</span></div>
+              <div class="an-muted an-fade an-off" data-t="18">Nokian Dubb</div>
+              <div class="an-muted an-fade an-off" data-t="20">Michelin X-Ice &rarr; Hall B &middot; Fack 12: den platsen är full</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">En etikett för varje plats och varje uppsättning. Skannern läser dem som tangentbordsinmatning, utan särskild utrustning.</div>
+      <div class="an-cap" data-t="8,15.8">Två skanningar: uppsättningen, sedan platsen. Däcken står på hyllan, och sidan väntar på nästa.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Platsen rymmer en uppsättning och är full. Nästa uppsättning nekas och står kvar där den stod.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en plats för en uppsättning skapas, etiketterna för platsen och två uppsättningar läses av, den första skannas in och står på platsen, den andra nekas eftersom platsen är full, och en okänd etikett känns inte igen &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/78-scene-scan-to-shelf.spec.ts">läs testet</a>. Platser, däck och koder är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="vrk-27">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 027</span><span class="scene-group">Däckhotellet</span></header>
   <h3>När säsongen vänder: ett meddelande, en gång</h3>
   <p class="lede">När det är dags för däckbyte skrivs det till varje kund som har ett set i förvaring, en gång hur många set kunden än har, med kundens egna däck inskrivna i meddelandet. Innan något skickas visar sidan vilka som skulle nås och exakt vad de skulle få läsa, hur många som valt bort meddelanden och hur många som saknar adress eller nummer. Körs kampanjen igen når den ingen två gånger. Meddelandena läggs i kö och skickas genom den kanal verkstaden har kopplat in.</p>
 
@@ -1603,8 +1645,8 @@
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en kampanj skapas, sidan visar vem som nås och vad de får läsa, meddelandena köas, och efteråt nås ingen en gång till &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/68-scene-tyre-campaign.spec.ts">läs testet</a>. Namn och antal är <span class="wf-example">exempel</span>.</p>
 </article>
 
-<article class="scene" id="vrk-27">
-  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 027</span><span class="scene-group">Däckhotellet</span></header>
+<article class="scene" id="vrk-28">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 028</span><span class="scene-group">Däckhotellet</span></header>
   <h3>Bytesdagarna, innan de blir fulla</h3>
   <p class="lede">När första frosten kommer vill alla byta samma vecka. Verkstaden säger hur många set en dag rymmer och hur lång tid ett byte tar. Ett set i förvaring bokas för byte från sin egen sida, och blir en bokning i verkstadens vanliga kalender. Dagarna framåt visar hur många som är bokade och hur många som får plats till, och en full dag tar inte emot fler. De kunder som fått säsongsutskicket men inte bokat hamnar på en ringlista efter det antal dagar verkstaden bestämt.</p>
 
