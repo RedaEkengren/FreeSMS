@@ -171,7 +171,7 @@ func StockFiltered(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, 
 			       v.model_year,
 			       (SELECT o.km FROM odometer_readings o WHERE o.vehicle_id = u.vehicle_id ORDER BY o.read_at DESC LIMIT 1),
 			       u.status, u.reason, u.opened_at,
-			       t.d - (u.opened_at AT TIME ZONE t.tz)::date,
+			       t.d - `+stockSinceSQL("t.tz")+`,
 			       t.d - (u.first_for_sale_at AT TIME ZONE t.tz)::date,
 			       CASE WHEN $1 THEN p.tax_purchase_price_minor END,
 			       CASE WHEN $1 THEN coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c

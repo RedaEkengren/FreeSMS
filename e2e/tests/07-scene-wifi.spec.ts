@@ -65,7 +65,10 @@ test.describe.serial('the wifi scene', () => {
       await expect(phone.locator('#held')).toBeHidden();
       await signIn(phone, tech);
       await phone.goto(job);
-      await expect(phone.locator('#held')).toBeHidden();
+      // Signing in lands on the home page, which begins sending; leaving it
+      // for the job at once can cut that short, and the job page is then
+      // told "still being carried out" and asks again a few seconds later.
+      await expect(phone.locator('#held')).toBeHidden({ timeout: 15_000 });
 
       // The board on the counter shows it, once, without anybody reloading.
       await expect(card).toContainText('1 sak upptäckt, inte prissatt');

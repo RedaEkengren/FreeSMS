@@ -108,6 +108,16 @@ func ageingTx(ctx context.Context, tx pgx.Tx) ([]int, error) {
 	return out, nil
 }
 
+// stockSinceSQL is the day a car's time in stock is counted from, for a
+// stock unit aliased u and the shop's time zone as the expression tz: the
+// day it was bought when that is before the day it was recorded, and the
+// day it was recorded otherwise (a consignment, an import, a purchase dated
+// tomorrow). A shop that records its purchases a week late, or types in the
+// yard it already has on its first day, must not be told every car is new.
+func stockSinceSQL(tz string) string {
+	return `least((SELECT bought.purchased_on FROM vehicle_purchases bought WHERE bought.stock_unit_id = u.id), (u.opened_at AT TIME ZONE ` + tz + `)::date)`
+}
+
 // StockFilter narrows and orders the stock list. The zero filter is the
 // whole list, longest in stock first.
 type StockFilter struct {
@@ -160,7 +170,7 @@ func stockAgeingTx(ctx context.Context, tx pgx.Tx) ([]ActionItem, error) {
 	err := tx.QueryRow(ctx, `
 		SELECT (SELECT count(*) FROM stock_units u, shops s
 		        WHERE u.closed_at IS NULL AND u.status IN ('in_preparation', 'for_sale', 'reserved')
-		          AND (clock_timestamp() AT TIME ZONE s.timezone)::date - (u.opened_at AT TIME ZONE s.timezone)::date >
+		          AND (clock_timestamp() AT TIME ZONE s.timezone)::date - `+stockSinceSQL("s.timezone")+` >
 		              coalesce((SELECT thresholds[cardinality(thresholds)] FROM stock_ageing_settings ORDER BY changed_at DESC, id DESC LIMIT 1), $1)),
 		       `+reconStalledSQL, defaultAgeing[len(defaultAgeing)-1]).Scan(&aged, &stalled)
 	if err != nil {

@@ -141,7 +141,7 @@ func saleResultsTx(ctx context.Context, tx pgx.Tx, fromSQL, toSQL string, args .
 			  HAVING min(i.issued_at) FILTER (WHERE i.credit_of_id IS NULL) >= `+fromSQL+`
 			     AND min(i.issued_at) FILTER (WHERE i.credit_of_id IS NULL) < `+toSQL+`)
 			SELECT x.id, x.number, `+carNameSQL+`, coalesce(sp.display_name, ''), x.invoiced_at, dl.delivered_at,
-			       (x.invoiced_at::date - u.opened_at::date), x.net, p.tax_purchase_price_minor,
+			       (x.invoiced_at::date - least(p.purchased_on, u.opened_at::date)), x.net, p.tax_purchase_price_minor,
 			       coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c WHERE c.stock_unit_id = u.id
 			                 AND (dl.delivered_at IS NULL OR c.happened_at <= dl.delivered_at)), 0),
 			       coalesce((SELECT sum(c.net_minor) FROM stock_cost_entries c WHERE c.stock_unit_id = u.id), 0),

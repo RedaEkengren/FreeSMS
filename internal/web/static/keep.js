@@ -387,6 +387,10 @@
     try { return new URL(resp.url).pathname === path; } catch (e) { return false; }
   }
 
+  // How long after a 5xx the queue asks again, and the one timer that does.
+  var AGAIN = 3000;
+  var again = 0;
+
   function flush() {
     // Nobody signed in -- the sign-in page, the setup page, an expired
     // session -- means nothing is sent. It used to flush from the sign-in
@@ -416,7 +420,18 @@
         show();
         return;
       }
-      if (resp.status >= 500) { show(); return; } // Try again later.
+      if (resp.status >= 500) {
+        // Try again later, and mean it. The server answers 503 when another
+        // copy of this request is still being carried out -- the page that
+        // began sending it was left for the next one -- and that is over in
+        // a moment. Asking again only at the next page load left "1 thing
+        // waiting to be sent" in front of a person for as long as they stayed
+        // on the page, about work that had already arrived.
+        show();
+        window.clearTimeout(again);
+        again = window.setTimeout(flush, AGAIN);
+        return;
+      }
 
       acknowledge();
       var rest = queue().filter(function (it) { return it.key !== next.key; });

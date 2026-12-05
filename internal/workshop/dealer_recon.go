@@ -502,7 +502,7 @@ func ReconPipeline(ctx context.Context, pool *pgxpool.Pool, scope access.Scope) 
 			)
 			SELECT u.id, `+carNameSQL+`, u.status, c.name, c.kind, c.owner, c.last,
 			       (clock_timestamp() AT TIME ZONE z.timezone)::date - (c.since AT TIME ZONE z.timezone)::date,
-			       (clock_timestamp() AT TIME ZONE z.timezone)::date - (u.opened_at AT TIME ZONE z.timezone)::date,
+			       (clock_timestamp() AT TIME ZONE z.timezone)::date - `+stockSinceSQL("z.timezone")+`,
 			       (SELECT count(*) FROM steps t WHERE t.stock_unit_id = u.id AND t.last IN ('done', 'skipped')),
 			       (SELECT count(*) FROM steps t WHERE t.stock_unit_id = u.id),
 			       `+reconStallSQL+`
