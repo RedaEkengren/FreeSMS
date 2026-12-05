@@ -6,7 +6,7 @@
   <p class="waiting">{{$.T "Price including VAT"}}{{if .VATDeductible}} &middot; {{$.T "VAT can be deducted"}}{{end}}</p>
   <ul class="lines">
     {{with .ModelYear}}<li><div class="row"><span>{{$.T "Model year"}}</span><span>{{.}}</span></div></li>{{end}}
-    {{with .OdometerKm}}<li><div class="row"><span>{{$.T "Odometer"}}</span><span>{{$.T "%s km" ($.Num .)}}</span></div></li>{{end}}
+    {{if .OdometerKm}}<li><div class="row"><span>{{$.T "Odometer"}}</span><span>{{$.T "%s km" ($.Num .Km)}}</span></div></li>{{end}}
     {{with .Fuel}}<li><div class="row"><span>{{$.T "Fuel"}}</span><span>{{.}}</span></div></li>{{end}}
     {{with .Gearbox}}<li><div class="row"><span>{{$.T "Gearbox"}}</span><span>{{.}}</span></div></li>{{end}}
     {{with .Colour}}<li><div class="row"><span>{{$.T "Colour"}}</span><span>{{.}}</span></div></li>{{end}}
