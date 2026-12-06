@@ -303,6 +303,10 @@ type pageData struct {
 	// What has happened to the vehicle across the modules (#206), when any
 	// of it was outside the workshop.
 	VehicleStory []workshop.StoryEntry
+	// The link to the page of the story before this one, "" at its start;
+	// and whether this page is not the newest.
+	StoryEarlier   string
+	StoryNotNewest bool
 	// Where the vehicle stands now, a dimension at a time (#206).
 	VehicleStanding []workshop.Standing
 	// What a car-sales page shows (handlers_dealer.go).

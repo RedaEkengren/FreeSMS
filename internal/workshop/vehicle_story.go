@@ -136,8 +136,38 @@ const (
 // who may open the vehicle. With a module switched off its entries stay and
 // their links go.
 func VehicleStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, vehicleID string) ([]StoryEntry, error) {
+	page, err := readStory(ctx, pool, scope, vehicleID, time.Time{}, 0)
+	return page.Entries, err
+}
+
+// StoryPageSize is how many entries of a vehicle's story a page holds. A
+// page is never cut between two things that happened at the same moment,
+// so one may hold a few more.
+const StoryPageSize = 50
+
+// StoryPage is a part of a vehicle's story, the newest first.
+type StoryPage struct {
+	Entries []StoryEntry
+	// The moment to ask for what came before this page, or zero when
+	// nothing did.
+	Earlier time.Time
+	// Whether the whole story, not this page alone, has anything from
+	// outside the workshop (StoryAcrossModules).
+	AcrossModules bool
+}
+
+// VehicleStoryPage is VehicleStory a page at a time (#206): the newest
+// entries, or with before set the ones before that moment. A rental car
+// some years old has hundreds, and its page is opened on a phone in the
+// yard. Under VehicleStory's rules, in one statement however long the story.
+func VehicleStoryPage(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, vehicleID string, before time.Time) (StoryPage, error) {
+	return readStory(ctx, pool, scope, vehicleID, before, StoryPageSize)
+}
+
+func readStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, vehicleID string, before time.Time, size int) (StoryPage, error) {
+	var page StoryPage
 	if !looksLikeUUID(vehicleID) {
-		return nil, ErrNotFound
+		return page, ErrNotFound
 	}
 	sources := []string{storyCore + storyJobs}
 	if scope.Role.BuysVehicles() || scope.Role.SellsVehicles() {
@@ -149,18 +179,36 @@ func VehicleStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, v
 	if scope.Role.HandsOverRentals() {
 		sources = append(sources, storyRental)
 	}
-	var out []StoryEntry
+	var from *time.Time
+	if !before.IsZero() {
+		from = &before
+	}
+	// The page ends at the moment of its last entry, taken whole: asking
+	// for what came before that moment then misses nothing and repeats
+	// nothing. Size 0 is the whole story.
 	err := database.InScope(ctx, pool, scope, func(ctx context.Context, tx pgx.Tx) error {
-		rows, err := tx.Query(ctx, strings.Join(sources, " UNION ALL ")+` ORDER BY 2 DESC, 1`, vehicleID)
+		rows, err := tx.Query(ctx, `
+			WITH s (kind, at, module, text, link, id) AS (`+strings.Join(sources, " UNION ALL ")+`),
+			     asked AS (SELECT * FROM s WHERE $2::timestamptz IS NULL OR at < $2),
+			     last AS (SELECT at FROM asked WHERE $3 > 0 ORDER BY at DESC OFFSET greatest($3 - 1, 0) LIMIT 1)
+			SELECT a.kind, a.at, a.module, a.text, a.link, a.id,
+			       EXISTS (SELECT 1 FROM asked e WHERE e.at < (SELECT at FROM last)),
+			       EXISTS (SELECT 1 FROM s WHERE s.module NOT IN ('', 'workshop'))
+			FROM asked a WHERE a.at >= coalesce((SELECT at FROM last), '-infinity')
+			ORDER BY 2 DESC, 1, 4, 6`, vehicleID, from, size)
 		if err != nil {
 			return fmt.Errorf("read the vehicle's story: %w", err)
 		}
 		defer rows.Close()
 		for rows.Next() {
 			var kind, module, link, id string
+			var more bool
 			var e StoryEntry
-			if err := rows.Scan(&kind, &e.At, &module, &e.Text, &link, &id); err != nil {
+			if err := rows.Scan(&kind, &e.At, &module, &e.Text, &link, &id, &more, &page.AcrossModules); err != nil {
 				return err
+			}
+			if more {
+				page.Earlier = e.At
 			}
 			e.Module = access.Module(module)
 			e.Says = storySays[kind]
@@ -170,11 +218,11 @@ func VehicleStory(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, v
 			if link != "" && scope.Uses(e.Module) {
 				e.Link = storyLinks[link] + id
 			}
-			out = append(out, e)
+			page.Entries = append(page.Entries, e)
 		}
 		return rows.Err()
 	})
-	return out, err
+	return page, err
 }
 
 // StoryAcrossModules reports whether the story has anything from outside the

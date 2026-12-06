@@ -12,6 +12,9 @@ package workshop_test
 // Tenant isolation is separate and stays underneath: row level security
 // keeps every one of these inside the caller's shop whatever its role.
 var everyRole = map[string]string{
+	// A vehicle's story (#206): every role may open a vehicle, and which
+	// modules' entries it is told is decided a source at a time in readStory.
+	"VehicleStory": "each module's entries only for a role it lets read them (readStory)", "VehicleStoryPage": "each module's entries only for a role it lets read them (readStory)",
 	// Conversations (#238): each kind of record decides for itself who may talk
 	// about it, in mayThread, the same as that record's own page.
 	"PostThreadMessage": "each kind of record decides who may write on it (mayThread)", "EditThreadMessage": "its author, on a record they may still write on",

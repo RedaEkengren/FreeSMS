@@ -86,15 +86,18 @@
 </ul>
 {{end}}
 
-{{if .VehicleStory}}
-<h2>{{.T "What has happened to it"}}</h2>
+{{if or .VehicleStory .StoryNotNewest}}
+<h2 id="story">{{.T "What has happened to it"}}</h2>
 <p class="waiting">{{.T "In the workshop, in stock and in the rental fleet, the newest first. Who and how much is on each page, for whoever may open it."}}</p>
+{{if .StoryNotNewest}}<p class="waiting">{{.T "This is further back in its story."}} <a href="?#story">{{.T "Back to the newest"}}</a></p>{{end}}
+{{if not .VehicleStory}}<p class="empty">{{.T "Nothing happened before that."}}</p>{{end}}
 <ul class="lines">
   {{range .VehicleStory}}
   <li><div class="row"><span>{{if .Link}}<a href="{{.Link}}">{{end}}{{if .Text}}{{$.T .Says .Text}}{{else}}{{$.T .Says}}{{end}}{{if .Link}}</a>{{end}}</span>
     <span class="waiting">{{$.Date ($.Local .At) "2 Jan 2006"}}</span></div></li>
   {{end}}
 </ul>
+{{if .StoryEarlier}}<p><a href="{{.StoryEarlier}}">{{.T "Show what happened before that"}}</a></p>{{end}}
 {{end}}
 
 <h2>{{.T "History"}}</h2>
