@@ -190,3 +190,167 @@ func StoryAcrossModules(story []StoryEntry) bool {
 	}
 	return false
 }
+
+// Where a vehicle stands now (#206), one dimension at a time and never as
+// one status: a car can be a customer's, in on a job and held for it, all at
+// once, and a single word for that would be wrong about two of the three.
+// Each dimension is read under the rule of the story's entries above -- the
+// owner's day and the workshop's job for everybody who may open the
+// vehicle, the stock for a role that may open a stock unit, the fleet and
+// its rentals for a role that hands rentals over -- and only what is so is
+// said. A dimension with nothing in it, or one the role may not read, has no
+// row, so that a row missing tells nobody anything. Money is not here yet.
+
+// Standing is one thing that is so about a vehicle now.
+type Standing struct {
+	// Which dimension, as a catalogue key: "Owner", "Workshop", ...
+	Dimension string
+	Module    access.Module
+	// What is so, as a catalogue key; with %s it takes Text.
+	Says string
+	Text string
+	// A state to show beside it, as a catalogue key, or "".
+	State string
+	// Since when, and until when: either may be zero. Open is a hold with
+	// no end set, such as a job's.
+	Since, Until time.Time
+	Open         bool
+	// Since is still to come: a rental booked, not begun.
+	Ahead bool
+	// Where it is read in full, or "" when there is nowhere or the module
+	// is switched off.
+	Link string
+}
+
+// The kinds of standing, what dimension each belongs to and what it says.
+var standingSays = map[string][2]string{
+	"owned":           {"Owner", "A customer owns it"},
+	"job":             {"Workshop", "In on job %s"},
+	"stock":           {"Car sales", "In the sales stock"},
+	"fleet":           {"Rental", "In the rental fleet as %s"},
+	"rented":          {"Rental", "Out on a rental"},
+	"booked":          {"Rental", "Booked for a rental next"},
+	"held_workshop":   {"Availability", "Held now for a workshop job"},
+	"held_rental":     {"Availability", "Held now for a rental"},
+	"held_service":    {"Availability", "Held now for a service"},
+	"held_test_drive": {"Availability", "Held now for a test drive"},
+	"held_delivery":   {"Availability", "Held now for a delivery"},
+}
+
+// StandingSentences is every sentence and dimension a standing can say, for
+// the catalogue's completeness test.
+func StandingSentences() []string {
+	out := []string{"Where it stands now", "since %s", "from %s", "until %s", "no end set"}
+	for _, s := range standingSays {
+		out = append(out, s[0], s[1])
+	}
+	return out
+}
+
+// The standing's sources: order, kind, since, until, text, state, where it
+// links, the row linked to. $1 is the vehicle, and one merged into it
+// counts as it. $2 is the kinds of hold the role may be told of.
+const (
+	// A job has the vehicle for as long as the database holds it for the
+	// job (0073): until the job is closed, cancelled or declined, which is
+	// later than the work being done -- a car invoiced and not yet
+	// collected is still in. A correction of an old job never had it.
+	jobHoldsVehicle = `w.state NOT IN ('closed', 'cancelled', 'declined') AND w.corrects_work_order_id IS NULL`
+	standingCore    = `
+		SELECT 1, 'owned', o.owned_from, NULL::timestamptz, '', '', '', ''
+		FROM vehicle_ownership o WHERE o.owned_to IS NULL AND o.vehicle_id IN ` + storyVehicles + `
+		UNION ALL
+		SELECT 2, 'job', w.opened_at, NULL, '#' || w.number, w.state, 'job', w.id::text
+		FROM work_orders w WHERE ` + jobHoldsVehicle + ` AND w.vehicle_id IN ` + storyVehicles + `
+		UNION ALL
+		SELECT 5, 'held_' || k.kind, lower(k.period), CASE WHEN upper_inf(k.period) THEN NULL ELSE upper(k.period) END, '', '', '', ''
+		FROM resource_blocks k JOIN resources r ON r.id = k.resource_id
+		WHERE r.vehicle_id IN ` + storyVehicles + ` AND k.kind = ANY($2) AND k.period @> clock_timestamp()
+		  AND (k.status = 'confirmed' OR (k.status = 'held' AND k.expires_at > clock_timestamp()))`
+	standingStock = `
+		SELECT 3, 'stock', u.opened_at, NULL, '', u.status, 'stock', u.id::text
+		FROM stock_units u WHERE u.closed_at IS NULL AND u.vehicle_id IN ` + storyVehicles
+	standingRental = `
+		SELECT 4, 'fleet', m.joined_at, NULL, ru.fleet_number, '', 'unit', ru.id::text
+		FROM fleet_memberships m JOIN rental_units ru ON ru.id = m.unit_id
+		WHERE m.left_at IS NULL AND m.vehicle_id IN ` + storyVehicles + `
+		UNION ALL
+		SELECT 4, 'rented', NULL, b.ends_at, '', '', 'booking', b.id::text
+		FROM rental_bookings b JOIN resource_blocks k ON k.id = b.block_id
+		JOIN rental_units ru ON ru.id = b.unit_id JOIN resources r ON r.id = ru.resource_id
+		WHERE r.vehicle_id IN ` + storyVehicles + ` AND ` + rentalState + ` = 'checked_out'
+		UNION ALL
+		(SELECT 4, 'booked', b.starts_at, b.ends_at, '', '', 'booking', b.id::text
+		 FROM rental_bookings b JOIN resource_blocks k ON k.id = b.block_id
+		 JOIN rental_units ru ON ru.id = b.unit_id JOIN resources r ON r.id = ru.resource_id
+		 WHERE r.vehicle_id IN ` + storyVehicles + ` AND b.starts_at > clock_timestamp() AND ` + rentalState + ` = 'confirmed'
+		 ORDER BY b.starts_at LIMIT 1)`
+)
+
+// VehicleStanding reads where a vehicle stands now, a dimension at a time.
+// Every role may ask; what each is told is the story's rule, dimension by
+// dimension, and with a module switched off what is so stays and its link
+// goes.
+func VehicleStanding(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, vehicleID string) ([]Standing, error) {
+	if !looksLikeUUID(vehicleID) {
+		return nil, ErrNotFound
+	}
+	sources := []string{standingCore}
+	holds := []string{"workshop"}
+	if scope.Role.BuysVehicles() || scope.Role.SellsVehicles() {
+		sources = append(sources, standingStock)
+	}
+	if scope.Role.SellsVehicles() {
+		holds = append(holds, "test_drive", "delivery")
+	}
+	if scope.Role.HandsOverRentals() {
+		sources = append(sources, standingRental)
+		holds = append(holds, "rental", "service")
+	}
+	var out []Standing
+	err := database.InScope(ctx, pool, scope, func(ctx context.Context, tx pgx.Tx) error {
+		rows, err := tx.Query(ctx, strings.Join(sources, " UNION ALL ")+` ORDER BY 1, 3 NULLS LAST, 2`, vehicleID, holds)
+		if err != nil {
+			return fmt.Errorf("read where the vehicle stands: %w", err)
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var order int
+			var kind, state, link, id string
+			var since, until *time.Time
+			var s Standing
+			if err := rows.Scan(&order, &kind, &since, &until, &s.Text, &state, &link, &id); err != nil {
+				return err
+			}
+			says, ok := standingSays[kind]
+			if !ok {
+				continue
+			}
+			s.Dimension, s.Says = says[0], says[1]
+			switch kind {
+			case "job":
+				s.Module, s.State = access.Workshop, State(state).Label()
+			case "stock":
+				s.Module, s.State = access.Dealer, StockStatus(state).Label()
+			case "fleet", "rented", "booked":
+				s.Module = access.Rental
+			}
+			if since != nil {
+				s.Since = *since
+			}
+			if until != nil {
+				s.Until = *until
+			}
+			s.Open = strings.HasPrefix(kind, "held_") && until == nil
+			if kind == "booked" {
+				s.Ahead, s.Until = true, time.Time{}
+			}
+			if link != "" && scope.Uses(s.Module) {
+				s.Link = storyLinks[link] + id
+			}
+			out = append(out, s)
+		}
+		return rows.Err()
+	})
+	return out, err
+}

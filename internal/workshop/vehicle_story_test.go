@@ -180,3 +180,171 @@ func TestAVehiclesStoryHasItsPlatesItsOwnersDaysAndItsOdometer(t *testing.T) {
 		}
 	}
 }
+
+func standingOf(t *testing.T, pool *pgxpool.Pool, s access.Scope, vehicle string) []workshop.Standing {
+	t.Helper()
+	got, err := workshop.VehicleStanding(context.Background(), pool, s, vehicle)
+	if err != nil {
+		t.Fatalf("%s: %v", s.Role, err)
+	}
+	return got
+}
+
+func says(standing []workshop.Standing) string {
+	var out []string
+	for _, s := range standing {
+		out = append(out, s.Dimension+": "+s.Says)
+	}
+	return strings.Join(out, " | ")
+}
+
+// Where a vehicle stands now is said a dimension at a time (#206): a car in
+// stock with an open job on it is both, and held for the job besides. The
+// stock is for a role that may open a stock unit; a technician and the
+// rental desk are told of the job and the hold for it, and nothing says
+// there was more. With Dealer switched off the stock row stays and its link
+// goes. A finished job is no longer where the car stands.
+func TestWhereAVehicleStandsIsSaidADimensionAtATimeToWhoeverMayReadEach(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	p := boughtCar(t, pool)
+	moveStock(t, pool, p.StockUnitID, workshop.StockForSale)
+	var job string
+	if err := pool.QueryRow(ctx, `INSERT INTO work_orders (shop_id, number, vehicle_id, customer_id, complaint, state)
+		VALUES ($1, 42, $2, '44444444-4444-4444-4444-444444444444', 'Rekond', 'in_progress') RETURNING id`, shopID, p.VehicleID).Scan(&job); err != nil {
+		t.Fatal(err)
+	}
+	// The job holds the car from when it was opened, with no end: the
+	// database made that hold when the job was (0073).
+
+	all := standingOf(t, pool, everything(owner()), p.VehicleID)
+	want := "Workshop: In on job %s | Car sales: In the sales stock | Availability: Held now for a workshop job"
+	if says(all) != want {
+		t.Fatalf("the owner is told\n%s\nwant\n%s", says(all), want)
+	}
+	for _, s := range all {
+		switch s.Dimension {
+		case "Workshop":
+			if s.Text != "#42" || s.State != workshop.State("in_progress").Label() || s.Link != "/jobs/"+job || s.Since.IsZero() {
+				t.Errorf("the job's row: %+v", s)
+			}
+		case "Car sales":
+			if s.State != workshop.StockForSale.Label() || s.Link != "/cars/stock/"+p.StockUnitID {
+				t.Errorf("the stock's row: %+v", s)
+			}
+		case "Availability":
+			if !s.Open || !s.Until.IsZero() || s.Link != "" {
+				t.Errorf("the hold's row: %+v", s)
+			}
+		}
+	}
+	for _, s := range []access.Scope{sales(), buyerScope()} {
+		if got := says(standingOf(t, pool, s, p.VehicleID)); !strings.Contains(got, "In the sales stock") {
+			t.Errorf("%s is not told the car is in stock: %s", s.Role, got)
+		}
+	}
+	for _, s := range []access.Scope{everything(technician()), rentalDesk()} {
+		got := says(standingOf(t, pool, s, p.VehicleID))
+		if got != "Workshop: In on job %s | Availability: Held now for a workshop job" {
+			t.Errorf("%s is told %q", s.Role, got)
+		}
+	}
+
+	off := owner()
+	off.Modules = []access.Module{access.Workshop}
+	for _, s := range standingOf(t, pool, off, p.VehicleID) {
+		if (s.Module == access.Dealer) != (s.Link == "" && s.Dimension != "Availability") {
+			t.Errorf("with Dealer off, %q links to %q", s.Says, s.Link)
+		}
+	}
+
+	// Invoiced and not yet collected, the car is still in and still held.
+	if _, err := pool.Exec(ctx, `UPDATE work_orders SET state = 'invoiced' WHERE id = $1`, job); err != nil {
+		t.Fatal(err)
+	}
+	if got := says(standingOf(t, pool, everything(technician()), p.VehicleID)); got != "Workshop: In on job %s | Availability: Held now for a workshop job" {
+		t.Errorf("with the job invoiced a technician is told %q", got)
+	}
+	// Closed, which releases its hold: neither is where it stands.
+	if _, err := pool.Exec(ctx, `UPDATE work_orders SET state = 'closed' WHERE id = $1`, job); err != nil {
+		t.Fatal(err)
+	}
+	if got := says(standingOf(t, pool, everything(owner()), p.VehicleID)); got != "Car sales: In the sales stock" {
+		t.Errorf("after the job the owner is told %q", got)
+	}
+	if got := standingOf(t, pool, everything(technician()), p.VehicleID); len(got) != 0 {
+		t.Errorf("after the job a technician is told %+v", got)
+	}
+}
+
+// A van out on a rental: the rental desk is told it is in the fleet, out,
+// when it is due back and that it is held for the rental. A salesperson and
+// a technician are told none of it -- not the fleet, not the rental, and not
+// that anything holds the van.
+func TestARentedVansStandingIsForWhoeverHandsRentalsOver(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	v, booking, _ := checkedOut(t, pool)
+	var vehicle string
+	if err := pool.QueryRow(ctx, `SELECT r.vehicle_id::text FROM rental_units u JOIN resources r ON r.id = u.resource_id WHERE u.id = $1`, v.unit).Scan(&vehicle); err != nil {
+		t.Fatal(err)
+	}
+	// The fixture's van has an owner on record like any seeded vehicle;
+	// that row is Core's and every role's, and is not what is asked here.
+	rental := func(s access.Scope) []workshop.Standing {
+		var out []workshop.Standing
+		for _, row := range standingOf(t, pool, s, vehicle) {
+			if row.Dimension != "Owner" {
+				out = append(out, row)
+			}
+		}
+		return out
+	}
+	got := rental(rentalDesk())
+	if want := "Rental: In the rental fleet as %s | Rental: Out on a rental | Availability: Held now for a rental"; says(got) != want {
+		t.Fatalf("the rental desk is told\n%s\nwant\n%s", says(got), want)
+	}
+	for _, s := range got {
+		switch s.Says {
+		case "In the rental fleet as %s":
+			if s.Text == "" || s.Link != "/rental/units/"+v.unit {
+				t.Errorf("the fleet's row: %+v", s)
+			}
+		case "Out on a rental":
+			if s.Until.IsZero() || s.Link != "/rental/bookings/"+booking {
+				t.Errorf("the rental's row: %+v", s)
+			}
+		case "Held now for a rental":
+			if s.Until.IsZero() || s.Open {
+				t.Errorf("the hold's row: %+v", s)
+			}
+		}
+	}
+	for _, s := range []access.Scope{sales(), everything(technician())} {
+		if got := rental(s); len(got) != 0 {
+			t.Errorf("%s is told %s", s.Role, says(got))
+		}
+	}
+}
+
+// A customer's car with nothing open on it stands in one dimension: it has
+// an owner, and since when. Never who: the name is the vehicle's own field,
+// for a role that may see it.
+func TestACustomersCarStandsWithItsOwnerAndTheRowNamesNobody(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	var vehicle string
+	if err := pool.QueryRow(ctx, `INSERT INTO vehicles (shop_id, make, model) VALUES ($1, 'Saab', '9-5') RETURNING id`, shopID).Scan(&vehicle); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, `INSERT INTO vehicle_ownership (shop_id, vehicle_id, customer_id, owned_from)
+		VALUES ($1, $2, '44444444-4444-4444-4444-444444444444', now() - interval '30 days')`, shopID, vehicle); err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []access.Scope{everything(owner()), everything(technician()), sales(), rentalDesk()} {
+		got := standingOf(t, pool, s, vehicle)
+		if len(got) != 1 || got[0].Says != "A customer owns it" || got[0].Since.IsZero() || got[0].Text != "" || got[0].Link != "" {
+			t.Errorf("%s is told %+v", s.Role, got)
+		}
+	}
+}

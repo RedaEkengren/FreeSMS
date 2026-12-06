@@ -75,13 +75,19 @@ func (s *Server) handleVehicle(w http.ResponseWriter, r *http.Request) {
 	if !workshop.StoryAcrossModules(story) {
 		story = nil
 	}
+	// Where it stands now, a dimension at a time, under the same rule.
+	standing, err := workshop.VehicleStanding(r.Context(), s.pool, session.Scope, vehicle.ID)
+	if err != nil {
+		s.log.Error("read where the vehicle stands", "error", err)
+	}
 	s.render(w, r, http.StatusOK, "vehicle", pageData{
-		Title:          vehicle.Describe(),
-		Session:        session,
-		Vehicle:        vehicle,
-		VehicleChanges: changes,
-		StockUnits:     units,
-		VehicleStory:   story,
+		Title:           vehicle.Describe(),
+		Session:         session,
+		Vehicle:         vehicle,
+		VehicleChanges:  changes,
+		StockUnits:      units,
+		VehicleStory:    story,
+		VehicleStanding: standing,
 	})
 }
 

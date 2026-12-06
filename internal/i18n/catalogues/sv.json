@@ -9887,6 +9887,21 @@
     "a conversation hangs on a job, a vehicle, a car in stock or a rental booking": {"other": "ett samtal hör till ett jobb, ett fordon, en bil i lager eller en hyresbokning"},
     "only somebody who works here can be mentioned": {"other": "bara den som arbetar här kan nämnas"},
     "only the one who wrote a message can change it, and only its newest version": {"other": "bara den som skrev ett meddelande kan ändra det, och bara dess senaste version"},
-    "A courtesy car is still out with the customer: %s": {"other": "En lånebil är fortfarande ute hos kunden: %s"}
+    "A courtesy car is still out with the customer: %s": {"other": "En lånebil är fortfarande ute hos kunden: %s"},
+    "Where it stands now": {"other": "Var den står just nu"},
+    "since %s": {"other": "sedan %s"},
+    "from %s": {"other": "från %s"},
+    "no end set": {"other": "utan satt slut"},
+    "Availability": {"other": "Tillgänglighet"},
+    "A customer owns it": {"other": "En kund äger den"},
+    "In on job %s": {"other": "Inne på jobb %s"},
+    "In the sales stock": {"other": "I lagret"},
+    "In the rental fleet as %s": {"other": "I hyrflottan som %s"},
+    "Booked for a rental next": {"other": "Bokad för en hyra härnäst"},
+    "Held now for a workshop job": {"other": "Upptagen just nu av ett verkstadsjobb"},
+    "Held now for a rental": {"other": "Upptagen just nu av en hyra"},
+    "Held now for a service": {"other": "Upptagen just nu av en service"},
+    "Held now for a test drive": {"other": "Upptagen just nu av en provkörning"},
+    "Held now for a delivery": {"other": "Upptagen just nu av en leverans"}
   }
 }

@@ -303,6 +303,8 @@ type pageData struct {
 	// What has happened to the vehicle across the modules (#206), when any
 	// of it was outside the workshop.
 	VehicleStory []workshop.StoryEntry
+	// Where the vehicle stands now, a dimension at a time (#206).
+	VehicleStanding []workshop.Standing
 	// What a car-sales page shows (handlers_dealer.go).
 	Dealer *dealerData
 	// One car in stock (handlers_carunit.go).
