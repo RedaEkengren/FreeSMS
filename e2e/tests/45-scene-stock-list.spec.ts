@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { owner, signIn, signOut } from './helpers';
+import { owner, signIn, signOut, shopClock } from './helpers';
 
 // A car bought for resale lands on the stock list with its days in stock, and
 // the owner, who may see what cars cost, reads the stock value above the list,
@@ -20,9 +20,10 @@ test('a car bought for resale is on the stock list with its days and value', asy
   await page.fill('input[name=odometer]', '123456');
   await page.fill('input[name=seller_name]', 'Sven Säljare');
   await page.locator('select[name=seller_type]').selectOption({ index: 1 });
-  const today = new Date();
-  const p = (n: number) => String(n).padStart(2, '0');
-  await page.fill('input[name=purchased_on]', `${today.getFullYear()}-${p(today.getMonth() + 1)}-${p(today.getDate())}`);
+  // Bought today, by the shop's calendar and not this machine's: just after
+  // midnight in Stockholm a runner on UTC is still on yesterday, and the car
+  // would have been a day in stock already.
+  await page.fill('input[name=purchased_on]', (await shopClock(page, 0)).slice(0, 10));
   await page.fill('input[name=price]', '85000');
   await page.getByRole('button', { name: 'Record the purchase' }).click();
 
