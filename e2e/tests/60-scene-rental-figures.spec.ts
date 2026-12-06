@@ -30,10 +30,16 @@ test('the rental figures show what each unit earned, to whoever runs the shop', 
 
 test('the start page tells the owner how many rental units stand still now, and only while they do', async ({ page }) => {
   const card = /rental units? off the road now, for the workshop or a service/;
-  // Nothing in the fleet stands still: no such card.
+  // How many the card says, 0 when it is not there: another unit of the
+  // fleet may be in for a job or a service already.
+  const still = async () => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'What to do now' }).or(page.locator('#live-home'))).not.toHaveCount(0);
+    const shown = page.locator('section.home-business li.figure', { hasText: card });
+    return (await shown.count()) ? parseInt(await shown.innerText(), 10) : 0;
+  };
   await signIn(page, owner);
-  await page.goto('/');
-  await expect(page.getByText(card)).toHaveCount(0);
+  const before = await still();
   await signOut(page);
 
   // The front desk takes the trailer in for a job. That holds it.
@@ -46,23 +52,23 @@ test('the start page tells the owner how many rental units stand still now, and 
   const job = page.url();
   // The front desk does not run the shop, and is not shown the figure.
   await page.goto('/');
+  await expect(page.locator('#live-home')).toHaveCount(1);
   await expect(page.getByText(card)).toHaveCount(0);
   await signOut(page);
 
-  // The owner is: one unit, with the way to the figures.
+  // The owner is: one unit more, with the way to the figures.
   await signIn(page, owner);
-  await page.goto('/');
+  expect(await still()).toBe(before + 1);
   const shown = page.locator('section.home-business').getByRole('link', { name: card });
-  await expect(shown).toHaveText('1 rental unit off the road now, for the workshop or a service');
+  await expect(shown).toHaveText(new RegExp(`^${before + 1} rental units? off the road now, for the workshop or a service$`));
   await shown.click();
   await expect(page).toHaveURL(/\/rental\/figures/);
   await expect(page.getByRole('heading', { name: 'Rental figures' })).toBeVisible();
 
   // The job is cancelled, nothing having been done: the trailer is free
-  // again and the card is gone.
+  // again and no longer counted.
   await page.goto(job);
   await page.getByRole('button', { name: 'Cancel it' }).click();
   await expect(page.getByText('Cancelled').first()).toBeVisible();
-  await page.goto('/');
-  await expect(page.getByText(card)).toHaveCount(0);
+  expect(await still()).toBe(before);
 });
