@@ -9,6 +9,16 @@
   {{if .Vehicle.OwnerName}}<dt>{{.T "Owner"}}</dt><dd>{{if .Vehicle.OwnerID}}<a href="/customers/{{.Vehicle.OwnerID}}">{{.Vehicle.OwnerName}}</a>{{else}}{{.Vehicle.OwnerName}}{{end}}</dd>{{end}}
 </dl>
 
+{{if .VehicleStanding}}
+<h2>{{.T "Where it stands now"}}</h2>
+<ul class="lines standing">
+  {{range .VehicleStanding}}
+  <li><div class="row"><span><span class="tag">{{$.T .Dimension}}</span> {{if .Link}}<a href="{{.Link}}">{{end}}{{if .Text}}{{$.T .Says .Text}}{{else}}{{$.T .Says}}{{end}}{{if .Link}}</a>{{end}}{{if .State}} <span class="tag running">{{$.T .State}}</span>{{end}}</span>
+    <span class="waiting">{{if not .Since.IsZero}}{{if .Ahead}}{{$.T "from %s" ($.Date ($.Local .Since) "2 Jan 2006 15:04")}}{{else}}{{$.T "since %s" ($.Date ($.Local .Since) "2 Jan 2006")}}{{end}}{{end}}{{if not .Until.IsZero}}{{if not .Since.IsZero}} &middot; {{end}}{{$.T "until %s" ($.Date ($.Local .Until) "2 Jan 2006 15:04")}}{{else if .Open}} &middot; {{$.T "no end set"}}{{end}}</span></div></li>
+  {{end}}
+</ul>
+{{end}}
+
 {{if .Vehicle.MergedInto}}
 <p class="waiting"><span class="tag warranty">{{.T "merged"}}</span> {{.T "This vehicle was found to be the same as another."}}
   <a href="/vehicles/{{.Vehicle.MergedInto}}">{{.T "Open the one it became"}}</a></p>

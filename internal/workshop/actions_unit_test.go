@@ -129,7 +129,7 @@ func TestEveryStorySentenceIsInSwedishAndAnEntryCarriesNoPersonOrPrice(t *testin
 		t.Fatal(err)
 	}
 	sv := cats.Messages("sv")
-	for _, says := range StorySentences() {
+	for _, says := range append(StorySentences(), StandingSentences()...) {
 		if _, ok := sv[says]; !ok {
 			t.Errorf("the story's %q has no Swedish sentence", says)
 		}
