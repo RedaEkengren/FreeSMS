@@ -8428,6 +8428,7 @@
     "%d rental out past its return": {"one": "%d hyra är försenad", "other": "%d hyror är försenade"},
     "%d rental with damage nobody has assessed": {"one": "%d hyra har skada som ingen bedömt", "other": "%d hyror har skada som ingen bedömt"},
     "%d rental unit out now": {"one": "%d hyresenhet är ute nu", "other": "%d hyresenheter är ute nu"},
+    "%d rental unit off the road now, for the workshop or a service": {"one": "%d hyresenhet står stilla nu, för verkstad eller service", "other": "%d hyresenheter står stilla nu, för verkstad eller service"},
     "Rental invoiced this month, before VAT": {"other": "Fakturerad uthyrning i månaden, före moms"},
     "Change the booking": {"other": "Ändra bokningen"},
     "Out with the renter": {"other": "Utlämnad"},

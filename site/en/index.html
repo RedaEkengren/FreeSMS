@@ -2221,7 +2221,7 @@
 <article class="scene" id="rnt-10">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 010</span><span class="scene-group">The money</span></header>
   <h3>What each unit actually earns</h3>
-  <p class="lede">By month and by unit: how many hours it was available, how many it was rented, the utilisation, the downtime and the revenue before VAT. Rented is counted from the actual check-out to the check-in, not from the booking, and the rent is spread over the days it was out. What is not rental revenue is kept out and said plainly: congestion tax and fines passed on, damage compensation and deposits. The same figures are summed by category. Only whoever runs the shop can reach the page.</p>
+  <p class="lede">By month and by unit: how many hours it was available, how many it was rented, the utilisation, the downtime and the revenue before VAT. Rented is counted from the actual check-out to the check-in, not from the booking, and the rent is spread over the days it was out. What is not rental revenue is kept out and said plainly: congestion tax and fines passed on, damage compensation and deposits. The same figures are summed by category. Only whoever runs the shop can reach the page. The owner's start page says how many units stand still right now, for the workshop or a service, and only while they do.</p>
 
   <div class="an-wrap" data-loop="24" data-still="14">
     <div class="an-canvas" role="img" aria-label="Animation: the figures show what a trailer earned before VAT, by unit and by category. A deposit and congestion tax do not count as revenue. A technician cannot reach the page.">
@@ -2239,6 +2239,7 @@
               <div class="cl-qrow an-fade" data-t="9"><span>Utilisation</span><span class="rd-tag">61.3 %</span></div>
               <div class="cl-qrow an-fade" data-t="11"><span>Deposit</span><span class="rd-tag rd-risk">&times;</span></div>
               <div class="cl-qrow an-fade" data-t="12.5"><span>Congestion tax</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="14"><span>Start page &middot; 1 rental unit off the road now, for the workshop or a service</span></div>
             </div>            <div class="an-fade an-off" data-t="16">
               <div class="wf-h">Rental figures &middot; Technician</div>
               <div class="cl-qrow an-fade an-off" data-t="17.5"><span>S1 &middot; Revenue, net</span><span class="rd-tag rd-risk">&times;</span></div>
@@ -2248,11 +2249,11 @@
       </div>
 
       <div class="an-cap an-off" data-t="0.3,7.8">The invoice of 1,000 kronor with VAT is 800 kronor of revenue, on the unit and on its category.</div>
-      <div class="an-cap" data-t="8,15.8">Utilisation is counted on actual time out. A deposit and congestion tax passed on are not rental revenue.</div>
+      <div class="an-cap" data-t="8,15.8">Utilisation is counted on actual time out. A deposit and congestion tax are not rental revenue. The start page says what stands still now.</div>
       <div class="an-cap an-off" data-t="16,23.6">A technician has no such page. The figures are fetched only for whoever runs the shop.</div>
     </div>
   </div>
-  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: after the trailer has been rented out and invoiced the figures show 800 kronor of revenue on the unit and its category, and a technician cannot reach the page &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">read the test</a>. Units, percentages and amounts are <span class="wf-example">examples</span>.</p>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: after the trailer has been rented out and invoiced the figures show 800 kronor of revenue on the unit and its category, and a technician cannot reach the page &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">read the test</a>. When the trailer is taken in for a workshop job the owner's start page shows it as a unit standing still, the front desk's does not, and it is gone when the job is cancelled &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">read the test</a>. Units, percentages and amounts are <span class="wf-example">examples</span>.</p>
 </article>
 
 <article class="scene" id="rnt-11">

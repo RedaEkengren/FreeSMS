@@ -2221,7 +2221,7 @@
 <article class="scene" id="hyr-10">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 010</span><span class="scene-group">Pengarna</span></header>
   <h3>Vad varje enhet faktiskt ger</h3>
-  <p class="lede">Per månad och per enhet: hur många timmar den var tillgänglig, hur många den var uthyrd, beläggningen, stilleståndet och intäkten före moms. Uthyrd räknas från den verkliga utlämningen till återlämningen, inte från bokningen, och hyran fördelas över dagarna den var ute. Det som inte är hyresintäkt hålls utanför och sägs rakt ut: vidarefakturerad trängselskatt och böter, skadeersättning och depositioner. Samma siffror summeras per kategori. Bara den som driver verksamheten kommer åt sidan.</p>
+  <p class="lede">Per månad och per enhet: hur många timmar den var tillgänglig, hur många den var uthyrd, beläggningen, stilleståndet och intäkten före moms. Uthyrd räknas från den verkliga utlämningen till återlämningen, inte från bokningen, och hyran fördelas över dagarna den var ute. Det som inte är hyresintäkt hålls utanför och sägs rakt ut: vidarefakturerad trängselskatt och böter, skadeersättning och depositioner. Samma siffror summeras per kategori. Bara den som driver verksamheten kommer åt sidan. På ägarens startsida står hur många enheter som står stilla just nu, för verkstad eller service, och bara så länge de gör det.</p>
 
   <div class="an-wrap" data-loop="24" data-still="14">
     <div class="an-canvas" role="img" aria-label="Animering: siffrorna visar vad ett släp gav före moms, per enhet och per kategori. Deposition och trängselskatt räknas inte som intäkt. En tekniker kommer inte åt sidan.">
@@ -2239,6 +2239,7 @@
               <div class="cl-qrow an-fade" data-t="9"><span>Beläggning</span><span class="rd-tag">61,3 %</span></div>
               <div class="cl-qrow an-fade" data-t="11"><span>Deposition</span><span class="rd-tag rd-risk">&times;</span></div>
               <div class="cl-qrow an-fade" data-t="12.5"><span>Trängselskatt</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="14"><span>Startsidan &middot; 1 hyresenhet står stilla nu, för verkstad eller service</span></div>
             </div>            <div class="an-fade an-off" data-t="16">
               <div class="wf-h">Uthyrningens siffror &middot; Mekaniker</div>
               <div class="cl-qrow an-fade an-off" data-t="17.5"><span>S1 &middot; Intäkt, exklusive moms</span><span class="rd-tag rd-risk">&times;</span></div>
@@ -2248,11 +2249,11 @@
       </div>
 
       <div class="an-cap an-off" data-t="0.3,7.8">Fakturan på 1 000 kronor med moms är 800 kronor i intäkt, på enheten och på dess kategori.</div>
-      <div class="an-cap" data-t="8,15.8">Beläggningen räknas på verklig tid ute. Deposition och vidarefakturerad trängselskatt är inte hyresintäkt.</div>
+      <div class="an-cap" data-t="8,15.8">Beläggningen räknas på verklig tid ute. Deposition och trängselskatt är inte hyresintäkt. Startsidan säger vad som står stilla nu.</div>
       <div class="an-cap an-off" data-t="16,23.6">En tekniker har ingen sådan sida. Siffrorna hämtas bara åt den som driver verksamheten.</div>
     </div>
   </div>
-  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: efter att släpet hyrts ut och fakturerats visar siffrorna 800 kronor i intäkt på enheten och dess kategori, och en tekniker kommer inte åt sidan &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">läs testet</a>. Enheter, procent och belopp är <span class="wf-example">exempel</span>.</p>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: efter att släpet hyrts ut och fakturerats visar siffrorna 800 kronor i intäkt på enheten och dess kategori, och en tekniker kommer inte åt sidan &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">läs testet</a>. När släpet tas in på ett verkstadsjobb står det på ägarens startsida som en enhet som står stilla, inte på receptionens, och det försvinner när jobbet avbryts &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/60-scene-rental-figures.spec.ts">läs testet</a>. Enheter, procent och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
 <article class="scene" id="hyr-11">

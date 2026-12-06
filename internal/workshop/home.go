@@ -119,6 +119,8 @@ var cardSources = []CardSource{
 		May: access.Roles.HandsOverRentals, RentalWhere: rentalDamageToAssess},
 	{Module: access.Rental, Kind: CardInformation, Title: "%d rental unit out now", Link: "/rental",
 		May: access.Roles.RunsTheShop, RentalWhere: rentalOutNow},
+	{Module: access.Rental, Kind: CardInformation, Title: "%d rental unit off the road now, for the workshop or a service", Link: "/rental/figures",
+		May: access.Roles.RunsTheShop, Read: rentalUnitsDownNow},
 	{Module: access.Rental, Kind: CardInformation, Title: "Rental invoiced this month, before VAT", Link: "/rental",
 		May: access.Roles.RunsTheShop, Read: rentalInvoicedThisMonth, Money: true},
 }

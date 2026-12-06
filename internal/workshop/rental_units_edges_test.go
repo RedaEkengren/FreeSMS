@@ -327,3 +327,85 @@ func TestTheOwnersHomePageCountsTheUnitsOutNow(t *testing.T) {
 		t.Errorf("units out now: %d; cards %+v", found, home.Information)
 	}
 }
+
+// A unit held by a workshop job or a service right now is counted as off
+// the road for the owner, with the figures page's own meaning of downtime:
+// not a block that is over, not one only held, not a rental, and not a unit
+// that has left the fleet. Nobody else is shown it.
+func TestTheOwnersHomePageCountsTheUnitsOffTheRoadNow(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	const title = "%d rental unit off the road now, for the workshop or a service"
+	down := func(s access.Scope) (int, bool) {
+		t.Helper()
+		home, errs := workshop.HomeFor(ctx, pool, s)
+		if len(errs) > 0 {
+			t.Fatal(errs)
+		}
+		for _, c := range append(append([]workshop.Card{}, home.Actions...), home.Information...) {
+			if c.Title == title {
+				if c.Link != "/rental/figures" || c.Kind != workshop.CardInformation {
+					t.Errorf("the card: %+v", c)
+				}
+				return c.Count, true
+			}
+		}
+		return 0, false
+	}
+	a := rentableVan(t, pool)
+	other := func(registration, number string) rentable {
+		t.Helper()
+		unit := addUnit(t, pool, workshop.NewRentalUnit{Registration: registration, FleetNumber: number, Category: "Small van"})
+		if _, err := workshop.StartFleetMembership(ctx, pool, rentalDesk(), unit, time.Now().AddDate(-1, 0, 0), "bought", ""); err != nil {
+			t.Fatal(err)
+		}
+		u, err := workshop.RentalUnitByID(ctx, pool, rentalDesk(), unit)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return rentable{unit: unit, resource: u.ResourceID}
+	}
+	b, c := other("DWN 111", "V2"), other("DWN 222", "V3")
+	block := func(resource, kind, status, period string) {
+		t.Helper()
+		if _, err := pool.Exec(ctx, `
+			INSERT INTO resource_blocks (shop_id, resource_id, kind, status, period, request_key, expires_at)
+			VALUES ($1, $2, $3, $4, `+period+`, gen_random_uuid()::text,
+			        CASE WHEN $4 = 'held' THEN clock_timestamp() + interval '1 hour' END)`, shopID, resource, kind, status); err != nil {
+			t.Fatal(err)
+		}
+	}
+	const now, over = `tstzrange(clock_timestamp() - interval '1 hour', clock_timestamp() + interval '3 hours')`,
+		`tstzrange(clock_timestamp() - interval '3 days', clock_timestamp() - interval '2 days')`
+	if n, ok := down(rentalOwner()); ok {
+		t.Fatalf("nothing stands still, and the card says %d", n)
+	}
+	// What is not downtime now: a service that is over, one only held, and
+	// a rental.
+	block(a.resource, "service", "confirmed", over)
+	block(b.resource, "service", "held", now)
+	block(c.resource, "rental", "confirmed", now)
+	if n, ok := down(rentalOwner()); ok {
+		t.Fatalf("no unit is off the road, and the card says %d", n)
+	}
+	block(a.resource, "service", "confirmed", now)
+	if n, _ := down(rentalOwner()); n != 1 {
+		t.Fatalf("one unit at a service: the card says %d", n)
+	}
+	for _, s := range []access.Scope{rentalDesk(), technician(), advisor(), sales()} {
+		if _, ok := down(s); ok {
+			t.Errorf("%v was shown the units off the road", s.Role)
+		}
+	}
+	// Out of the fleet, it is no longer the fleet's downtime.
+	u, err := workshop.RentalUnitByID(ctx, pool, rentalDesk(), a.unit)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := workshop.EndFleetMembership(ctx, pool, rentalDesk(), u.Memberships[0].ID, time.Now(), "to_stock", ""); err != nil {
+		t.Fatal(err)
+	}
+	if n, ok := down(rentalOwner()); ok {
+		t.Errorf("the unit has left the fleet, and the card says %d", n)
+	}
+}
