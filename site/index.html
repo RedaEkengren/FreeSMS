@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">30 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flöden</span></a></li>
-    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">11 flöden</span></a></li>
+    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
   </nav>
@@ -3070,7 +3070,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i grunden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(11)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(12)</span></button>
       <div class="rail-list">
       <p class="rail-group">Komma igång</p>
       <ol>
@@ -3091,6 +3091,7 @@
         <li><a href="#grd-09"><span class="no">09</span>En bil, en historia</a></li>
         <li><a href="#grd-10"><span class="no">10</span>Samtal mellan kollegor</a></li>
         <li><a href="#grd-11"><span class="no">11</span>Avstämning mot banken</a></li>
+        <li><a href="#grd-12"><span class="no">12</span>En sökruta</a></li>
       </ol>
       </div>
     </nav>
@@ -3528,6 +3529,46 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en faktura betalas delvis kontant och resten via bank; bankbetalningen står som omatchad utan att kontanterna syns, en utdragsrad med samma belopp matchas mot den, en rad med annat belopp hittar ingen betalning, matchningen ångras, och ett utdrag som läses in två gånger registreras en gång &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/79-scene-reconcile.spec.ts">läs testet</a>. Belopp och referenser är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="grd-12">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 012</span><span class="scene-group">Över alla delar</span></header>
+  <h3>En sökruta, och bara det du får se</h3>
+  <p class="lede">En ruta söker i allt verkstaden, bilhandeln och uthyrningen har: registreringsnummer, också ett bilen bar förr, chassinummer, jobbnummer, affärsnummer, bokningsnummer och namn. Ett helt registreringsnummer går rakt till bilen, hur det än skrivs, för vid disken med telefonen i andra handen är en lista ett tryck i onödan. Ett namn ger en lista där varje träff säger vad den träffade på. Vad en roll inte får se finns inte i svaret alls: teknikerns ruta frågar inte efter namn, och ett namn som skrivs där hittar varken kunden eller kundens bilar.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: receptionen skriver ett registreringsnummer med mellanslag och små bokstäver och kommer rakt till bilen. Ett efternamn ger kunden och kundens två bilar. Teknikern skriver samma namn och får ingenting, men hittar jobbet på dess nummer.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Kundmottagning</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Sök</div>
+              <div class="wf-field"><span class="lbl">Registreringsnummer, chassinummer eller ett namn</span><span data-type="1,1.5">sqk 412</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="3.2">Sök</span>
+              <div class="an-muted an-fade" data-t="4.6">&rarr; SQK412 &middot; Verkstad</div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-field"><span class="lbl">Registreringsnummer, chassinummer eller ett namn</span><span data-type="8.6,1.2">Sökström</span></div>
+              <div class="cl-qrow an-fade" data-t="10.4"><span>Sixten Sökström</span><span class="rd-tag">kund</span></div>
+              <div class="cl-qrow an-fade" data-t="11.4"><span>SQK412 &middot; Sixten Sökström</span><span class="rd-tag">ägare</span></div>
+              <div class="cl-qrow an-fade" data-t="12.4"><span>SQL207 &middot; Sixten Sökström</span><span class="rd-tag">ägare</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="an-muted an-fade an-off" data-t="16.2">Mekaniker</div>
+              <div class="wf-field"><span class="lbl">Registreringsnummer, chassinummer</span><span data-type="16.8,1.2">Sökström</span></div>
+              <div class="an-muted an-fade an-off" data-t="18.8">Inget matchade “Sökström”.</div>
+              <div class="cl-qrow an-fade an-off" data-t="20.6"><span>#214 &middot; SQK412</span><span class="rd-tag pass">jobbnummer</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Ett helt registreringsnummer är bilen. Ingen lista att välja ur, och det spelar ingen roll hur det skrivs.</div>
+      <div class="an-cap" data-t="8,15.8">Ett namn ger kunden och kundens bilar, och varje träff säger vad den träffade på.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Teknikern får ingenting på namnet: inte kunden, inte bilarna. Jobbets nummer hittar jobbet.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: receptionen öppnar två jobb åt samma kund, kommer rakt till bilen på dess registreringsnummer, också skrivet med mellanslag och små bokstäver, och får kunden och båda bilarna på efternamnet; teknikern hittar bilen på numret och jobbet på jobbnumret, och får ingenting alls på kundens namn &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/83-scene-search.spec.ts">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
