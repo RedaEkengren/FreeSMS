@@ -47,7 +47,7 @@
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">31 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flöden</span></a></li>
-    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
+    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">13 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
   </nav>
@@ -3104,7 +3104,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i grunden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(12)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(13)</span></button>
       <div class="rail-list">
       <p class="rail-group">Komma igång</p>
       <ol>
@@ -3126,6 +3126,7 @@
         <li><a href="#grd-10"><span class="no">10</span>Samtal mellan kollegor</a></li>
         <li><a href="#grd-11"><span class="no">11</span>Avstämning mot banken</a></li>
         <li><a href="#grd-12"><span class="no">12</span>En sökruta</a></li>
+        <li><a href="#grd-13"><span class="no">13</span>Hjälpen i produkten</a></li>
       </ol>
       </div>
     </nav>
@@ -3603,6 +3604,51 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: receptionen öppnar två jobb åt samma kund, kommer rakt till bilen på dess registreringsnummer, också skrivet med mellanslag och små bokstäver, och får kunden och båda bilarna på efternamnet; teknikern hittar bilen på numret och jobbet på jobbnumret, och får ingenting alls på kundens namn &ndash; <a href="{{test "e2e/tests/83-scene-search.spec.ts" "one search box finds a car, a job and a customer, and for a technician never a name"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="grd-13">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 013</span><span class="scene-group">Över alla delar</span></header>
+  <h3>Hjälpen finns i produkten, för det du arbetar med</h3>
+  <p class="lede">Hjälpen är en sida i produkten, på ditt språk, och den öppnar på den del du arbetar i: disken, verkstaden, ägaren, bilförsäljningen eller uthyrningen. Varje del är sex steg i den ordning arbetet görs. Delarna för bilförsäljning och uthyrning finns bara i en verksamhet som har dem påslagna och för den som arbetar där. För alla andra finns de inte, varken som länk eller som sida. Vad som fungerar utan uppkoppling står på varje del.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ägaren i en verksamhet som både säljer bilar och hyr ut ser hjälpens fem delar. Delen för uthyrning är sex steg från flottan till fakturan. En tekniker ser verkstadens del och har varken delen för bilförsäljning eller den för uthyrning.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Help"}}</div>
+              <div class="cl-qrow an-fade" data-t="1.2"><span>{{t "At the counter"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="2"><span>{{t "In the workshop"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="2.8"><span>{{t "For the owner"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="3.8"><span>{{t "Selling cars"}}</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="cl-qrow an-fade" data-t="4.8"><span>{{t "Renting out"}}</span><span class="rd-tag pass">&#10003;</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Renting out"}}</div>
+              <div class="cl-qrow an-fade" data-t="8.8"><span>1 &middot; {{t "Put a unit in the fleet"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="9.8"><span>2 &middot; {{t "Book it"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10.8"><span>3 &middot; {{t "See what is missing before handover"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="11.8"><span>4 &middot; {{t "Check it out"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12.8"><span>5 &middot; {{t "Check it in"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="13.8"><span>6 &middot; {{t "Invoice the rental"}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="an-muted an-fade" data-t="16.2">{{role "technician"}}</div>
+              <div class="wf-h">{{t "In the workshop"}}</div>
+              <div class="cl-qrow an-fade" data-t="18.2"><span>{{t "Selling cars"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="19.6"><span>{{t "Renting out"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Fem delar när verksamheten har allt påslaget. Ägaren erbjuds alla.</div>
+      <div class="an-cap" data-t="8,15.8">Uthyrningen i sex steg, i den ordning de görs: från flottan till fakturan.</div>
+      <div class="an-cap" data-t="16,23.6">En tekniker öppnar på verkstadens del. De andra två finns inte för den.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren slår på bilförsäljning och uthyrning, öppnar hjälpen på ägarens del och erbjuds alla fem, läser de sex stegen för bilförsäljning och de sex för uthyrning; en tekniker öppnar på verkstadens del, erbjuds bara disken och verkstaden, och har inga sidor för de andra &ndash; <a href="{{test "e2e/tests/86-scene-help.spec.ts" "the help has a part for each kind of work the shop runs, and only for who works in it"}}">läs testet</a>.</p>
 </article>
 
       <div class="pager" hidden>

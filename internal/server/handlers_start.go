@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/RedaEkengren/FreeSMS/internal/access"
 	"github.com/RedaEkengren/FreeSMS/internal/notify"
 	"github.com/RedaEkengren/FreeSMS/internal/workshop"
 )
@@ -99,23 +100,29 @@ func (s *Server) handleStartTestMessage(w http.ResponseWriter, r *http.Request) 
 
 func (s *Server) handleHelp(w http.ResponseWriter, r *http.Request) {
 	session := sessionFrom(r.Context())
+	scope := session.Scope
+	// A module's help is there for a shop that runs it and a role that
+	// works in it; for anybody else it is a path that does not exist.
+	cars := scope.Uses(access.Dealer) && (scope.Role.BuysVehicles() || scope.Role.SellsVehicles())
+	rental := scope.Uses(access.Rental) && scope.Role.HandsOverRentals()
 	role := r.PathValue("role")
-	switch role {
-	case "reception", "workshop":
-	case "owner":
-		if !session.Scope.Role.RunsTheShop() {
+	switch {
+	case role == "reception", role == "workshop", role == "cars" && cars, role == "rental" && rental:
+	case role == "owner":
+		if !scope.Role.RunsTheShop() {
 			s.renderError(w, r, http.StatusForbidden, "Not for your role", "")
 			return
 		}
-	case "":
+	case role == "":
 		// The page for whoever is asking.
-		role = map[string]string{"technician": "workshop", "owner": "owner", "admin": "owner"}[string(session.Scope.Role.Main())]
-		if role == "" {
+		role = map[string]string{"technician": "workshop", "owner": "owner", "admin": "owner",
+			"sales": "cars", "buyer": "cars", "rental_agent": "rental"}[string(scope.Role.Main())]
+		if role == "" || (role == "cars" && !cars) || (role == "rental" && !rental) {
 			role = "reception"
 		}
 	default:
 		s.renderError(w, r, http.StatusNotFound, "Not found", "There is no such help.")
 		return
 	}
-	s.render(w, r, http.StatusOK, "help", pageData{Title: "Help", Session: session, HelpRole: role})
+	s.render(w, r, http.StatusOK, "help", pageData{Title: "Help", Session: session, HelpRole: role, HelpCars: cars, HelpRental: rental})
 }

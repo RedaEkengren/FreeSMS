@@ -47,7 +47,7 @@
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">31 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flows</span></a></li>
-    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flows</span></a></li>
+    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">13 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
   </nav>
@@ -3104,7 +3104,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the core">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(12)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(13)</span></button>
       <div class="rail-list">
       <p class="rail-group">Getting started</p>
       <ol>
@@ -3126,6 +3126,7 @@
         <li><a href="#cor-10"><span class="no">10</span>Talk between colleagues</a></li>
         <li><a href="#cor-11"><span class="no">11</span>Agreeing with the bank</a></li>
         <li><a href="#cor-12"><span class="no">12</span>One search box</a></li>
+        <li><a href="#cor-13"><span class="no">13</span>The help in the product</a></li>
       </ol>
       </div>
     </nav>
@@ -3603,6 +3604,51 @@
     </div>
   </div>
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the front desk opens two jobs for one customer, lands on the car by its registration, also typed with a space and in small letters, and gets the customer and both cars for the surname; the technician finds the car by its plate and the job by its number, and gets nothing at all for the customer's name &ndash; <a href="{{test "e2e/tests/83-scene-search.spec.ts" "one search box finds a car, a job and a customer, and for a technician never a name"}}">read the test</a>. Names and registration numbers are <span class="wf-example">examples</span>.</p>
+</article>
+
+<article class="scene" id="cor-13">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 013</span><span class="scene-group">Across the parts</span></header>
+  <h3>The help is in the product, for the work you do</h3>
+  <p class="lede">The help is a page in the product, in your language, and it opens on the part you work in: the counter, the workshop, the owner, selling cars or renting out. Each part is six steps in the order the work is done. The parts for selling cars and for renting out are there only in a business that has them switched on, and for somebody who works in them. For everybody else they are not there, as a link or as a page. What works without a connection is said on every part.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: the owner of a business that both sells cars and rents out sees the five parts of the help. The part for renting out is six steps from the fleet to the invoice. A technician sees the workshop's part and has neither the part for selling cars nor the one for renting out.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Help"}}</div>
+              <div class="cl-qrow an-fade" data-t="1.2"><span>{{t "At the counter"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="2"><span>{{t "In the workshop"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="2.8"><span>{{t "For the owner"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="3.8"><span>{{t "Selling cars"}}</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="cl-qrow an-fade" data-t="4.8"><span>{{t "Renting out"}}</span><span class="rd-tag pass">&#10003;</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Renting out"}}</div>
+              <div class="cl-qrow an-fade" data-t="8.8"><span>1 &middot; {{t "Put a unit in the fleet"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="9.8"><span>2 &middot; {{t "Book it"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10.8"><span>3 &middot; {{t "See what is missing before handover"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="11.8"><span>4 &middot; {{t "Check it out"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12.8"><span>5 &middot; {{t "Check it in"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="13.8"><span>6 &middot; {{t "Invoice the rental"}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="an-muted an-fade" data-t="16.2">{{role "technician"}}</div>
+              <div class="wf-h">{{t "In the workshop"}}</div>
+              <div class="cl-qrow an-fade" data-t="18.2"><span>{{t "Selling cars"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="19.6"><span>{{t "Renting out"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Five parts when the business runs everything. The owner is offered them all.</div>
+      <div class="an-cap" data-t="8,15.8">Renting out in six steps, in the order they are done: from the fleet to the invoice.</div>
+      <div class="an-cap" data-t="16,23.6">A technician opens on the workshop's part. The other two are not there for them.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the owner switches car sales and rental on, opens the help on the owner's part and is offered all five, reads the six steps for selling cars and the six for renting out; a technician opens on the workshop's part, is offered only the counter and the workshop, and has no pages for the others &ndash; <a href="{{test "e2e/tests/86-scene-help.spec.ts" "the help has a part for each kind of work the shop runs, and only for who works in it"}}">read the test</a>.</p>
 </article>
 
       <div class="pager" hidden>
