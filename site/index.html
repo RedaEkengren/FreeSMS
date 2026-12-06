@@ -41,7 +41,7 @@
   <nav class="index" aria-label="Innehåll">
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">30 flöden</span></a></li>
+    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">31 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
@@ -282,7 +282,7 @@
   <h3 class="closer">Närmare, flöde för flöde</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i verkstaden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(30)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(31)</span></button>
       <div class="rail-list">
       <p class="rail-group">Innan bilen kommer</p>
       <ol>
@@ -331,6 +331,7 @@
         <li><a href="#vrk-28"><span class="no">28</span>Skanna till hyllan</a></li>
         <li><a href="#vrk-29"><span class="no">29</span>Säsongsutskick</a></li>
         <li><a href="#vrk-30"><span class="no">30</span>Bytesdagar</a></li>
+        <li><a href="#vrk-31"><span class="no">31</span>Tillval vid däckbytet</a></li>
       </ol>
       </div>
     </nav>
@@ -1771,6 +1772,48 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren sätter att en dag rymmer tre set, disken bokar ett set i förvaring för byte, och dagen visar en bokad och två lediga &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/73-scene-tyre-change.spec.ts">läs testet</a>. Dagar och antal är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="vrk-31">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 031</span><span class="scene-group">Däckhotellet</span></header>
+  <h3>Balansering och ventiler, prissatta en gång</h3>
+  <p class="lede">Det verkstaden säljer till ett däckbyte står i en egen prislista: per däck eller per uppsättning, och som arbete, del eller avgift på fakturan. På jobbet väljs tillvalet och antalet, och det blir en rad till det pris som gäller då. Raden är jobbets från den stunden. Ett pris som höjs efteråt når inte den, och ett tillval som inte längre erbjuds går inte att välja på nästa jobb men står kvar där det redan är sålt. Priset är en rad per ändring, inte en siffra som skrivs över.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ägaren erbjuder balansering per däck och nya ventiler per uppsättning. Receptionen lägger fyra balanseringar och en uppsättning ventiler på ett jobb. Priset höjs och ventilerna slutar erbjudas, och jobbets rader står kvar som de var.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Däcktillval</div>
+              <div class="cl-qrow an-fade" data-t="1.2"><span>Balansering</span><span class="rd-tag">150,00 kr per däck</span></div>
+              <div class="cl-qrow an-fade" data-t="2.8"><span>Nya ventiler</span><span class="rd-tag">320,00 kr per uppsättning</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.4">Erbjud det</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Lägg till ett tillval</div>
+              <div class="wf-field"><span class="lbl">Hur många däck eller uppsättningar</span><span data-type="8.6,0.6">4</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="10">Lägg till på jobbet</span>
+              <div class="cl-qrow an-fade" data-t="11.4"><span>Balansering &times; 4</span><span class="rd-tag pass">600,00 kr</span></div>
+              <div class="cl-qrow an-fade" data-t="12.8"><span>Nya ventiler &times; 1</span><span class="rd-tag pass">320,00 kr</span></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Däcktillval</div>
+              <div class="cl-qrow an-fade an-off" data-t="16.6"><span>Balansering</span><span class="rd-tag">200,00 kr per däck</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="18"><span>Nya ventiler</span><span class="rd-tag rd-risk">erbjuds inte</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="20"><span>På jobbet: Balansering &times; 4</span><span class="rd-tag pass">600,00 kr</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="21"><span>På jobbet: Nya ventiler &times; 1</span><span class="rd-tag pass">320,00 kr</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Två tillval i prislistan: balansering per däck, nya ventiler per uppsättning.</div>
+      <div class="an-cap" data-t="8,15.8">På jobbet väljs tillval och antal. Fyra däck balanserade blir en rad, ventilerna en annan.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Priset höjs och ventilerna erbjuds inte längre. Jobbet som redan är prissatt rörs inte.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren erbjuder balansering per däck och ventiler per uppsättning, receptionen lägger dem på ett jobb som rader, priset höjs och ventilerna slutar erbjudas; det första jobbet behåller båda raderna som de var, och nästa jobb erbjuds det nya priset och inga ventiler &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/85-scene-tyre-extras.spec.ts">läs testet</a>. Namn och priser är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
