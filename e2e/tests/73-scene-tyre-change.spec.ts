@@ -5,11 +5,15 @@ import { desk, owner, signIn, signOut } from './helpers';
 // says how many sets a day can hold, and the days ahead show how many are
 // booked and how many more fit. Runs after 61, which put a set in storage.
 
-function stamp(daysAhead: number, hour: number): string {
+// A Friday at least eight days ahead, at ten. Not simply "nine days from
+// now": on a Monday that is the Wednesday the planner's spec (13) shuts the
+// shop for stocktaking, and the booking is rightly refused.
+function aFriday(): string {
   const d = new Date();
-  d.setDate(d.getDate() + daysAhead);
+  d.setDate(d.getDate() + 8);
+  while (d.getDay() !== 5) d.setDate(d.getDate() + 1);
   const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(hour)}:00`;
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T10:00`;
 }
 
 test('a stored set is booked for its change and the day shows what is left', async ({ page }) => {
@@ -28,7 +32,7 @@ test('a stored set is booked for its change and the day shows what is left', asy
   await page.getByRole('link', { name: /Nokian Hakkapeliitta/ }).first().click();
   await expect(page.getByText(/^Stored in /)).toBeVisible();
   const set = page.url();
-  await page.locator('form[action$="/book"] input[name=when]').fill(stamp(9, 10));
+  await page.locator('form[action$="/book"] input[name=when]').fill(aFriday());
   await page.getByRole('button', { name: 'Book the change' }).click();
   // It is a booking like any other in the workshop's diary.
   await expect(page.getByText('Tyre change', { exact: true }).first()).toBeVisible();

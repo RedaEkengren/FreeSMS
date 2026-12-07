@@ -379,7 +379,7 @@ func TestACarRecordedLateHasBeenInStockSinceTheDayItWasBought(t *testing.T) {
 			t.Fatal(err)
 		}
 		p, err := workshop.RecordPurchase(ctx, pool, buyerScope(), workshop.NewPurchase{VehicleID: vehicle, Reason: workshop.StockFromPurchase,
-			SellerPartyID: theSeller(t, pool), PurchasedOn: time.Now().AddDate(0, 0, -daysAgo), PriceMinor: 10_000_000, SellerType: workshop.SellerPrivate})
+			SellerPartyID: theSeller(t, pool), PurchasedOn: time.Now().In(stockholm).AddDate(0, 0, -daysAgo), PriceMinor: 10_000_000, SellerType: workshop.SellerPrivate})
 		if err != nil {
 			t.Fatalf("RecordPurchase: %v", err)
 		}

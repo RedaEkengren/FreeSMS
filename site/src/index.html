@@ -47,7 +47,7 @@
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">31 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flöden</span></a></li>
-    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
+    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">13 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
   </nav>
@@ -2167,7 +2167,7 @@
 <article class="scene" id="hyr-10">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 010</span><span class="scene-group">Pengarna</span></header>
   <h3>Vad varje enhet faktiskt ger</h3>
-  <p class="lede">Per månad och per enhet: hur många timmar den var tillgänglig, hur många den var uthyrd, beläggningen, stilleståndet och intäkten före moms. Uthyrd räknas från den verkliga utlämningen till återlämningen, inte från bokningen, och hyran fördelas över dagarna den var ute. Det som inte är hyresintäkt hålls utanför och sägs rakt ut: vidarefakturerad trängselskatt och böter, skadeersättning och depositioner. Samma siffror summeras per kategori. Bara den som driver verksamheten kommer åt sidan.</p>
+  <p class="lede">Per månad och per enhet: hur många timmar den var tillgänglig, hur många den var uthyrd, beläggningen, stilleståndet och intäkten före moms. Uthyrd räknas från den verkliga utlämningen till återlämningen, inte från bokningen, och hyran fördelas över dagarna den var ute. Det som inte är hyresintäkt hålls utanför och sägs rakt ut: vidarefakturerad trängselskatt och böter, skadeersättning och depositioner. Samma siffror summeras per kategori. Bara den som driver verksamheten kommer åt sidan. På ägarens startsida står hur många enheter som står stilla just nu, för verkstad eller service, och bara så länge de gör det.</p>
 
   <div class="an-wrap" data-loop="24" data-still="14">
     <div class="an-canvas" role="img" aria-label="Animering: siffrorna visar vad ett släp gav före moms, per enhet och per kategori. Deposition och trängselskatt räknas inte som intäkt. En tekniker kommer inte åt sidan.">
@@ -2185,6 +2185,7 @@
               <div class="cl-qrow an-fade" data-t="9"><span>{{t "Utilisation"}}</span><span class="rd-tag">61,3 %</span></div>
               <div class="cl-qrow an-fade" data-t="11"><span>Deposition</span><span class="rd-tag rd-risk">&times;</span></div>
               <div class="cl-qrow an-fade" data-t="12.5"><span>Trängselskatt</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="14"><span>Startsidan &middot; {{n "%d rental unit off the road now, for the workshop or a service" 1}}</span></div>
             </div>            <div class="an-fade" data-t="16">
               <div class="wf-h">{{t "Rental figures"}} &middot; {{role "technician"}}</div>
               <div class="cl-qrow an-fade" data-t="17.5"><span>S1 &middot; {{t "Revenue, net"}}</span><span class="rd-tag rd-risk">&times;</span></div>
@@ -2194,11 +2195,11 @@
       </div>
 
       <div class="an-cap" data-t="0.3,7.8">Fakturan på 1 000 kronor med moms är 800 kronor i intäkt, på enheten och på dess kategori.</div>
-      <div class="an-cap" data-t="8,15.8">Beläggningen räknas på verklig tid ute. Deposition och vidarefakturerad trängselskatt är inte hyresintäkt.</div>
+      <div class="an-cap" data-t="8,15.8">Beläggningen räknas på verklig tid ute. Deposition och trängselskatt är inte hyresintäkt. Startsidan säger vad som står stilla nu.</div>
       <div class="an-cap" data-t="16,23.6">En tekniker har ingen sådan sida. Siffrorna hämtas bara åt den som driver verksamheten.</div>
     </div>
   </div>
-  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: efter att släpet hyrts ut och fakturerats visar siffrorna 800 kronor i intäkt på enheten och dess kategori, och en tekniker kommer inte åt sidan &ndash; <a href="{{test "e2e/tests/60-scene-rental-figures.spec.ts" "the rental figures show what each unit earned, to whoever runs the shop"}}">läs testet</a>. Enheter, procent och belopp är <span class="wf-example">exempel</span>.</p>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: efter att släpet hyrts ut och fakturerats visar siffrorna 800 kronor i intäkt på enheten och dess kategori, och en tekniker kommer inte åt sidan &ndash; <a href="{{test "e2e/tests/60-scene-rental-figures.spec.ts" "the rental figures show what each unit earned, to whoever runs the shop"}}">läs testet</a>. När släpet tas in på ett verkstadsjobb står det på ägarens startsida som en enhet som står stilla, inte på receptionens, och det försvinner när jobbet avbryts &ndash; <a href="{{test "e2e/tests/60-scene-rental-figures.spec.ts" "the start page tells the owner how many rental units stand still now, and only while they do"}}">läs testet</a>. Enheter, procent och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
 <article class="scene" id="hyr-11">
@@ -3103,7 +3104,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i grunden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(12)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(13)</span></button>
       <div class="rail-list">
       <p class="rail-group">Komma igång</p>
       <ol>
@@ -3125,6 +3126,7 @@
         <li><a href="#grd-10"><span class="no">10</span>Samtal mellan kollegor</a></li>
         <li><a href="#grd-11"><span class="no">11</span>Avstämning mot banken</a></li>
         <li><a href="#grd-12"><span class="no">12</span>En sökruta</a></li>
+        <li><a href="#grd-13"><span class="no">13</span>Hjälpen i produkten</a></li>
       </ol>
       </div>
     </nav>
@@ -3445,7 +3447,7 @@
 <article class="scene" id="grd-09">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 009</span><span class="scene-group">Över alla delar</span></header>
   <h3>En bil, en historia</h3>
-  <p class="lede">Samma bil kan köpas in, göras i ordning i verkstaden, hyras ut, skadas, lagas och säljas. På bilens egen sida står allt det i den ordning det hände, och varje rad leder dit där det går att läsa i sin helhet: jobbet, lagervarvet, hyran, skadeärendet. Mellan dem står bilens egna uppgifter: skyltarna den burit, dagarna den bytt ägare och vad mätaren visat, och en mätarställning som är lägre än den förra sägs rakt ut. Överst står var bilen står just nu, en sak i taget och aldrig som en enda status: inne på ett jobb, i lagret, i hyrflottan, upptagen av något. En bil kan vara flera av dem samtidigt. Ingenting kopieras till en egen tidslinje; raderna läses ur varje del när sidan öppnas. En rad säger när och vad, aldrig vem eller hur mycket, och varje del bestämmer själv vem som får veta: den som inte får öppna en hyra får inte heller veta att den hänt. Stängs en del av står historien kvar, utan länkar.</p>
+  <p class="lede">Samma bil kan köpas in, göras i ordning i verkstaden, hyras ut, skadas, lagas och säljas. På bilens egen sida står allt det i den ordning det hände, och varje rad leder dit där det går att läsa i sin helhet: jobbet, lagervarvet, hyran, skadeärendet. Mellan dem står bilens egna uppgifter: skyltarna den burit, dagarna den bytt ägare och vad mätaren visat, och en mätarställning som är lägre än den förra sägs rakt ut. Överst står var bilen står just nu, en sak i taget och aldrig som en enda status: inne på ett jobb, i lagret, i hyrflottan, upptagen av något. En bil kan vara flera av dem samtidigt. Ingenting kopieras till en egen tidslinje; raderna läses ur varje del när sidan öppnas. En rad säger när och vad, aldrig vem eller hur mycket, och varje del bestämmer själv vem som får veta: den som inte får öppna en hyra får inte heller veta att den hänt. Stängs en del av står historien kvar, utan länkar. En lång historia visas en sida i taget, det senaste först.</p>
 
   <div class="an-wrap" data-loop="24" data-still="14">
     <div class="an-canvas" role="img" aria-label="Animering: bilens sida visar att den köpts in och lagts ut till salu, med verkstadsjobbet emellan. En hyrbil visar när den sattes in i flottan, hyrdes ut och kom tillbaka. En tekniker ser bara verkstadsjobbet.">
@@ -3480,7 +3482,7 @@
       <div class="an-cap" data-t="16,23.6">Teknikern öppnar samma bil och ser verkstadsjobbet. Resten frågas aldrig efter, så inget antyder att det finns.</div>
     </div>
   </div>
-  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en lagerbils sida visar inköpet, skylten den registrerats med, mätarställningen och att den lagts ut till salu, ett jobb som öppnas på den gör att den står som inne i verkstaden och upptagen av jobbet medan den står kvar i lagret, ett hyrsläps sida visar flottan och hyran utan hyresgästen, och en tekniker som öppnar lagerbilen ser jobbet och ingenting om lagret &ndash; <a href="{{test "e2e/tests/69-scene-vehicle-story.spec.ts" "a vehicle page tells what happened to it across the parts, to whoever may open them"}}">läs testet</a>. Datum och nummer är <span class="wf-example">exempel</span>.</p>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en lagerbils sida visar inköpet, skylten den registrerats med, mätarställningen och att den lagts ut till salu, ett jobb som öppnas på den gör att den står som inne i verkstaden och upptagen av jobbet medan den står kvar i lagret, ett hyrsläps sida visar flottan och hyran utan hyresgästen, och en tekniker som öppnar lagerbilen ser jobbet och ingenting om lagret &ndash; <a href="{{test "e2e/tests/69-scene-vehicle-story.spec.ts" "a vehicle page tells what happened to it across the parts, to whoever may open them"}}">läs testet</a>. Att en lång historia delas i sidor utan att något tappas eller visas två gånger hålls av produktens egna tester, inte av den här webbläsarkörningen. Datum och nummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
 <article class="scene" id="grd-10">
@@ -3602,6 +3604,51 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: receptionen öppnar två jobb åt samma kund, kommer rakt till bilen på dess registreringsnummer, också skrivet med mellanslag och små bokstäver, och får kunden och båda bilarna på efternamnet; teknikern hittar bilen på numret och jobbet på jobbnumret, och får ingenting alls på kundens namn &ndash; <a href="{{test "e2e/tests/83-scene-search.spec.ts" "one search box finds a car, a job and a customer, and for a technician never a name"}}">läs testet</a>. Namn och registreringsnummer är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="grd-13">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 013</span><span class="scene-group">Över alla delar</span></header>
+  <h3>Hjälpen finns i produkten, för det du arbetar med</h3>
+  <p class="lede">Hjälpen är en sida i produkten, på ditt språk, och den öppnar på den del du arbetar i: disken, verkstaden, ägaren, bilförsäljningen eller uthyrningen. Varje del är sex steg i den ordning arbetet görs. Delarna för bilförsäljning och uthyrning finns bara i en verksamhet som har dem påslagna och för den som arbetar där. För alla andra finns de inte, varken som länk eller som sida. Vad som fungerar utan uppkoppling står på varje del.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ägaren i en verksamhet som både säljer bilar och hyr ut ser hjälpens fem delar. Delen för uthyrning är sex steg från flottan till fakturan. En tekniker ser verkstadens del och har varken delen för bilförsäljning eller den för uthyrning.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>{{role "owner"}}</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade" data-t="0,8">
+              <div class="wf-h">{{t "Help"}}</div>
+              <div class="cl-qrow an-fade" data-t="1.2"><span>{{t "At the counter"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="2"><span>{{t "In the workshop"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="2.8"><span>{{t "For the owner"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="3.8"><span>{{t "Selling cars"}}</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="cl-qrow an-fade" data-t="4.8"><span>{{t "Renting out"}}</span><span class="rd-tag pass">&#10003;</span></div>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">{{t "Renting out"}}</div>
+              <div class="cl-qrow an-fade" data-t="8.8"><span>1 &middot; {{t "Put a unit in the fleet"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="9.8"><span>2 &middot; {{t "Book it"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="10.8"><span>3 &middot; {{t "See what is missing before handover"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="11.8"><span>4 &middot; {{t "Check it out"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="12.8"><span>5 &middot; {{t "Check it in"}}</span></div>
+              <div class="cl-qrow an-fade" data-t="13.8"><span>6 &middot; {{t "Invoice the rental"}}</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="an-muted an-fade" data-t="16.2">{{role "technician"}}</div>
+              <div class="wf-h">{{t "In the workshop"}}</div>
+              <div class="cl-qrow an-fade" data-t="18.2"><span>{{t "Selling cars"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+              <div class="cl-qrow an-fade" data-t="19.6"><span>{{t "Renting out"}}</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap" data-t="0.3,7.8">Fem delar när verksamheten har allt påslaget. Ägaren erbjuds alla.</div>
+      <div class="an-cap" data-t="8,15.8">Uthyrningen i sex steg, i den ordning de görs: från flottan till fakturan.</div>
+      <div class="an-cap" data-t="16,23.6">En tekniker öppnar på verkstadens del. De andra två finns inte för den.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren slår på bilförsäljning och uthyrning, öppnar hjälpen på ägarens del och erbjuds alla fem, läser de sex stegen för bilförsäljning och de sex för uthyrning; en tekniker öppnar på verkstadens del, erbjuds bara disken och verkstaden, och har inga sidor för de andra &ndash; <a href="{{test "e2e/tests/86-scene-help.spec.ts" "the help has a part for each kind of work the shop runs, and only for who works in it"}}">läs testet</a>.</p>
 </article>
 
       <div class="pager" hidden>

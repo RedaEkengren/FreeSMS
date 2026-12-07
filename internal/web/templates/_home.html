@@ -37,7 +37,7 @@
   <h2 id="home-business">{{$.T "How the business is doing"}}</h2>
   <ul class="figures">
     {{- range .Information}}
-    <li class="figure">{{if .Money}}{{$.T .Title}}: {{$.Money .Minor}}{{else}}{{$.N .Title .Count}}{{end}}</li>
+    <li class="figure">{{if .Link}}<a href="{{.Link}}">{{end}}{{if .Money}}{{$.T .Title}}: {{$.Money .Minor}}{{else}}{{$.N .Title .Count}}{{end}}{{if .Link}}</a>{{end}}</li>
     {{- end}}
   </ul>
 </section>

@@ -2,8 +2,10 @@ package workshop_test
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
@@ -346,5 +348,101 @@ func TestACustomersCarStandsWithItsOwnerAndTheRowNamesNobody(t *testing.T) {
 		if len(got) != 1 || got[0].Says != "A customer owns it" || got[0].Since.IsZero() || got[0].Text != "" || got[0].Link != "" {
 			t.Errorf("%s is told %+v", s.Role, got)
 		}
+	}
+}
+
+// A long story is read a page at a time (#206): the newest first, each page
+// asked for from where the one before ended, every entry once and none
+// missed. A page is never cut between entries of the same moment. What a
+// role may not read is not on any page, and whether the story reaches
+// outside the workshop is said of the whole of it, not of the page.
+func TestALongStoryIsReadAPageAtATimeWithNothingMissedOrRepeated(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	// A car just bought into stock: Dealer's entry is the newest of all.
+	vehicle := boughtCar(t, pool).VehicleID
+	// 130 odometer readings a day apart, ten of them at one moment where
+	// the first page would end.
+	if _, err := pool.Exec(ctx, `
+		INSERT INTO odometer_readings (shop_id, vehicle_id, km, read_at, source)
+		SELECT $1, $2, 1000 + n, date_trunc('day', now()) - make_interval(days => CASE WHEN n BETWEEN 78 AND 87 THEN 48 ELSE 131 - n END), 'manual'
+		FROM generate_series(1, 130) n`, shopID, vehicle); err != nil {
+		t.Fatal(err)
+	}
+	key := func(e workshop.StoryEntry) string { return e.At.Format(time.RFC3339Nano) + "|" + e.Says + "|" + e.Text }
+	for _, s := range []access.Scope{everything(owner()), everything(technician())} {
+		mayStock := s.Role.BuysVehicles() || s.Role.SellsVehicles()
+		whole := mustStory(t, pool, s, vehicle)
+		if len(whole) < 130 {
+			t.Fatalf("%s: the whole story has %d entries", s.Role, len(whole))
+		}
+		var pages [][]workshop.StoryEntry
+		var before time.Time
+		for {
+			p, err := workshop.VehicleStoryPage(ctx, pool, s, vehicle, before)
+			if err != nil {
+				t.Fatal(err)
+			}
+			// Said of the whole story on every page, the last as the first.
+			if p.AcrossModules != mayStock {
+				t.Errorf("%s: page %d says across modules %v, want %v", s.Role, len(pages)+1, p.AcrossModules, mayStock)
+			}
+			pages = append(pages, p.Entries)
+			if p.Earlier.IsZero() {
+				break
+			}
+			if len(pages) > 10 || (!before.IsZero() && !p.Earlier.Before(before)) {
+				t.Fatalf("%s: the page before %v asks for %v next", s.Role, before, p.Earlier)
+			}
+			before = p.Earlier
+		}
+		// The first page is the size, and then the rest of the moment its
+		// last entry is of; the second is a full one.
+		first := workshop.StoryPageSize
+		for first < len(whole) && whole[first].At.Equal(whole[first-1].At) {
+			first++
+		}
+		if first == workshop.StoryPageSize {
+			t.Fatalf("%s: the test's readings of one moment do not straddle the first page", s.Role)
+		}
+		if len(pages) != 3 || len(pages[0]) != first || len(pages[1]) != workshop.StoryPageSize {
+			var sizes []int
+			for _, p := range pages {
+				sizes = append(sizes, len(p))
+			}
+			t.Fatalf("%s: pages of %v, want the first of %d", s.Role, sizes, first)
+		}
+		var got, all []string
+		seen := map[string]bool{}
+		dealer := 0
+		for _, p := range pages {
+			for _, e := range p {
+				if seen[key(e)] {
+					t.Errorf("%s: %s is on two pages", s.Role, key(e))
+				}
+				seen[key(e)] = true
+				got = append(got, key(e))
+				if e.Module == access.Dealer {
+					dealer++
+				}
+			}
+		}
+		for _, e := range whole {
+			all = append(all, key(e))
+		}
+		if strings.Join(got, "\n") != strings.Join(all, "\n") {
+			t.Errorf("%s: the pages together are not the story, in its order: %d entries against %d", s.Role, len(got), len(all))
+		}
+		if (dealer > 0) != mayStock {
+			t.Errorf("%s: %d entries from the stock on its pages", s.Role, dealer)
+		}
+	}
+	// Before everything there is nothing, and that is not an error.
+	p, err := workshop.VehicleStoryPage(ctx, pool, everything(owner()), vehicle, time.Now().AddDate(-10, 0, 0))
+	if err != nil || len(p.Entries) != 0 || !p.Earlier.IsZero() {
+		t.Errorf("before the story began: %+v, %v", p, err)
+	}
+	if _, err := workshop.VehicleStoryPage(ctx, pool, everything(owner()), "not-a-vehicle", time.Time{}); !errors.Is(err, workshop.ErrNotFound) {
+		t.Errorf("a vehicle that is none: %v", err)
 	}
 }

@@ -50,6 +50,20 @@ func rentalInvoicedThisMonth(ctx context.Context, tx pgx.Tx, _ access.Scope) (in
 	return n, net, err
 }
 
+// rentalUnitsDownNow is how many units in the fleet stand still at this
+// moment: the downtime of the figures page (#203) -- a confirmed workshop or
+// service block -- asked of now and not of a period. A unit that has left
+// the fleet is not counted. Only for whoever runs the shop (#157).
+func rentalUnitsDownNow(ctx context.Context, tx pgx.Tx, _ access.Scope) (int, int64, error) {
+	var n int
+	err := tx.QueryRow(ctx, `
+		SELECT count(DISTINCT u.id)
+		FROM resource_blocks k JOIN rental_units u ON u.resource_id = k.resource_id
+		WHERE k.kind IN ('workshop', 'service') AND k.status = 'confirmed' AND k.period @> clock_timestamp()
+		  AND EXISTS (SELECT 1 FROM fleet_memberships m WHERE m.unit_id = u.id AND m.left_at IS NULL)`).Scan(&n)
+	return n, 0, err
+}
+
 // rentalWaiting is the rental desk's part of the action queue.
 func rentalWaiting(ctx context.Context, pool *pgxpool.Pool, scope access.Scope) ([]ActionItem, error) {
 	if !scope.Role.HandsOverRentals() {

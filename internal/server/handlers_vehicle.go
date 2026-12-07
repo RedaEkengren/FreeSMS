@@ -3,8 +3,10 @@ package server
 import (
 	"errors"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/RedaEkengren/FreeSMS/internal/vehicledata"
 	"github.com/RedaEkengren/FreeSMS/internal/workshop"
@@ -68,12 +70,23 @@ func (s *Server) handleVehicle(w http.ResponseWriter, r *http.Request) {
 	// One story across the modules (#206), each module's entries only for
 	// a role it lets read them. A vehicle that has only been in for jobs
 	// has them below already.
-	story, err := workshop.VehicleStory(r.Context(), s.pool, session.Scope, vehicle.ID)
+	// A page of it at a time: a rental car some years old has hundreds of
+	// entries. A moment that cannot be read is no moment, and the newest
+	// are shown.
+	var before time.Time
+	if v := r.URL.Query().Get("before"); v != "" {
+		before, _ = time.Parse(time.RFC3339Nano, v)
+	}
+	story, err := workshop.VehicleStoryPage(r.Context(), s.pool, session.Scope, vehicle.ID, before)
 	if err != nil {
 		s.log.Error("read the vehicle's story", "error", err)
 	}
-	if !workshop.StoryAcrossModules(story) {
-		story = nil
+	if !story.AcrossModules {
+		story = workshop.StoryPage{}
+	}
+	var earlier string
+	if !story.Earlier.IsZero() {
+		earlier = "?before=" + url.QueryEscape(story.Earlier.UTC().Format(time.RFC3339Nano)) + "#story"
 	}
 	// Where it stands now, a dimension at a time, under the same rule.
 	standing, err := workshop.VehicleStanding(r.Context(), s.pool, session.Scope, vehicle.ID)
@@ -86,7 +99,9 @@ func (s *Server) handleVehicle(w http.ResponseWriter, r *http.Request) {
 		Vehicle:         vehicle,
 		VehicleChanges:  changes,
 		StockUnits:      units,
-		VehicleStory:    story,
+		VehicleStory:    story.Entries,
+		StoryEarlier:    earlier,
+		StoryNotNewest:  !before.IsZero(),
 		VehicleStanding: standing,
 	})
 }

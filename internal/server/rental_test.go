@@ -333,3 +333,65 @@ func TestAJobPageOffersACourtesyCarWhenTheFleetAndAPlanExist(t *testing.T) {
 		t.Fatalf("the job page: %d\n%s", resp.StatusCode, page)
 	}
 }
+
+// The help has a part for selling cars and one for renting out, each only in
+// a shop that runs it and for a role that works in it. For anybody else the
+// part is not there, as a path that does not exist, and nothing links to it.
+// Whoever works at the rental desk or sells cars opens their own part first.
+func TestTheHelpForCarSalesAndRentalIsThereOnlyWhereTheyAreWorked(t *testing.T) {
+	ts, pool := testServer(t)
+	const cars, rental = "Selling cars", "Renting out"
+	const carStep, rentalStep = "Record the car you bought", "See what is missing before handover"
+	// A workshop only: neither part, for the owner either.
+	owner := signIn(t, ts, ownerEmail)
+	if page := get(t, owner, ts.URL+"/help", http.StatusOK); strings.Contains(page, "/help/cars") || strings.Contains(page, "/help/rental") {
+		t.Error("a workshop-only shop is offered help for car sales or rental")
+	}
+	for _, p := range []string{"/help/cars", "/help/rental"} {
+		if status := getStatus(t, owner, ts.URL+p); status != http.StatusNotFound {
+			t.Errorf("%s in a workshop-only shop: %d, want 404", p, status)
+		}
+	}
+	// Both switched on.
+	dealerShop(t, pool)
+	seedRentalDesk(t, func(t *testing.T, stmts []string) { seedShop(t, pool, shopA, stmts) })
+	owner = signIn(t, ts, ownerEmail)
+	page := get(t, owner, ts.URL+"/help", http.StatusOK)
+	if !strings.Contains(page, "/help/cars") || !strings.Contains(page, "/help/rental") || !strings.Contains(page, "For the owner") {
+		t.Error("the owner of a shop that runs everything is not offered every part of the help")
+	}
+	if page := get(t, owner, ts.URL+"/help/cars", http.StatusOK); !strings.Contains(page, carStep) || strings.Contains(page, rentalStep) {
+		t.Error("the help for selling cars does not say how a car bought is recorded, or says how a rental is handed over")
+	}
+	if page := get(t, owner, ts.URL+"/help/rental", http.StatusOK); !strings.Contains(page, rentalStep) || strings.Contains(page, carStep) {
+		t.Error("the help for renting out does not say what stops a handover, or says how a car is bought")
+	}
+	// Each opens their own part, and is not offered the other's.
+	for _, c := range []struct{ email, own, step, other string }{
+		{salesEmail, cars, carStep, "/help/rental"},
+		{buyerEmail, cars, carStep, "/help/rental"},
+		{rentalEmail, rental, rentalStep, "/help/cars"},
+	} {
+		client := signIn(t, ts, c.email)
+		page := get(t, client, ts.URL+"/help", http.StatusOK)
+		if !strings.Contains(page, "<h2>"+c.own+"</h2>") || !strings.Contains(page, c.step) {
+			t.Errorf("%s does not open on %q", c.email, c.own)
+		}
+		if strings.Contains(page, c.other) {
+			t.Errorf("%s is offered %s", c.email, c.other)
+		}
+		if status := getStatus(t, client, ts.URL+c.other); status != http.StatusNotFound {
+			t.Errorf("%s reads %s: %d, want 404", c.email, c.other, status)
+		}
+	}
+	// A technician works in neither.
+	tech := signIn(t, ts, techEmail)
+	for _, p := range []string{"/help/cars", "/help/rental"} {
+		if status := getStatus(t, tech, ts.URL+p); status != http.StatusNotFound {
+			t.Errorf("a technician reads %s: %d, want 404", p, status)
+		}
+	}
+	if page := get(t, tech, ts.URL+"/help", http.StatusOK); strings.Contains(page, "/help/cars") || strings.Contains(page, "/help/rental") {
+		t.Error("a technician is offered help for car sales or rental")
+	}
+}

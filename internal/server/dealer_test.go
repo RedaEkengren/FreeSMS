@@ -16,6 +16,7 @@ import (
 	"github.com/RedaEkengren/FreeSMS/internal/access"
 	"github.com/RedaEkengren/FreeSMS/internal/auth"
 	"github.com/RedaEkengren/FreeSMS/internal/workshop"
+	"html"
 )
 
 // Car sales through the pages (M7).
@@ -135,6 +136,18 @@ func TestABuyerWorksOutABidOnThePage(t *testing.T) {
 			t.Errorf("%s saving a calculation: %d, want 403", email, status)
 		}
 	}
+}
+
+// shopToday is now on the shop's own calendar. A purchase is recorded on a
+// day, and the days in stock are counted in the shop's zone: bought on the
+// test machine's day it was bought yesterday for an hour each night, when the
+// machine is on UTC and the shop in Stockholm is past midnight.
+func shopToday() time.Time {
+	loc, err := time.LoadLocation("Europe/Stockholm")
+	if err != nil {
+		panic(err)
+	}
+	return time.Now().In(loc)
 }
 
 // dealerShopOwner is the owner's scope in a shop that runs car sales.
@@ -271,7 +284,7 @@ func TestTheStockListShowsThePurchasePriceOnlyToTheBuyer(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := workshop.RecordPurchase(ctx, pool, owner, workshop.NewPurchase{VehicleID: vehicleA, Reason: workshop.StockFromPurchase,
-		SellerPartyID: seller, PurchasedOn: time.Now(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
+		SellerPartyID: seller, PurchasedOn: shopToday(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
 		t.Fatal(err)
 	}
 	price := "85,432.10"
@@ -564,7 +577,7 @@ func TestTheStockListAsASpreadsheetHoldsOnlyWhatTheRoleMaySee(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := workshop.RecordPurchase(ctx, pool, owner, workshop.NewPurchase{VehicleID: vehicleA, Reason: workshop.StockFromPurchase,
-		SellerPartyID: seller, PurchasedOn: time.Now(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
+		SellerPartyID: seller, PurchasedOn: shopToday(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := pool.Exec(ctx, `UPDATE vehicles SET make = '=HYPERLINK("http://x")' WHERE id = $1`, vehicleA); err != nil {
@@ -888,5 +901,49 @@ func TestTheOwnerSetsHowLongACarMayStandInAStepFromThePipeline(t *testing.T) {
 	}
 	if page := get(t, owner, ts.URL+"/cars/pipeline", http.StatusOK); !strings.Contains(page, `value="2"`) {
 		t.Errorf("the form does not show the days in force:\n%s", visibleText(page))
+	}
+}
+
+// A vehicle with a long story shows a page of it, and a link to what came
+// before; that page shows the rest, says it is not the newest and offers the
+// way back. A technician, told nothing from outside the workshop, is shown
+// no story at all, and a moment that cannot be read gives the newest.
+func TestALongVehicleStoryIsShownAPageAtATime(t *testing.T) {
+	ts, pool := testServer(t)
+	dealerShop(t, pool)
+	seedShop(t, pool, shopA, []string{
+		`INSERT INTO resources (id, shop_id, kind, vehicle_id) VALUES ('aaaaaaaa-0000-0000-0000-0000000005d1','` + shopA + `','vehicle','` + vehicleA + `')`,
+		`INSERT INTO stock_units (shop_id, vehicle_id, resource_id, reason) VALUES ('` + shopA + `','` + vehicleA + `','aaaaaaaa-0000-0000-0000-0000000005d1','defleet')`,
+		`INSERT INTO odometer_readings (shop_id, vehicle_id, km, read_at, source)
+		 SELECT '` + shopA + `','` + vehicleA + `', 500000 + n, now() - make_interval(days => 400 - n), 'manual' FROM generate_series(1, 70) n`,
+	})
+	const reading = "Odometer read: "
+	owner := signIn(t, ts, ownerEmail)
+	first := get(t, owner, ts.URL+"/vehicles/"+vehicleA, http.StatusOK)
+	m := regexp.MustCompile(`href="(\?before=[^"#]+)#story"`).FindStringSubmatch(first)
+	if m == nil {
+		t.Fatal("the first page of a long story has no link to what came before")
+	}
+	if strings.Contains(first, "Back to the newest") {
+		t.Error("the newest page offers the way back to itself")
+	}
+	second := get(t, owner, ts.URL+"/vehicles/"+vehicleA+html.UnescapeString(m[1]), http.StatusOK)
+	if !strings.Contains(second, "Back to the newest") || strings.Contains(second, "?before=") {
+		t.Error("the last page does not say it is further back, or offers a page before it")
+	}
+	// 500 070 is the newest reading and 500 001 the oldest.
+	if !strings.Contains(first, "500 070") || strings.Contains(first, "500 001") ||
+		!strings.Contains(second, "500 001") || strings.Contains(second, "500 070") {
+		t.Error("the newest reading is not on the first page alone, or the oldest not on the last alone")
+	}
+	if a, b := strings.Count(first, reading), strings.Count(second, reading); a < 40 || b == 0 || a+b != 70 {
+		t.Errorf("the pages hold %d and %d readings of 70, each to be on one of them", a, b)
+	}
+	if page := get(t, owner, ts.URL+"/vehicles/"+vehicleA+"?before=yesterday", http.StatusOK); !strings.Contains(page, "500 070") {
+		t.Error("a moment that cannot be read did not give the newest page")
+	}
+	tech := signIn(t, ts, techEmail)
+	if page := get(t, tech, ts.URL+"/vehicles/"+vehicleA, http.StatusOK); strings.Contains(page, "What has happened to it") || strings.Contains(page, "?before=") {
+		t.Error("a technician is shown a story across modules")
 	}
 }

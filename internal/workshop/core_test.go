@@ -90,7 +90,7 @@ var core = map[string]string{
 	"Search": "vehicles", "VehicleByID": "vehicles, with their history",
 	// A vehicle's story across the modules (#206): what happened stays readable
 	// with a module switched off; only its links go.
-	"VehicleStory": "a vehicle's history across the modules, kept when one is switched off", "EditVehicle": "vehicles",
+	"VehicleStory": "a vehicle's history across the modules, kept when one is switched off", "VehicleStoryPage": "the same history, a page at a time", "EditVehicle": "vehicles",
 	"VehicleStanding": "where a vehicle stands now across the modules; what is so stays readable with one switched off",
 	"VehicleRevision": "vehicles", "VehicleChanges": "vehicles", "ChangeRegistration": "vehicles",
 	"CorrectRegistration": "vehicles", "SellVehicle": "vehicles", "PreviewVehicleMerge": "vehicles",

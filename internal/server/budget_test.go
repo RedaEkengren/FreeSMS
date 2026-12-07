@@ -97,7 +97,10 @@ var queryBudgets = map[string]int{
 	// 39 to 40 (#157): what the cars sold this month earned, one statement
 	// for the owner's card -- the results page's own query, bounded by the
 	// shop's month, not a second way of working a margin out.
-	"owner GET /":     40,
+	// 40 to 41 (#157): the rental units standing still now, for the workshop
+	// or a service, one statement for the owner's card. It counts units and
+	// not bookings, so it cannot be a column of the rental cards' one count.
+	"owner GET /":     41,
 	"desk GET /board": 21,
 	// 35: the quote the customer was shown and what they answered to it
 	// (two statements), which the counter reads on every live refresh.
