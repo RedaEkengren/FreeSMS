@@ -41,7 +41,7 @@
   <nav class="index" aria-label="Innehåll">
     <p class="index-head"><span>Innehåll</span><span>FreeSMS</span></p>
     <ol>
-    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">31 flöden</span></a></li>
+    <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">32 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flöden</span></a></li>
     <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">13 flöden</span></a></li>
@@ -282,7 +282,7 @@
   <h3 class="closer">Närmare, flöde för flöde</h3>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i verkstaden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(31)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(32)</span></button>
       <div class="rail-list">
       <p class="rail-group">Innan bilen kommer</p>
       <ol>
@@ -332,6 +332,7 @@
         <li><a href="#vrk-29"><span class="no">29</span>Säsongsutskick</a></li>
         <li><a href="#vrk-30"><span class="no">30</span>Bytesdagar</a></li>
         <li><a href="#vrk-31"><span class="no">31</span>Tillval vid däckbytet</a></li>
+        <li><a href="#vrk-32"><span class="no">32</span>Er egen checklista</a></li>
       </ol>
       </div>
     </nav>
@@ -1814,6 +1815,49 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren erbjuder balansering per däck och ventiler per uppsättning, receptionen lägger dem på ett jobb som rader, priset höjs och ventilerna slutar erbjudas; det första jobbet behåller båda raderna som de var, och nästa jobb erbjuds det nya priset och inga ventiler &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/85-scene-tyre-extras.spec.ts">läs testet</a>. Namn och priser är <span class="wf-example">exempel</span>.</p>
+</article>
+
+<article class="scene" id="vrk-32">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>VRK 032</span><span class="scene-group">I verkstaden</span></header>
+  <h3>Kontrollen följer er egen checklista</h3>
+  <p class="lede">Vad en tekniker går igenom vid en kontroll är verkstadens egen lista, skriven med era ord, en rad för varje sak att titta på. Kunden läser raderna som de står. Ändras listan gäller ändringen nästa kontroll: en kontroll som redan gjorts behåller den lista den gjordes med, svaren med den. En lista som tas ur bruk erbjuds inte längre och kan tas i bruk igen, och det som kontrollerats med den går fortfarande att läsa.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: ägaren skriver en checklista med tre rader. En kontroll startas från den och torkarbladen underkänns. Listan ändras, den gjorda kontrollen är som den var och nästa kontroll följer den nya listan. Sedan tas listan ur bruk.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Inspektionslistor</div>
+              <div class="wf-field"><span class="lbl">Namn</span><span data-type="1,1">Höstkoll</span></div>
+              <div class="cl-qrow an-fade" data-t="2.6"><span>Bromsar fram</span></div>
+              <div class="cl-qrow an-fade" data-t="3.4"><span>Torkarblad</span></div>
+              <div class="cl-qrow an-fade" data-t="4.2"><span>Batteriets poler</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="5.4">Gör listan</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="an-muted an-fade" data-t="8.4">CHK 412 &middot; Höstkoll</div>
+              <div class="cl-qrow an-fade" data-t="9.2"><span>Bromsar fram</span><span class="rd-tag">inte kontrollerad</span></div>
+              <div class="cl-qrow an-fade" data-t="10.6"><span>Torkarblad</span><span class="rd-tag rd-risk">underkänd</span></div>
+              <div class="cl-qrow an-fade" data-t="11.4"><span>Batteriets poler</span><span class="rd-tag">inte kontrollerad</span></div>
+              <div class="an-muted an-fade" data-t="13.2">Använd i 1 inspektion. Den behåller listan den gjordes med.</div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="an-muted an-fade an-off" data-t="16.4">CHL 412 &middot; Höstkoll</div>
+              <div class="cl-qrow an-fade an-off" data-t="17.2"><span>Bromsar fram och bak</span><span class="rd-tag">inte kontrollerad</span></div>
+              <div class="cl-qrow an-fade an-off" data-t="18.2"><span>Spolarvätska</span><span class="rd-tag">inte kontrollerad</span></div>
+              <div class="an-muted an-fade an-off" data-t="20.4">Höstkoll &middot; ur bruk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">Ägaren skriver listan, en rad för varje sak att titta på.</div>
+      <div class="an-cap" data-t="8,15.8">Kontrollen har listans tre rader. Listan ändras sedan, och den gjorda kontrollen behåller sin.</div>
+      <div class="an-cap an-off" data-t="16,23.6">Nästa kontroll följer listan som den är nu. Ur bruk erbjuds den inte längre.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren gör en checklista med tre rader, receptionen startar en kontroll från den och underkänner en rad, ägaren skriver om en rad och lägger till en; den gjorda kontrollen har kvar sina tre rader och sitt svar, nästa kontroll har de fyra nya, och en lista som tagits ur bruk erbjuds inte för en ny kontroll &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/87-scene-checklists.spec.ts">läs testet</a>. Rader och registreringsnummer är <span class="wf-example">exempel</span>.</p>
 </article>
 
       <div class="pager" hidden>
