@@ -138,6 +138,18 @@ func TestABuyerWorksOutABidOnThePage(t *testing.T) {
 	}
 }
 
+// shopToday is now on the shop's own calendar. A purchase is recorded on a
+// day, and the days in stock are counted in the shop's zone: bought on the
+// test machine's day it was bought yesterday for an hour each night, when the
+// machine is on UTC and the shop in Stockholm is past midnight.
+func shopToday() time.Time {
+	loc, err := time.LoadLocation("Europe/Stockholm")
+	if err != nil {
+		panic(err)
+	}
+	return time.Now().In(loc)
+}
+
 // dealerShopOwner is the owner's scope in a shop that runs car sales.
 func dealerShopOwner() access.Scope {
 	return access.Scope{ShopID: shopA, UserID: "aaaaaaaa-0000-0000-0000-000000000011", Role: access.Of(access.RoleOwner), Modules: access.Modules}
@@ -272,7 +284,7 @@ func TestTheStockListShowsThePurchasePriceOnlyToTheBuyer(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := workshop.RecordPurchase(ctx, pool, owner, workshop.NewPurchase{VehicleID: vehicleA, Reason: workshop.StockFromPurchase,
-		SellerPartyID: seller, PurchasedOn: time.Now(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
+		SellerPartyID: seller, PurchasedOn: shopToday(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
 		t.Fatal(err)
 	}
 	price := "85,432.10"
@@ -565,7 +577,7 @@ func TestTheStockListAsASpreadsheetHoldsOnlyWhatTheRoleMaySee(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := workshop.RecordPurchase(ctx, pool, owner, workshop.NewPurchase{VehicleID: vehicleA, Reason: workshop.StockFromPurchase,
-		SellerPartyID: seller, PurchasedOn: time.Now(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
+		SellerPartyID: seller, PurchasedOn: shopToday(), PriceMinor: 8_543_210, SellerType: workshop.SellerPrivate}); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := pool.Exec(ctx, `UPDATE vehicles SET make = '=HYPERLINK("http://x")' WHERE id = $1`, vehicleA); err != nil {
