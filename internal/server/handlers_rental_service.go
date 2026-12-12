@@ -3,6 +3,7 @@ package server
 import (
 	"errors"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -136,19 +137,47 @@ func (s *Server) renderFleetTyres(w http.ResponseWriter, r *http.Request, d rent
 	if s.handoverError(w, r, err) {
 		return
 	}
-	for i, left := range d.FleetRefused {
-		for _, row := range rows {
-			if row.UnitID == left.UnitID {
-				d.FleetRefused[i] = row
+	for _, list := range [][]workshop.FleetTyreRow{d.FleetRefused, d.FleetUnplaced} {
+		for i, left := range list {
+			for _, row := range rows {
+				if row.UnitID == left.UnitID {
+					list[i] = row
+				}
 			}
 		}
 	}
+	d.FleetMinutes = fleetMinutes(r)
 	d.FleetTyres, d.FleetSeason, d.FleetBy = rows, season, strings.TrimSpace(r.FormValue("by"))
 	s.render(w, r, http.StatusOK, "rentaltyres", pageData{Title: "The fleet's tyres", Session: session, Rental: d})
 }
 
-// handleFleetTyreJobs opens a job for each car picked. A car something holds then
-// is named and the rest are opened.
+// fleetMinutes is how long a car is in for its tyres, as the form says it;
+// nothing said is the usual hour, and anything else is for the operation to
+// refuse.
+func fleetMinutes(r *http.Request) int {
+	v := strings.TrimSpace(r.FormValue("minutes"))
+	if v == "" {
+		return workshop.FleetTyreMinutes
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil {
+		return 0
+	}
+	return n
+}
+
+// fleetLeft are units carried as ids, for the page to name as its list does.
+func fleetLeft(ids []string) []workshop.FleetTyreRow {
+	left := make([]workshop.FleetTyreRow, len(ids))
+	for i, id := range ids {
+		left[i] = workshop.FleetTyreRow{UnitID: id}
+	}
+	return left
+}
+
+// handleFleetTyreJobs opens a job for each car picked, which holds the car for
+// the time set aside for it or the minutes given. A car something holds then is
+// named and the rest are opened.
 func (s *Server) handleFleetTyreJobs(w http.ResponseWriter, r *http.Request) {
 	session := sessionFrom(r.Context())
 	locale, _ := workshop.ShopLocale(r.Context(), s.pool, session.Scope.ShopID)
@@ -160,18 +189,26 @@ func (s *Server) handleFleetTyreJobs(w http.ResponseWriter, r *http.Request) {
 	if season == "summer" {
 		what = "Change to summer tyres"
 	}
-	opened, refused, err := workshop.OpenFleetTyreJobs(r.Context(), s.pool, session.Scope, r.Form["unit"], s.catalogues.For(locale).T(what))
+	opened, refused, err := workshop.OpenFleetTyreJobs(r.Context(), s.pool, session.Scope, r.Form["unit"], s.catalogues.For(locale).T(what), fleetMinutes(r))
 	if s.handoverError(w, r, err) {
 		return
 	}
 	s.submitted(w, r)
-	// The page names the cars it left alone as the list below names them:
-	// the units are carried as ids and looked up in the list the page reads.
-	left := make([]workshop.FleetTyreRow, len(refused))
-	for i, id := range refused {
-		left[i] = workshop.FleetTyreRow{UnitID: id}
+	s.renderFleetTyres(w, r, rentalData{FleetOpened: opened, FleetRefused: fleetLeft(refused), FleetRan: true})
+}
+
+// handleFleetTyreAside sets time aside for the change of each car picked,
+// before the date it is to be done by. A car with no free stretch is named.
+func (s *Server) handleFleetTyreAside(w http.ResponseWriter, r *http.Request) {
+	session := sessionFrom(r.Context())
+	// A date that cannot be read is no date, which the operation refuses.
+	by, _ := time.Parse("2006-01-02", strings.TrimSpace(r.FormValue("by")))
+	set, unplaced, err := workshop.SetAsideFleetTyreTime(r.Context(), s.pool, session.Scope, r.Form["unit"], r.FormValue("season"), by, fleetMinutes(r))
+	if s.handoverError(w, r, err) {
+		return
 	}
-	s.renderFleetTyres(w, r, rentalData{FleetOpened: opened, FleetRefused: left, FleetRan: true})
+	s.submitted(w, r)
+	s.renderFleetTyres(w, r, rentalData{FleetAside: set, FleetUnplaced: fleetLeft(unplaced), FleetAsideRan: true})
 }
 
 // handleCourtesyLend lends a car from the fleet to the customer of a job.

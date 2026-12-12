@@ -1,12 +1,13 @@
 import { test, expect, Page } from '@playwright/test';
-import { owner, signIn } from './helpers';
+import { owner, shopClock, signIn } from './helpers';
 
 // The rental fleet's own tyre change. One fleet car stands on the shop's own
 // summer set and has a rental booked in January; another has no set on
-// record. The page for the winter change lists both as needing a change,
-// says what is in storage and what is booked, and opens a workshop job for
-// the car that is free -- which takes it out of the rental calendar. The car
-// a rental holds is named and left alone: nothing is moved or cancelled.
+// record. The page for the winter change lists both as needing a change and
+// says what is in storage and what is booked. Time is set aside for each
+// before a date, and nothing is rented over it. The job for the change then
+// holds its car for that hour and no longer -- so the car with a rental
+// coming gets its job too, and the rental stands.
 
 async function open(page: Page) {
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
@@ -25,7 +26,7 @@ async function takeIn(page: Page, season: string, onCar: boolean, brand: string)
   await take.getByRole('button', { name: 'Take the set in' }).click();
 }
 
-test('a fleet car on the wrong tyres is listed, and its job takes it out of the calendar', async ({ page }) => {
+test('a fleet car on the wrong tyres is given an hour for the change, and the rental booked on it stands', async ({ page }) => {
   await signIn(page, owner);
   await page.goto('/shop');
   const rental = page.locator('form[action="/shop/modules"]:has(input[value=rental])');
@@ -124,28 +125,65 @@ test('a fleet car on the wrong tyres is listed, and its job takes it out of the 
   await expect(row2).toContainText('No set on record');
   await expect(row2.locator('.tag.late', { hasText: 'Needs a change' })).toBeVisible();
 
-  // Jobs are asked for both, and for no other car in the fleet. The free car
-  // gets its job. The booked one is named and left as it was: a job holds a
-  // car from now until it is done, and that would run over the rental.
-  for (const box of await page.locator('input[name=unit]').all()) await box.uncheck();
-  await row.locator('input[name=unit]').check();
-  await row2.locator('input[name=unit]').check();
-  await page.getByRole('button', { name: 'Open a job for each picked' }).click();
-  await expect(page.getByText('Jobs opened: 1.')).toBeVisible();
-  const left = page.locator('div.error');
-  await expect(left).toContainText('A rental holds these cars then, so nothing was moved or cancelled.');
-  await expect(left.getByRole('link', { name: new RegExp(plate) })).toBeVisible();
-  await expect(left.getByRole('link', { name: new RegExp(plate2) })).toHaveCount(0);
+  // Time is set aside for both, and for no other car in the fleet: an hour
+  // each, before a date three weeks off.
+  const pick = async () => {
+    for (const box of await page.locator('input[name=unit]').all()) await box.uncheck();
+    await row.locator('input[name=unit]').check();
+    await row2.locator('input[name=unit]').check();
+  };
+  await pick();
+  await page.locator('input[name=minutes]').fill('60');
+  await page.locator('input[name=by]').fill((await shopClock(page, 21 * 24 * 60)).slice(0, 10));
+  await page.getByRole('button', { name: 'Set time aside for each picked' }).click();
+  await expect(page.getByText('Time set aside for 2 cars.')).toBeVisible();
+  const aside = /Time set aside: (\d+) (\w+) (\d{4}) (\d\d):(\d\d) to \d\d:\d\d/;
+  await expect(row).toContainText(aside);
+  await expect(row2).toContainText(aside);
 
-  // The job is on the workshop's board in the shop's words, and the rental
-  // desk sees the car at the workshop; the booked car is still available and
-  // still booked.
+  // Nothing is rented over that hour: a booking that starts in the middle
+  // of it is refused, and says what has the car then.
+  const [, day, month, yr, hour] = (await row2.textContent())!.match(aside)!;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const date = `${yr}-${p(months.indexOf(month) + 1)}-${p(Number(day))}`;
+  const unit2 = await row2.locator('a[href^="/rental/units/"]').getAttribute('href');
+  await page.goto(unit2!);
+  await open(page);
+  await book.locator('input[name=from]').fill(`${date}T${hour}:30`);
+  await book.locator('input[name=to]').fill(`${date}T23:30`);
+  await book.locator('input[name=renter_name]').fill('Olle Olägligt');
+  await book.locator('input[name=renter_phone]').fill('0707654321');
+  await book.getByRole('button', { name: 'Book', exact: true }).click();
+  await expect(page.getByText(/taken then by a service block/)).toBeVisible();
+
+  // The cars come in. A job is opened for each, and both get one: the job
+  // holds its car for the hour set aside, so the rental in January stands.
+  await page.goto('/rental/tyres');
+  await pick();
+  await page.getByRole('button', { name: 'Open a job for each picked' }).click();
+  await expect(page.getByText('Jobs opened: 2.')).toBeVisible();
+  await expect(page.locator('div.error')).toHaveCount(0);
+  for (const r of [row, row2]) {
+    await expect(r.locator('.tag', { hasText: 'A job is open on it' })).toBeVisible();
+    await expect(r).not.toContainText('Time set aside');
+  }
+
+  // The jobs are on the workshop's board in the shop's words, and the rental
+  // desk sees both cars at the workshop.
   await page.goto('/board');
-  await expect(page.locator('a.card', { hasText: plate2 })).toBeVisible();
+  await expect(page.locator('a.card', { hasText: plate })).toBeVisible();
   await page.locator('a.card', { hasText: plate2 }).click();
   await expect(page.getByText('Change to winter tyres').first()).toBeVisible();
   await page.goto('/rental');
   await expect(page.locator('li', { hasText: plate2 }).locator('.tag.late')).toHaveText(/workshop/i);
-  await expect(page.locator('li', { hasText: plate }).filter({ hasText: category }).locator('.tag')).toHaveText(/available/i);
+  await expect(page.locator('li', { hasText: plate }).filter({ hasText: category }).locator('.tag.late')).toHaveText(/workshop/i);
+
+  // The car is held until the hour is up and not beyond, and the rental
+  // booked on it is where it was.
+  await page.goto(unit);
   await expect(page.getByText('Vera Vinter').first()).toBeVisible();
+  await page.locator('a[href^="/vehicles/"]:not([href$="/tyres"])').first().click();
+  const standing = page.locator('ul.standing li', { hasText: 'Held now for a workshop job' });
+  await expect(standing).toContainText(/until \d+ \w+ \d{4} \d\d:\d\d/);
+  await expect(standing).not.toContainText('no end set');
 });

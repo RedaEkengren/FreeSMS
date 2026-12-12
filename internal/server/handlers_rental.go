@@ -38,7 +38,12 @@ type rentalData struct {
 	FleetOpened    int
 	FleetRefused   []workshop.FleetTyreRow
 	FleetRan       bool
-	DamageJobs     []workshop.DamageJob
+	// Time set aside for the change: how many cars, and those with no stretch.
+	FleetAside    int
+	FleetUnplaced []workshop.FleetTyreRow
+	FleetAsideRan bool
+	FleetMinutes  int
+	DamageJobs    []workshop.DamageJob
 	// A job's courtesy cars, and what the desk may lend one from.
 	Courtesy      []workshop.CourtesyLoan
 	CourtesyUnits []workshop.RentalUnit
@@ -253,6 +258,7 @@ func (s *Server) rentalRoutes(m routeMux) {
 	m.HandleFunc("GET /rental/service", s.requireSession(s.handleRentalService))
 	m.HandleFunc("GET /rental/tyres", s.requireSession(s.handleFleetTyres))
 	m.HandleFunc("POST /rental/tyres/jobs", s.requireSession(s.handleFleetTyreJobs))
+	m.HandleFunc("POST /rental/tyres/aside", s.requireSession(s.handleFleetTyreAside))
 	m.HandleFunc("POST /rental/service/horizon", s.requireSession(s.handleServiceHorizon))
 	m.HandleFunc("POST /rental/service/plan", s.requireSession(s.handleRentalServicePlan))
 	m.HandleFunc("POST /rental/memberships/{id}/end", s.requireSession(s.handleFleetLeave))
