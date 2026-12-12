@@ -17,3 +17,7 @@ services:
       EMAIL_FROM: Verkstaden <verkstad@e2e.test>
       # A test does not wait for the morning.
       SEND_HOURS: "00-24"
+      # A key to seal identity values with, so the identity checks can be
+      # walked through in a browser. The bytes spell out what it is: a key
+      # for this throwaway stack, never one a real installation uses.
+      IDENTITY_KEYS: "e2e:ZTJlLXRlc3Qta2V5LW5vdC1hLXNlY3JldC0wMDAwMDA="
