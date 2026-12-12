@@ -23,7 +23,9 @@ import (
 //   - reported into rental use, where the profile requires it;
 //   - insured for rental use on every day, where it requires that;
 //   - each driver's newest licence check passed and lasting to the end;
-//   - a driver named at all.
+//   - a driver named at all;
+//   - no job in the workshop still open on the car, unless the car is in
+//     for a set time that ends before the rental starts (#233).
 //
 // A report or insurance let go for exactly this period does not count.
 var bookingGapsCTEs = `
@@ -75,6 +77,17 @@ var bookingGapsCTEs = `
 	      AND NOT EXISTS (SELECT 1 FROM rental_gap_overrides o WHERE o.booking_id = a.id AND o.code = 'winter_tyres'
 	                        AND o.starts_at = a.starts_at AND o.ends_at = a.ends_at)
 	    UNION ALL
+	    SELECT a.id, 7, false, NULL, 'job_open', ''
+	    FROM g_booking a
+	    WHERE a.vehicle_id IS NOT NULL
+	      AND EXISTS (SELECT 1 FROM work_orders w WHERE w.vehicle_id = a.vehicle_id
+	                    AND w.state NOT IN ('closed', 'cancelled', 'declined') AND w.corrects_work_order_id IS NULL)
+	      AND NOT EXISTS (SELECT 1 FROM resource_blocks k JOIN resources r ON r.id = k.resource_id
+	                      WHERE r.vehicle_id = a.vehicle_id AND k.kind = 'workshop' AND k.status = 'confirmed'
+	                        AND k.period @> clock_timestamp() AND NOT upper_inf(k.period) AND upper(k.period) <= a.starts_at)
+	      AND NOT EXISTS (SELECT 1 FROM rental_gap_overrides o WHERE o.booking_id = a.id AND o.code = 'job_open'
+	                        AND o.starts_at = a.starts_at AND o.ends_at = a.ends_at)
+	    UNION ALL
 	    SELECT a.id, 4, NOT dr.main, dr.added_at, 'licence',
 	           ` + partyNameSQL + `
 	    FROM g_booking a
@@ -124,6 +137,7 @@ var gapSentences = map[string]HandoverGap{
 	GapNotReported: {Code: GapNotReported, Overridable: true, Sentence: "The unit has not been reported into rental use in the vehicle register."},
 	GapInsurance:   {Code: GapInsurance, Overridable: true, Sentence: "No insurance covering rental use is recorded for every day of the rental."},
 	GapWinterTyres: {Code: GapWinterTyres, Overridable: true, Sentence: "The car does not stand on winter or all-season tyres, and the rental falls between 1 December and 31 March."},
+	GapJobOpen:     {Code: GapJobOpen, Overridable: true, Sentence: "A job in the workshop is still open on the car, and the time it was given has run out."},
 	GapLicence:     {Code: GapLicence, Sentence: "%s has not shown a valid licence for this rental."},
 	GapNoDriver:    {Code: GapNoDriver, Sentence: "No driver is named for the rental."},
 }

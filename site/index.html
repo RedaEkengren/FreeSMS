@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#verkstad"><span class="no">01</span><span class="what"><b>Verkstaden</b><i>från första samtalet till betald faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">32 flöden</span></a></li>
     <li class="m-hyr"><a href="#uthyrning"><span class="no">02</span><span class="what"><b>Uthyrningen</b><i>bokning, lånebil, skada, deposition och faktura</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flöden</span></a></li>
     <li class="m-bil"><a href="#bilhandel"><span class="no">03</span><span class="what"><b>Bilhandeln</b><i>från inköp till överlämnade nycklar</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flöden</span></a></li>
-    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">13 flöden</span></a></li>
+    <li class="m-grd"><a href="#grunden"><span class="no">04</span><span class="what"><b>Grunden</b><i>det som alla delar står på</i></span><span class="lead" aria-hidden="true"></span><span class="n">14 flöden</span></a></li>
     </ol>
     <p class="index-foot">Varje flöde på sidan körs som ett test mot den riktiga produkten, i en webbläsare, vid varje ändring av koden. Inget test, ingen scen.</p>
   </nav>
@@ -2068,10 +2068,10 @@
 <article class="scene" id="hyr-05">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 005</span><span class="scene-group">Boka och planera</span></header>
   <h3>Flottans eget däckbyte</h3>
-  <p class="lede">Hyrbilarna har egna däck i samma däckhotell som kundernas. Inför säsongen visar en sida varje bil i flottan och vad den står på, de som behöver bytas överst: vilken säsong däcken är, hur många av era egna uppsättningar av rätt säsong som finns i lager, och om någon uthyrning under vinterperioden redan är bokad på bilen. Ni väljer bilar och ett verkstadsjobb öppnas för var och en. Jobbet tar bilen ur hyreskalendern medan den är inne. En bil som en uthyrning håller lämnas orörd och nämns vid namn, så att ni avgör den själva: ingenting flyttas eller avbokas åt er.</p>
+  <p class="lede">Hyrbilarna har egna däck i samma däckhotell som kundernas. Inför säsongen visar en sida varje bil i flottan och vad den står på, de som behöver bytas överst: vilken säsong däcken är, hur många av era egna uppsättningar av rätt säsong som finns i lager, och om någon uthyrning under vinterperioden redan är bokad på bilen. Ni väljer bilar och avsätter tid för bytet före ett datum: den första lediga luckan för varje bil, som ingenting sedan hyrs ut över. När bilen kommer in öppnas ett verkstadsjobb som håller den just så länge och inte längre, så en uthyrning som är bokad längre fram står kvar. En bil som en uthyrning håller under just den tiden lämnas orörd och nämns vid namn, så att ni avgör den själva: ingenting flyttas eller avbokas åt er.</p>
 
-  <div class="an-wrap" data-loop="24" data-still="14">
-    <div class="an-canvas" role="img" aria-label="Animering: två hyrbilar behöver byta till vinterdäck, en av dem har en uthyrning bokad under vintern. Jobb begärs för båda. Ett jobb öppnas, och bilen med uthyrningen nämns och lämnas orörd. Bilen med jobbet står som på verkstaden i hyreslistan.">
+  <div class="an-wrap" data-loop="24" data-still="20">
+    <div class="an-canvas" role="img" aria-label="Animering: två hyrbilar behöver byta till vinterdäck, en av dem har en uthyrning bokad under vintern. En timme avsätts för var och en. Jobb öppnas för båda, och varje jobb håller sin bil den timmen. Uthyrningen i januari står kvar.">
 
       <div class="an-card ml-desk">
         <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
@@ -2082,29 +2082,31 @@
               <div class="cl-qrow an-fade" data-t="1"><span>T1 &middot; DCK 123 &middot; sommar</span><span class="rd-tag rd-risk">Behöver bytas</span></div>
               <div class="an-muted an-fade" data-t="2.5">1 uppsättningar av rätt säsong i lager &middot; 1 uthyrningar under vinterperioden är bokade på den</div>
               <div class="cl-qrow an-fade" data-t="4.5"><span>U1 &middot; DCL 456 &middot; Ingen uppsättning registrerad</span><span class="rd-tag rd-risk">Behöver bytas</span></div>
-            </div>            <div class="an-fade" data-t="8,16">
+            </div>            <div class="an-fade an-off" data-t="8,16">
               <div class="wf-h">Flottans däck</div>
-              <div class="cl-qrow an-fade" data-t="8.5"><span>T1 &middot; DCK 123</span><span class="rd-tag pass">&#10003;</span></div>
-              <div class="cl-qrow an-fade" data-t="9.5"><span>U1 &middot; DCL 456</span><span class="rd-tag pass">&#10003;</span></div>
-              <span class="an-btn mo-btn an-fade" data-t="10.5">Öppna ett jobb för varje vald</span>
-              <div class="an-fade" data-t="12.5"><b>Jobb öppnade: 1.</b></div>
-              <div class="an-muted an-fade" data-t="13.5">En uthyrning håller de här bilarna då, så inget flyttades eller avbokades. Avgör dem: T1 &middot; DCK 123</div>
-            </div>            <div class="an-fade an-off" data-t="16">
-              <div class="wf-h">Uthyrning</div>
-              <div class="cl-qrow an-fade an-off" data-t="17"><span>U1 &middot; DCL 456</span><span class="rd-tag rd-risk">På verkstaden</span></div>
-              <div class="an-muted an-fade an-off" data-t="18.5">Byte till vinterdäck</div>
-              <div class="cl-qrow an-fade an-off" data-t="20"><span>T1 &middot; DCK 123</span><span class="rd-tag">Ledig</span></div>
+              <div class="cl-qrow an-fade" data-t="8.5"><span>Minuter en bil är inne</span><span class="rd-tag">60</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="9.5">Avsätt tid för varje vald</span>
+              <div class="an-fade" data-t="11"><b>Tid avsatt för 2 bilar.</b></div>
+              <div class="cl-qrow an-fade" data-t="12"><span>T1 &middot; DCK 123</span><span class="rd-tag">Avsatt tid: 15 dec 08:00 till 09:00</span></div>
+              <div class="cl-qrow an-fade" data-t="13"><span>U1 &middot; DCL 456</span><span class="rd-tag">Avsatt tid: 15 dec 08:00 till 09:00</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">Flottans däck</div>
+              <span class="an-btn mo-btn an-fade" data-t="16.5">Öppna ett jobb för varje vald</span>
+              <div class="an-fade" data-t="18"><b>Jobb öppnade: 2.</b></div>
+              <div class="cl-qrow an-fade" data-t="19"><span>T1 &middot; DCK 123</span><span class="rd-tag rd-risk">På verkstaden</span></div>
+              <div class="an-muted an-fade" data-t="20">Upptagen just nu av ett verkstadsjobb &middot; till 09:00</div>
+              <div class="an-muted an-fade an-off" data-t="21.5">Bokad för en hyra härnäst &middot; från 10 jan 09:00</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="an-cap an-off" data-t="0.3,7.8">Två bilar behöver bytas. Den ena står på sommardäck, har vinterdäck i lager och en uthyrning bokad i vinter.</div>
-      <div class="an-cap" data-t="8,15.8">Jobb begärs för båda. Den lediga bilen får sitt jobb. Den bokade lämnas orörd och nämns, så att ni avgör den.</div>
-      <div class="an-cap an-off" data-t="16,23.6">Bilen med jobbet är ute ur hyreskalendern medan den är inne. Den andra är fortfarande ledig och bokad.</div>
+      <div class="an-cap an-off" data-t="8,15.8">En timme avsätts för var och en, före datumet ni anger. Ingenting hyrs ut över den timmen.</div>
+      <div class="an-cap" data-t="16,23.6">Jobbet håller bilen den timmen och inte längre. Bilen med uthyrningen får därför också sitt jobb, och uthyrningen står kvar.</div>
     </div>
   </div>
-  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en hyrbil står på verkstadens egna sommardäck med vinterdäck i lager och en uthyrning bokad i januari, en annan saknar uppsättning; sidan listar båda som behöver bytas, öppnar ett jobb för den lediga bilen som då står som på verkstaden, och lämnar den bokade orörd och nämnd &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/77-scene-fleet-tyres.spec.ts">läs testet</a>. Registreringsnummer och flottnummer är <span class="wf-example">exempel</span>.</p>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en hyrbil står på verkstadens egna sommardäck med vinterdäck i lager och en uthyrning bokad i januari, en annan saknar uppsättning; sidan listar båda som behöver bytas, en timme avsätts för var och en och en bokning mitt i den timmen nekas; jobb öppnas sedan för båda, bilarna står som på verkstaden, och bilen med uthyrningen är hållen till ett klockslag medan uthyrningen står kvar &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/77-scene-fleet-tyres.spec.ts">läs testet</a>. Registreringsnummer, flottnummer och tider är <span class="wf-example">exempel</span>.</p>
 </article>
 
 <article class="scene" id="hyr-06">
@@ -3202,7 +3204,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flöden i grunden">
-      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(13)</span></button>
+      <button type="button" class="rail-toggle" hidden>Alla flöden <span>(14)</span></button>
       <div class="rail-list">
       <p class="rail-group">Komma igång</p>
       <ol>
@@ -3225,6 +3227,7 @@
         <li><a href="#grd-11"><span class="no">11</span>Avstämning mot banken</a></li>
         <li><a href="#grd-12"><span class="no">12</span>En sökruta</a></li>
         <li><a href="#grd-13"><span class="no">13</span>Hjälpen i produkten</a></li>
+        <li><a href="#grd-14"><span class="no">14</span>Identitetskontroller</a></li>
       </ol>
       </div>
     </nav>
@@ -3747,6 +3750,49 @@
     </div>
   </div>
   <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ägaren slår på bilförsäljning och uthyrning, öppnar hjälpen på ägarens del och erbjuds alla fem, läser de sex stegen för bilförsäljning och de sex för uthyrning; en tekniker öppnar på verkstadens del, erbjuds bara disken och verkstaden, och har inga sidor för de andra &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/86-scene-help.spec.ts">läs testet</a>.</p>
+</article>
+
+<article class="scene" id="grd-14">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>GRD 014</span><span class="scene-group">Över alla delar</span></header>
+  <h3>Identitetskontroller hålls för sig, för ett ändamål</h3>
+  <p class="lede">Kundregistret har inget fält för personnummer eller körkort. När lagen kräver en kontroll av vem någon är &ndash; kundkännedom vid en bilaffär, ägarbyte, körkortskontroll före en uthyrning &ndash; sparas den på en egen sida, för ett ändamål ur en fast lista, med den rättsliga grunden och datumet den sparas till. Värdet förseglas med en nyckel som databasen inte har och står inte på sidan efteråt. Det visas bara när någon ber om det, de fyra sista tecknen eller hela, och varje sådan läsning loggas med vem som läste. En kontroll kan i stället spara bara en hänvisning till var den gjordes. När ändamålet upphör tas värdet bort, och att kontrollen gjordes står kvar. En tekniker lagar bilar och kommer inte in på sidan alls.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animering: en id-kontroll registreras för kundkännedom. Den listas med ändamål, grund och datum, utan värdet. Värdet visas med de fyra sista tecknen när någon ber om det. När ändamålet upphör tas värdet bort och kontrollen står kvar.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Ägare</span><span class="wf-example">Exempel</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Identitetskontroller: Ida Identitet</div>
+              <div class="cl-qrow an-fade" data-t="1.2"><span>Ändamål</span><span class="rd-tag">Kundkännedom enligt penningtvättslagen</span></div>
+              <div class="cl-qrow an-fade" data-t="2.2"><span>Sort</span><span class="rd-tag">Kontroll av id-handling</span></div>
+              <div class="cl-qrow an-fade" data-t="3.2"><span>Uppgift</span><span class="rd-tag">TESTDOK-0000-4821</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.6">Registrera kontrollen</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Kontroller som gjorts</div>
+              <div class="cl-qrow an-fade" data-t="8.6"><span>Kontroll av id-handling &middot; Kundkännedom enligt penningtvättslagen</span></div>
+              <div class="an-muted an-fade" data-t="9.6">Kontrollerad av Olle Ägare, med stöd av en rättslig förpliktelse. Sparas till 12 dec 2031.</div>
+              <span class="an-btn mo-btn an-fade" data-t="11.2">Visa de fyra sista</span>
+              <div class="an-fade" data-t="12.8"><b>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;4821</b></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Kontroller som gjorts</div>
+              <span class="an-btn mo-btn an-fade an-off" data-t="16.6">Avsluta ändamålet och ta bort uppgiften</span>
+              <div class="cl-qrow an-fade an-off" data-t="18.2"><span>Kontroll av id-handling</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="an-muted an-fade an-off" data-t="19.4">Ändamålet upphörde 14 dec 2026.</div>
+              <div class="cl-qrow an-fade an-off" data-t="21"><span>Mekaniker</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">En id-kontroll registreras för ett ändamål som lagen ger. Den får sin grund och ett datum.</div>
+      <div class="an-cap" data-t="8,15.8">Värdet står inte på sidan. Det visas när någon ber om det, och läsningen loggas.</div>
+      <div class="an-cap an-off" data-t="16,23.6">När ändamålet upphör tas värdet bort. Att kontrollen gjordes står kvar.</div>
+    </div>
+  </div>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: ett värde tillsammans med en hänvisning nekas; en id-kontroll registreras och listas utan sitt värde, värdet visas med de fyra sista tecknen och sedan i sin helhet, och är borta när sidan öppnas igen; en kontroll med bara en hänvisning har inget att visa; en tekniker nekas sidan; ändamålet avslutas och värdet går inte längre att visa &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/88-scene-identity-checks.spec.ts">läs testet</a>. Att varje läsning loggas och att värdet inte finns i loggar, sökning eller export prövas i produktens egna tester, inte i webbläsaren. Värdet i exemplet är påhittat och är inget dokuments nummer.</p>
 </article>
 
       <div class="pager" hidden>

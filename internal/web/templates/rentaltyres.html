@@ -1,9 +1,8 @@
 {{define "content"}}
 <h1>{{.T "The fleet's tyres"}}</h1>
-<p class="waiting">{{.T "Which cars stand on the wrong season's tyres. A job for a car blocks it in the calendar; a car a rental holds is left for you to decide on."}}</p>
+<p class="waiting">{{.T "Which cars stand on the wrong season's tyres. A job for the change holds its car for the time you say and no longer, so a rental after that stands; a car a rental holds in that time is left for you to decide on."}}</p>
 <form method="get" action="/rental/tyres">
   <label><span>{{.T "Season"}}</span><select name="season"><option value="winter"{{if eq .Rental.FleetSeason "winter"}} selected{{end}}>{{.T "winter"}}</option><option value="summer"{{if eq .Rental.FleetSeason "summer"}} selected{{end}}>{{.T "summer"}}</option></select></label>
-  <label><span>{{.T "To be done by"}}</span><input type="date" name="by" value="{{.Rental.FleetBy}}"></label>
   <button type="submit" class="secondary">{{.T "Show"}}</button>
 </form>
 {{if .Rental.FleetRan}}
@@ -11,16 +10,27 @@
 {{if .Rental.FleetRefused}}<div class="error"><p>{{.T "A rental holds these cars then, so nothing was moved or cancelled. Decide on them:"}}</p>
 <ul>{{range .Rental.FleetRefused}}<li><a href="/rental/units/{{.UnitID}}">{{if .Label}}{{.Label}}{{else}}{{.UnitID}}{{end}}</a></li>{{end}}</ul></div>{{end}}
 {{end}}
+{{if .Rental.FleetAsideRan}}
+<p class="status-big">{{.T "Time set aside for %d cars." .Rental.FleetAside}}</p>
+{{if .Rental.FleetUnplaced}}<div class="error"><p>{{.T "These cars have no free stretch that long before the date, so nothing was moved or cancelled. Decide on them:"}}</p>
+<ul>{{range .Rental.FleetUnplaced}}<li><a href="/rental/units/{{.UnitID}}">{{if .Label}}{{.Label}}{{else}}{{.UnitID}}{{end}}</a></li>{{end}}</ul></div>{{end}}
+{{end}}
 {{if .Rental.FleetTyres}}
 <form method="post" action="/rental/tyres/jobs">
   <input type="hidden" name="season" value="{{.Rental.FleetSeason}}">
   <ul class="lines">
     {{range .Rental.FleetTyres}}
-    <li><label class="check">{{if .NeedsChange}}<input type="checkbox" name="unit" value="{{.UnitID}}" checked>{{end}} <a href="/rental/units/{{.UnitID}}">{{.Label}}</a></label>
-      <div class="waiting">{{if .OnSeason}}{{$.T .OnSeason}}{{else}}{{$.T "No set on record"}}{{end}}{{if .NeedsChange}} &middot; <span class="tag late">{{$.T "Needs a change"}}</span>{{if .StoredRight}} &middot; {{$.T "%d sets of the right season in storage" .StoredRight}}{{end}}{{if .WinterRentals}} &middot; <span class="tag late">{{$.T "%d rentals in the winter period are booked on it" .WinterRentals}}</span>{{end}}{{end}}</div></li>
+    <li><label class="check">{{if .NeedsChange}}<input type="checkbox" name="unit" value="{{.UnitID}}"{{if not .InWorkshop}} checked{{end}}>{{end}} <a href="/rental/units/{{.UnitID}}">{{.Label}}</a></label>
+      <div class="waiting">{{if .OnSeason}}{{$.T .OnSeason}}{{else}}{{$.T "No set on record"}}{{end}}{{if .NeedsChange}} &middot; <span class="tag late">{{$.T "Needs a change"}}</span>{{if .StoredRight}} &middot; {{$.T "%d sets of the right season in storage" .StoredRight}}{{end}}{{if .WinterRentals}} &middot; <span class="tag late">{{$.T "%d rentals in the winter period are booked on it" .WinterRentals}}</span>{{end}}{{end}}{{if .InWorkshop}} &middot; <span class="tag running">{{$.T "A job is open on it"}}</span>{{end}}{{if .AsideFrom}} &middot; <span class="tag">{{$.T "Time set aside: %s to %s" ($.Date ($.Local .AsideFrom) "2 Jan 2006 15:04") ($.Date ($.Local .AsideTo) "15:04")}}</span>{{end}}</div></li>
     {{end}}
   </ul>
+  <div class="pair">
+    <label><span>{{.T "Minutes a car is in for"}}</span><input name="minutes" inputmode="numeric" value="{{.Rental.FleetMinutes}}" required></label>
+    <label><span>{{.T "To be done by"}}</span><input type="date" name="by" value="{{.Rental.FleetBy}}"></label>
+  </div>
   <button type="submit">{{.T "Open a job for each picked"}}</button>
+  <button type="submit" class="secondary" formaction="/rental/tyres/aside">{{.T "Set time aside for each picked"}}</button>
+  <p class="waiting">{{.T "A job opened now holds the car from now, for the time set aside for it or else the minutes above. Time set aside is the first free stretch from tomorrow morning to the date, and nothing is rented over it."}}</p>
 </form>
 {{else}}<p class="empty">{{.T "No cars in the fleet."}}</p>{{end}}
 {{end}}

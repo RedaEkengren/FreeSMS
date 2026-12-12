@@ -44,7 +44,7 @@
     <li class="m-vrk"><a href="#workshop"><span class="no">01</span><span class="what"><b>The workshop</b><i>from the first call to a paid invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">32 flows</span></a></li>
     <li class="m-hyr"><a href="#rental"><span class="no">02</span><span class="what"><b>The rental fleet</b><i>booking, courtesy car, damage, deposit and invoice</i></span><span class="lead" aria-hidden="true"></span><span class="n">12 flows</span></a></li>
     <li class="m-bil"><a href="#dealer"><span class="no">03</span><span class="what"><b>The car dealer</b><i>from the purchase to the keys handed over</i></span><span class="lead" aria-hidden="true"></span><span class="n">19 flows</span></a></li>
-    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">13 flows</span></a></li>
+    <li class="m-grd"><a href="#core"><span class="no">04</span><span class="what"><b>The core</b><i>what every part stands on</i></span><span class="lead" aria-hidden="true"></span><span class="n">14 flows</span></a></li>
     </ol>
     <p class="index-foot">Every flow on this page runs as a test against the real product, in a browser, on every change to the code. No test, no scene.</p>
   </nav>
@@ -2068,10 +2068,10 @@
 <article class="scene" id="rnt-05">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 005</span><span class="scene-group">Booking and planning</span></header>
   <h3>The fleet's own tyre change</h3>
-  <p class="lede">The rental cars have their own tyres in the same tyre hotel as the customers'. Before the season one page shows every car in the fleet and what it stands on, those that need a change first: which season the tyres are, how many of your own sets of the right season are in storage, and whether a rental in the winter period is already booked on the car. You pick cars and a workshop job is opened for each. The job takes the car out of the rental calendar while it is in. A car a rental holds is left untouched and named, so that you decide on it yourselves: nothing is moved or cancelled for you.</p>
+  <p class="lede">The rental cars have their own tyres in the same tyre hotel as the customers'. Before the season one page shows every car in the fleet and what it stands on, those that need a change first: which season the tyres are, how many of your own sets of the right season are in storage, and whether a rental in the winter period is already booked on the car. You pick cars and set time aside for the change before a date: the first free stretch for each car, which nothing is then rented over. When the car comes in, a workshop job is opened that holds it for exactly that long and no longer, so a rental booked further ahead stands. A car a rental holds in that very time is left untouched and named, so that you decide on it yourselves: nothing is moved or cancelled for you.</p>
 
-  <div class="an-wrap" data-loop="24" data-still="14">
-    <div class="an-canvas" role="img" aria-label="Animation: two rental cars need a change to winter tyres, one of them has a rental booked in the winter. Jobs are asked for both. One job is opened, and the car with the rental is named and left untouched. The car with the job shows as at the workshop in the rental list.">
+  <div class="an-wrap" data-loop="24" data-still="20">
+    <div class="an-canvas" role="img" aria-label="Animation: two rental cars need a change to winter tyres, one of them has a rental booked in the winter. An hour is set aside for each. Jobs are opened for both, and each job holds its car for that hour. The rental in January stands.">
 
       <div class="an-card ml-desk">
         <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
@@ -2082,29 +2082,31 @@
               <div class="cl-qrow an-fade" data-t="1"><span>T1 &middot; DCK 123 &middot; summer</span><span class="rd-tag rd-risk">Needs a change</span></div>
               <div class="an-muted an-fade" data-t="2.5">1 sets of the right season in storage &middot; 1 rentals in the winter period are booked on it</div>
               <div class="cl-qrow an-fade" data-t="4.5"><span>U1 &middot; DCL 456 &middot; No set on record</span><span class="rd-tag rd-risk">Needs a change</span></div>
-            </div>            <div class="an-fade" data-t="8,16">
+            </div>            <div class="an-fade an-off" data-t="8,16">
               <div class="wf-h">The fleet&#39;s tyres</div>
-              <div class="cl-qrow an-fade" data-t="8.5"><span>T1 &middot; DCK 123</span><span class="rd-tag pass">&#10003;</span></div>
-              <div class="cl-qrow an-fade" data-t="9.5"><span>U1 &middot; DCL 456</span><span class="rd-tag pass">&#10003;</span></div>
-              <span class="an-btn mo-btn an-fade" data-t="10.5">Open a job for each picked</span>
-              <div class="an-fade" data-t="12.5"><b>Jobs opened: 1.</b></div>
-              <div class="an-muted an-fade" data-t="13.5">A rental holds these cars then, so nothing was moved or cancelled. Decide on them: T1 &middot; DCK 123</div>
-            </div>            <div class="an-fade an-off" data-t="16">
-              <div class="wf-h">Rental</div>
-              <div class="cl-qrow an-fade an-off" data-t="17"><span>U1 &middot; DCL 456</span><span class="rd-tag rd-risk">At the workshop</span></div>
-              <div class="an-muted an-fade an-off" data-t="18.5">Change to winter tyres</div>
-              <div class="cl-qrow an-fade an-off" data-t="20"><span>T1 &middot; DCK 123</span><span class="rd-tag">Available</span></div>
+              <div class="cl-qrow an-fade" data-t="8.5"><span>Minutes a car is in for</span><span class="rd-tag">60</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="9.5">Set time aside for each picked</span>
+              <div class="an-fade" data-t="11"><b>Time set aside for 2 cars.</b></div>
+              <div class="cl-qrow an-fade" data-t="12"><span>T1 &middot; DCK 123</span><span class="rd-tag">Time set aside: 15 Dec 08:00 to 09:00</span></div>
+              <div class="cl-qrow an-fade" data-t="13"><span>U1 &middot; DCL 456</span><span class="rd-tag">Time set aside: 15 Dec 08:00 to 09:00</span></div>
+            </div>            <div class="an-fade" data-t="16">
+              <div class="wf-h">The fleet&#39;s tyres</div>
+              <span class="an-btn mo-btn an-fade" data-t="16.5">Open a job for each picked</span>
+              <div class="an-fade" data-t="18"><b>Jobs opened: 2.</b></div>
+              <div class="cl-qrow an-fade" data-t="19"><span>T1 &middot; DCK 123</span><span class="rd-tag rd-risk">At the workshop</span></div>
+              <div class="an-muted an-fade" data-t="20">Held now for a workshop job &middot; until 09:00</div>
+              <div class="an-muted an-fade an-off" data-t="21.5">Booked for a rental next &middot; from 10 Jan 09:00</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="an-cap an-off" data-t="0.3,7.8">Two cars need a change. One stands on summer tyres, has winter tyres in storage and a rental booked this winter.</div>
-      <div class="an-cap" data-t="8,15.8">Jobs are asked for both. The free car gets its job. The booked one is left untouched and named, for you to decide on.</div>
-      <div class="an-cap an-off" data-t="16,23.6">The car with the job is out of the rental calendar while it is in. The other is still available and still booked.</div>
+      <div class="an-cap an-off" data-t="8,15.8">An hour is set aside for each, before the date you give. Nothing is rented over that hour.</div>
+      <div class="an-cap" data-t="16,23.6">The job holds the car for that hour and no longer. So the car with the rental gets its job too, and the rental stands.</div>
     </div>
   </div>
-  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a rental car stands on the shop's own summer tyres with winter tyres in storage and a rental booked in January, another has no set on record; the page lists both as needing a change, opens a job for the free car which then shows as at the workshop, and leaves the booked one untouched and named &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/77-scene-fleet-tyres.spec.ts">read the test</a>. Registration and fleet numbers are <span class="wf-example">examples</span>.</p>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a rental car stands on the shop's own summer tyres with winter tyres in storage and a rental booked in January, another has no set on record; the page lists both as needing a change, an hour is set aside for each and a booking in the middle of that hour is refused; jobs are then opened for both, the cars show as at the workshop, and the car with the rental is held until a set time while the rental stands &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/77-scene-fleet-tyres.spec.ts">read the test</a>. Registration numbers, fleet numbers and times are <span class="wf-example">examples</span>.</p>
 </article>
 
 <article class="scene" id="rnt-06">
@@ -3202,7 +3204,7 @@
   </header>
   <div class="explorer">
     <nav class="rail" aria-label="Flows in the core">
-      <button type="button" class="rail-toggle" hidden>All flows <span>(13)</span></button>
+      <button type="button" class="rail-toggle" hidden>All flows <span>(14)</span></button>
       <div class="rail-list">
       <p class="rail-group">Getting started</p>
       <ol>
@@ -3225,6 +3227,7 @@
         <li><a href="#cor-11"><span class="no">11</span>Agreeing with the bank</a></li>
         <li><a href="#cor-12"><span class="no">12</span>One search box</a></li>
         <li><a href="#cor-13"><span class="no">13</span>The help in the product</a></li>
+        <li><a href="#cor-14"><span class="no">14</span>Identity checks</a></li>
       </ol>
       </div>
     </nav>
@@ -3747,6 +3750,49 @@
     </div>
   </div>
   <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: the owner switches car sales and rental on, opens the help on the owner's part and is offered all five, reads the six steps for selling cars and the six for renting out; a technician opens on the workshop's part, is offered only the counter and the workshop, and has no pages for the others &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/86-scene-help.spec.ts">read the test</a>.</p>
+</article>
+
+<article class="scene" id="cor-14">
+  <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>COR 014</span><span class="scene-group">Across the parts</span></header>
+  <h3>Identity checks are kept apart, for one purpose</h3>
+  <p class="lede">The customer record has no field for a personal identity number or a driving licence. When the law asks for a check of who somebody is &ndash; due diligence on a car deal, a change of ownership, a licence check before a rental &ndash; it is kept on a page of its own, for a purpose from a fixed list, with the legal basis and the date it is kept until. The value is sealed with a key the database does not hold and is not on the page afterwards. It is shown only when somebody asks, the last four characters or all of it, and every such read is logged with who read it. A check may instead keep only a reference to where it was made. When the purpose ends the value is removed, and that the check was made stays. A technician mends cars and is not let onto the page at all.</p>
+
+  <div class="an-wrap" data-loop="24" data-still="14">
+    <div class="an-canvas" role="img" aria-label="Animation: an ID document check is recorded for due diligence. It is listed with its purpose, basis and date, without the value. The value is shown with its last four characters when asked for. When the purpose ends the value is removed and the check stays.">
+
+      <div class="an-card ml-desk">
+        <div class="an-head"><span class="an-dots"></span><span>Owner</span><span class="wf-example">Example</span></div>
+        <div class="wf-body">
+          <div class="fm-stack ml-stack">
+            <div class="an-fade an-off" data-t="0,8">
+              <div class="wf-h">Identity checks: Ida Identitet</div>
+              <div class="cl-qrow an-fade" data-t="1.2"><span>Purpose</span><span class="rd-tag">Money-laundering due diligence</span></div>
+              <div class="cl-qrow an-fade" data-t="2.2"><span>Kind</span><span class="rd-tag">ID document check</span></div>
+              <div class="cl-qrow an-fade" data-t="3.2"><span>Value</span><span class="rd-tag">TESTDOK-0000-4821</span></div>
+              <span class="an-btn mo-btn an-fade" data-t="4.6">Record the check</span>
+            </div>            <div class="an-fade" data-t="8,16">
+              <div class="wf-h">Checks made</div>
+              <div class="cl-qrow an-fade" data-t="8.6"><span>ID document check &middot; Money-laundering due diligence</span></div>
+              <div class="an-muted an-fade" data-t="9.6">Verified by Olle Ägare, on the basis of a legal obligation. Kept until 12 Dec 2031.</div>
+              <span class="an-btn mo-btn an-fade" data-t="11.2">Show the last four</span>
+              <div class="an-fade" data-t="12.8"><b>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;4821</b></div>
+            </div>            <div class="an-fade an-off" data-t="16">
+              <div class="wf-h">Checks made</div>
+              <span class="an-btn mo-btn an-fade an-off" data-t="16.6">End the purpose and remove the value</span>
+              <div class="cl-qrow an-fade an-off" data-t="18.2"><span>ID document check</span><span class="rd-tag pass">&#10003;</span></div>
+              <div class="an-muted an-fade an-off" data-t="19.4">The purpose ended on 14 Dec 2026.</div>
+              <div class="cl-qrow an-fade an-off" data-t="21"><span>Technician</span><span class="rd-tag rd-risk">&times;</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-cap an-off" data-t="0.3,7.8">An ID check is recorded for a purpose the law gives. It gets its basis and a date.</div>
+      <div class="an-cap" data-t="8,15.8">The value is not on the page. It is shown when somebody asks, and the read is logged.</div>
+      <div class="an-cap an-off" data-t="16,23.6">When the purpose ends the value is removed. That the check was made stays.</div>
+    </div>
+  </div>
+  <p class="truth">The words come from the product's language catalogue when the page is generated. The flow runs against the real product in a browser: a value together with a reference is refused; an ID check is recorded and listed without its value, the value is shown with its last four characters and then in full, and is gone when the page is opened again; a check with only a reference has nothing to show; a technician is refused the page; the purpose is ended and the value can no longer be shown &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/88-scene-identity-checks.spec.ts">read the test</a>. That every read is logged, and that the value is in no log, search or export, is tested in the product's own tests, not in the browser. The value in the example is made up and is no document's number.</p>
 </article>
 
       <div class="pager" hidden>
