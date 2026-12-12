@@ -1976,7 +1976,7 @@
 <article class="scene" id="hyr-04">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>HYR 004</span><span class="scene-group">Boka och planera</span></header>
   <h3>Servicen stänger kalendern innan den förfaller</h3>
-  <p class="lede">En flottbil får en serviceplan: hur ofta, och hur lång tid det tar. När datumet närmar sig sätter FreeSMS av tid i den första lediga stunden före förfallodagen, utan att flytta eller avboka något. Finns ingen ledig stund står det kvar som något att lösa. Två slags service samma vecka delar ett block, så bilen går till verkstaden en gång.</p>
+  <p class="lede">En flottbil får en serviceplan: hur ofta, och hur lång tid det tar. När datumet närmar sig sätter FreeSMS av tid i den första lediga stunden före förfallodagen, utan att flytta eller avboka något. Finns ingen ledig stund står det kvar som något att lösa. Två slags service samma vecka delar ett block, så bilen går till verkstaden en gång. När bilen kommer in öppnas ett verkstadsjobb som håller den så länge som planen säger och inte längre, så en uthyrning som är bokad efter servicen står kvar.</p>
 
   <div class="an-wrap" data-loop="24" data-still="14">
     <div class="an-canvas" role="img" aria-label="Animering: en serviceplan sparas. Servicen förfaller utan avsatt tid. Receptionen sätter av tid och bekräftar den.">
@@ -2008,7 +2008,7 @@
       <div class="an-cap" data-t="16,23.6">Tiden hålls i den första lediga stunden före förfallodagen, över ingen bokning. Receptionen bekräftar när verkstaden sagt ja.</div>
     </div>
   </div>
-  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en serviceplan sparas, en gjord service registreras, tid sätts av och bekräftas &ndash; <a href="{{test "e2e/tests/44-scene-service-due.spec.ts" "a service that falls due gets time set aside in the rental calendar"}}">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
+  <p class="truth">Orden kommer ur produktens språkkatalog när sidan genereras. Flödet körs mot den riktiga produkten i en webbläsare: en serviceplan sparas, en gjord service registreras, tid sätts av och kan bekräftas, och ett jobb öppnas som håller bilen till ett klockslag &ndash; <a href="{{test "e2e/tests/44-scene-service-due.spec.ts" "a service that falls due gets time set aside in the rental calendar"}}">läs testet</a>. Namn och belopp är <span class="wf-example">exempel</span>.</p>
 </article>
 
 <article class="scene" id="hyr-05">

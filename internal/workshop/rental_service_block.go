@@ -323,7 +323,9 @@ func ConfirmServiceBlock(ctx context.Context, pool *pgxpool.Pool, scope access.S
 
 // StartServiceJob opens a workshop job on the unit's car for a service that has
 // time set aside, and lets that time go in the same transaction so the job's own
-// block takes its place; if the car cannot be had then, nothing is done. The
+// block takes its place: from now, for the time the kind's plan gives. A rental
+// booked after that stands; if the car cannot be had for that long, nothing is
+// done. The
 // shop's own customer is the job's. The complaint is the shop's own words. For
 // the rental desk, in a shop that runs both the rental and the workshop.
 func StartServiceJob(ctx context.Context, pool *pgxpool.Pool, scope access.Scope, unitID, kind, complaint string) (string, error) {
@@ -370,7 +372,28 @@ func StartServiceJob(ctx context.Context, pool *pgxpool.Pool, scope access.Scope
 		if err != nil {
 			return err
 		}
-		job, err = takeInForTx(ctx, tx, scope, registration, complaint, nil, Details{}, own)
+		// A service is work of a known length: the job holds the car for
+		// the time its plan gives and not with no end, so a rental booked
+		// after it stands (migration 0170). With no plan for the kind there
+		// is no length to go by, and the job is open-ended as any other.
+		var minutes int
+		err = tx.QueryRow(ctx, `
+			SELECT p.duration_minutes FROM fleet_service_plans p
+			WHERE p.unit_id = $1 AND p.kind = $2 AND p.in_use
+			  AND NOT EXISTS (SELECT 1 FROM fleet_service_plans n WHERE n.replaces_id = p.id)`, unitID, kind).Scan(&minutes)
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			return fmt.Errorf("read the service plan: %w", err)
+		}
+		if minutes > 0 {
+			if _, err := tx.Exec(ctx, `SELECT set_config('app.job_holds_until', (clock_timestamp() + $1::interval)::text, true)`,
+				time.Duration(minutes)*time.Minute); err != nil {
+				return fmt.Errorf("say how long the job holds the car: %w", err)
+			}
+		}
+		if job, err = takeInForTx(ctx, tx, scope, registration, complaint, nil, Details{}, own); err != nil {
+			return err
+		}
+		_, err = tx.Exec(ctx, `SELECT set_config('app.job_holds_until', '', true)`)
 		return err
 	})
 	return job, err

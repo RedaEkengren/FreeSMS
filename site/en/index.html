@@ -2030,7 +2030,7 @@
 <article class="scene" id="rnt-04">
   <header class="scene-head"><span class="plate"><i aria-hidden="true">S</i>RNT 004</span><span class="scene-group">Booking and planning</span></header>
   <h3>The service closes the calendar before it falls due</h3>
-  <p class="lede">A fleet car gets a service plan: how often, and how long it takes. As the date approaches FreeSMS sets time aside in the first free stretch before it falls due, without moving or cancelling anything. With no free stretch it stays as something to resolve. Two kinds of service in the same week share one block, so the car goes to the workshop once.</p>
+  <p class="lede">A fleet car gets a service plan: how often, and how long it takes. As the date approaches FreeSMS sets time aside in the first free stretch before it falls due, without moving or cancelling anything. With no free stretch it stays as something to resolve. Two kinds of service in the same week share one block, so the car goes to the workshop once. When the car comes in, a workshop job is opened that holds it for as long as the plan says and no longer, so a rental booked after the service stands.</p>
 
   <div class="an-wrap" data-loop="24" data-still="14">
     <div class="an-canvas" role="img" aria-label="Animation: a service plan is saved. The service falls due with no time set aside. The desk sets time aside and confirms it.">
@@ -2062,7 +2062,7 @@
       <div class="an-cap an-off" data-t="16,23.6">The time is held in the first free stretch before it falls due, over no booking. The desk confirms once the workshop has said yes.</div>
     </div>
   </div>
-  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a service plan is saved, a done service recorded, and time set aside and confirmed &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/44-scene-service-due.spec.ts">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
+  <p class="truth">The words come from the product's own language catalogue when the page is generated. The flow runs against the real product in a browser: a service plan is saved, a done service recorded, time set aside that can be confirmed, and a job opened that holds the car until a set time &ndash; <a href="https://github.com/RedaEkengren/FreeSMS/blob/main/e2e/tests/44-scene-service-due.spec.ts">read the test</a>. Names and amounts are <span class="wf-example">examples</span>.</p>
 </article>
 
 <article class="scene" id="rnt-05">

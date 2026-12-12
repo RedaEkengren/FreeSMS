@@ -332,6 +332,11 @@ func TestTheTimeSetAsideForAServiceIsConfirmedTakenOverByAJobAndLetGoWhenDone(t 
 	if err := pool.QueryRow(ctx, `SELECT count(*) FROM resource_blocks WHERE resource_id = $1 AND kind = 'workshop' AND status = 'confirmed'`, v.resource).Scan(&jobBlocks); err != nil || jobBlocks != 1 {
 		t.Errorf("the job's own block: %d, %v", jobBlocks, err)
 	}
+	// The job holds the car for the four hours the plan gives, not with no end.
+	var length time.Duration
+	if err := pool.QueryRow(ctx, `SELECT coalesce(upper(period) - lower(period), '0') FROM resource_blocks WHERE resource_id = $1 AND kind = 'workshop'`, v.resource).Scan(&length); err != nil || (4*time.Hour-length).Abs() > time.Second {
+		t.Errorf("the job holds the car for %v, want the plan's four hours, %v", length, err)
+	}
 	if _, err := workshop.StartServiceJob(ctx, pool, technician(), v.unit, "service", "Service"); !errors.Is(err, access.ErrForbidden) {
 		t.Errorf("a technician opened a service job: %v", err)
 	}
@@ -350,9 +355,11 @@ func TestTheTimeSetAsideForAServiceIsConfirmedTakenOverByAJobAndLetGoWhenDone(t 
 	}
 }
 
-// A service block recorded done is let go, and a refused job leaves the time set
-// aside where it was.
-func TestARefusedServiceJobLeavesTheTimeSetAsideAndDoneLetsItGo(t *testing.T) {
+// A rental booked after the time a service takes does not stop its job: the job
+// holds the car for the plan's four hours and the rental stands. A rental inside
+// those hours does, and a refused job leaves the time set aside where it was;
+// recorded done without a job, the time is let go.
+func TestAServiceJobHoldsItsCarForThePlansTimeAndARentalAfterItStands(t *testing.T) {
 	pool := setup(t)
 	ctx := context.Background()
 	v := rentableVan(t, pool)
@@ -367,13 +374,22 @@ func TestARefusedServiceJobLeavesTheTimeSetAsideAndDoneLetsItGo(t *testing.T) {
 	}
 	soon, _ := workshop.ServicesDueSoon(ctx, pool, rentalDesk(), 30)
 	block := soon[0].BlockID
-	// The car is rented out for a long time from the end of the time set aside:
-	// a job opened now has an open end and cannot have the car.
+	// The car is out now, until a little before the time set aside at the
+	// latest: inside the four hours a job opened now would hold it.
+	back := time.Now().Add(10 * time.Minute)
+	if soon[0].BlockFrom.Before(back) {
+		back = soon[0].BlockFrom
+	}
+	near, err := rent(pool, rentalDesk(), v.resource, time.Now().Add(-time.Hour), back)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// And for a long time from the end of the time set aside.
 	if _, err := rent(pool, rentalDesk(), v.resource, soon[0].BlockTo.Add(time.Hour), soon[0].BlockTo.AddDate(0, 0, 30)); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := workshop.StartServiceJob(ctx, pool, rentalDesk(), v.unit, "service", "Service"); !errors.Is(err, workshop.ErrResourceTaken) {
-		t.Fatalf("a job that cannot have the car: %v", err)
+		t.Fatalf("a job that cannot have the car for its four hours: %v", err)
 	}
 	var status string
 	if err := pool.QueryRow(ctx, `SELECT status FROM resource_blocks WHERE id = $1`, block).Scan(&status); err != nil || status == workshop.BlockReleased {
@@ -383,11 +399,46 @@ func TestARefusedServiceJobLeavesTheTimeSetAsideAndDoneLetsItGo(t *testing.T) {
 	if err := pool.QueryRow(ctx, `SELECT count(*) FROM work_orders`).Scan(&jobs); err != nil || jobs != 0 {
 		t.Errorf("a refused job left %d work orders, %v", jobs, err)
 	}
-	// Recorded done without a job: the time is let go.
+	// The car comes back. The long rental after the service is still booked,
+	// and no longer stops the job: it holds the car for four hours, not for
+	// ever.
+	if err := workshop.ReleaseBlock(ctx, pool, rentalDesk(), near); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := workshop.StartServiceJob(ctx, pool, rentalDesk(), v.unit, "service", "Service"); err != nil {
+		t.Fatalf("a service job on a car with a rental booked after it: %v", err)
+	}
+	if n := countRows(t, pool, `SELECT count(*) FROM resource_blocks WHERE resource_id = $1 AND kind = 'rental' AND status = 'confirmed'`, v.resource); n != 1 {
+		t.Errorf("%d rentals stand, want the one booked after the service", n)
+	}
+	if n := countRows(t, pool, `SELECT count(*) FROM resource_blocks WHERE resource_id = $1 AND kind = 'workshop' AND NOT upper_inf(period)`, v.resource); n != 1 {
+		t.Errorf("%d workshop blocks with an end, want the job's", n)
+	}
+	if err := pool.QueryRow(ctx, `SELECT status FROM resource_blocks WHERE id = $1`, block).Scan(&status); err != nil || status != workshop.BlockReleased {
+		t.Errorf("the job took the car, and the time set aside is %q, %v", status, err)
+	}
+}
+
+// Recorded done without a job, the time set aside is let go.
+func TestAServiceRecordedDoneWithoutAJobLetsItsTimeGo(t *testing.T) {
+	pool := setup(t)
+	ctx := context.Background()
+	v := rentableVan(t, pool)
+	if err := workshop.SetServicePlan(ctx, pool, rentalDesk(), v.unit, workshop.ServicePlan{Kind: "service", IntervalMonths: 12, DurationMinutes: 240, InUse: true}); err != nil {
+		t.Fatal(err)
+	}
+	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), v.unit, "service", time.Now().AddDate(-1, 0, 5), nil, ""); err != nil {
+		t.Fatal(err)
+	}
+	if n, _, err := workshop.PlanDueServices(ctx, pool, rentalDesk(), 30); err != nil || n != 1 {
+		t.Fatalf("planned %d, %v", n, err)
+	}
+	soon, _ := workshop.ServicesDueSoon(ctx, pool, rentalDesk(), 30)
 	if err := workshop.RecordServiceDone(ctx, pool, rentalDesk(), v.unit, "service", time.Now(), nil, ""); err != nil {
 		t.Fatal(err)
 	}
-	if err := pool.QueryRow(ctx, `SELECT status FROM resource_blocks WHERE id = $1`, block).Scan(&status); err != nil || status != workshop.BlockReleased {
+	var status string
+	if err := pool.QueryRow(ctx, `SELECT status FROM resource_blocks WHERE id = $1`, soon[0].BlockID).Scan(&status); err != nil || status != workshop.BlockReleased {
 		t.Errorf("done, and the time is %q, %v", status, err)
 	}
 }
