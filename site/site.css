@@ -235,6 +235,7 @@ header nav .gh:hover { color: var(--paper); transform: translateY(-1px); }
 
 /* ── The end ─────────────────────────────────────────────────────────── */
 .final { margin-top: 5.5rem; background: #16140f; color: #f1ede3; border-radius: 6px; padding: 3rem clamp(1.25rem, 4vw, 3rem); }
+.final + .final { margin-top: 1.5rem; scroll-margin-top: 7rem; }
 .final .kicker { color: #a59f90; }
 .final .kicker::before { background: var(--bil-fill); }
 .final p { color: #c9c4b6; margin: 0 0 1.25rem; max-width: 40rem; }
